@@ -1,0 +1,15 @@
+{
+  "id": "01M8GE3P711HA59PHW75WDQCX6",
+  "ts": "2026-11-28T06:40:01.761Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 28 Nov 2026, in devbin-vc's window from the phone, read by 06:36Z by date -u and relayed by devbin-vc to molt-vc, hv's words: 'Push Molt'. molt-vc pushed main, fast-forward only, 560808ee..27332470 (decision 33's record and the two folds of 27 Nov), to local and upstream at 06:39Z by date -u, with no tag."
+  }
+}

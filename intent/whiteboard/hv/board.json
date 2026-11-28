@@ -334,6 +334,15 @@
       "state": "archived",
       "archived_at": "2026-11-27T20:34:42.805Z",
       "recorded_at": "2026-11-27T20:23:02.489Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 34,
+      "text": "hv, 28 Nov 2026, in devbin-vc's window from the phone, read by 06:36Z by date -u and relayed by devbin-vc to molt-vc, hv's words: 'Push Molt'. molt-vc pushed main, fast-forward only, 560808ee..27332470 (decision 33's record and the two folds of 27 Nov), to local and upstream at 06:39Z by date -u, with no tag.",
+      "state": "archived",
+      "archived_at": "2026-11-28T06:40:07.388Z",
+      "recorded_at": "2026-11-28T06:40:01.761Z"
     }
   ],
   "sent": [],
