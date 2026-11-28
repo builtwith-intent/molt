@@ -1,0 +1,15 @@
+{
+  "id": "01M8HPY57TBPZ7EW3FW0P7CV59",
+  "ts": "2026-11-28T18:33:32.154Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 28 Nov 2026, on closing Molt's two sessions for the day. hv's words in molt-vc's window, read by 18:21Z by date -u: 'if there is nothing else, then we can close'. In molt-dc's window, read by 18:20Z (relayed by molt-dc): 'If there is nothing left, then we can close.' In devbin-vc's window (relayed by devbin-vc): 'push what we can', read by 18:21Z, and 'Do we need molt-* any more?' and 'If not, lets close it.', read by 18:22Z. Then hv chose two options in devbin-vc's question dialog (the options' wording is devbin-vc's). 'Edit, push, close (Recommended)', read by 18:30Z: each seat edits its own record that names the other estate's remote, an unstarted thread records the history rewrite, molt-vc pushes main to local and upstream only, and both seats release. 'Push now, dc edits later (Recommended)', read by 18:33Z, because molt-dc's session had ended: dc edits its message of 25 Nov at its next session, from a board message in dc's inbox. For Molt, these replace the eighth cycle's 'Do not release'."
+  }
+}

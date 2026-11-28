@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ib390f1662260faf6",
+  "origin": "01M8HPM5BNJ747VSJDCHDXDZKK",
+  "realised": true,
+  "slug": "bl0001-needs-a-docs-re-read-and-one-fix-before-i",
+  "title": "bl0001 needs a docs re-read and one fix before it goes to print",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-28",
+  "reporter": "Matthew Sinclair",
+  "body": "ac's hold 3 (hv, 24 Oct 2026) waits for hv to say that bl0001 is going to print. The hold is on ac's board only, so this issue records it.\n\nBefore bl0001 goes to print, do these steps in one pass on `docs/blog/bl0001-so-you-want-to-run-a-local-agent.md`:\n\n1. Read every Claude Code `check:` bullet against code.claude.com/docs again.\n2. Move the notation line's date to the date of that read.\n3. Correct the advice to publish the login PATH for GUI launches. Issue 0072 found that it reaches no macOS GUI app (hv's call, 4 Nov 2026, through issue 0090).\n\nThere is nothing to do until hv says that bl0001 is going to print.\n"
+}

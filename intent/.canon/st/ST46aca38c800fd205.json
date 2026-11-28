@@ -1,0 +1,13 @@
+{
+  "schema": "intent/thread@4.0",
+  "id": "ST46aca38c800fd205",
+  "origin": "01M8HPWGFEPCK087KPR3JEEFR8",
+  "title": "Rewrite Molt's git history to remove a name on the deny list",
+  "slug": "rewrite-molt-s-git-history-to-remove-a-name-on-t",
+  "status": "triage",
+  "created": "2026-11-28",
+  "objective": "Take one name on the deny list out of Molt's git history, when hv schedules it.\n\n- The name is the one that hv's decision 3 held before its edit of 28 Nov 2026.\n- It is in two canon event files, of 23 Nov and 25 Nov 2026, and in the patches of 10 commits, 961bab74 to bea2fab3. The event of 25 Nov is dc's message to vc, and dc's board view shows it until dc edits that message.\n- Release tags v1.4.7 to v1.4.15 contain those commits, so the rewrite moves 9 tags.\n- After the rewrite, update the local and upstream remotes and each clone on rhadamanth, gyges and kovacs. Check each brew formula that names a moved tag.",
+  "context": "",
+  "body": "",
+  "preamble": ""
+}

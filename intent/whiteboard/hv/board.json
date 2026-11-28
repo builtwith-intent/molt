@@ -62,10 +62,11 @@
       "node": "hv",
       "kind": "decision",
       "seq": 3,
-      "text": "hv, 23 Nov 2026, live in molt-vc's window, choosing among vc's options (the wording is vc's): once molt-dc's commit for Intent ST0094 AC-11.6 lands on main and reads clean, vc pushes Molt's main to upstream and local (never cordee) and sends intent-vc the hash; if anything besides board commits and the fix is on main by then, vc pushes nothing and comes back to hv. (vc's note: decision 35, that hv runs every push, otherwise stands.)",
+      "text": "hv, 23 Nov 2026, live in molt-vc's window, choosing among vc's options (the wording is vc's): once molt-dc's commit for Intent ST0094 AC-11.6 lands on main and reads clean, vc pushes Molt's main to upstream and local (never the other estate's remote) and sends intent-vc the hash; if anything besides board commits and the fix is on main by then, vc pushes nothing and comes back to hv. (vc's note: decision 35, that hv runs every push, otherwise stands.)",
       "state": "archived",
       "archived_at": "2026-11-23T11:57:48.071Z",
-      "recorded_at": "2026-11-23T11:55:31.158Z"
+      "recorded_at": "2026-11-23T11:55:31.158Z",
+      "edited_at": "2026-11-28T18:32:13.480Z"
     },
     {
       "node": "hv",
@@ -343,6 +344,15 @@
       "state": "archived",
       "archived_at": "2026-11-28T06:40:07.388Z",
       "recorded_at": "2026-11-28T06:40:01.761Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 35,
+      "text": "hv, 28 Nov 2026, on closing Molt's two sessions for the day. hv's words in molt-vc's window, read by 18:21Z by date -u: 'if there is nothing else, then we can close'. In molt-dc's window, read by 18:20Z (relayed by molt-dc): 'If there is nothing left, then we can close.' In devbin-vc's window (relayed by devbin-vc): 'push what we can', read by 18:21Z, and 'Do we need molt-* any more?' and 'If not, lets close it.', read by 18:22Z. Then hv chose two options in devbin-vc's question dialog (the options' wording is devbin-vc's). 'Edit, push, close (Recommended)', read by 18:30Z: each seat edits its own record that names the other estate's remote, an unstarted thread records the history rewrite, molt-vc pushes main to local and upstream only, and both seats release. 'Push now, dc edits later (Recommended)', read by 18:33Z, because molt-dc's session had ended: dc edits its message of 25 Nov at its next session, from a board message in dc's inbox. For Molt, these replace the eighth cycle's 'Do not release'.",
+      "state": "live",
+      "recorded_at": "2026-11-28T18:33:32.154Z",
+      "edited_at": "2026-11-28T18:35:05.414Z"
     }
   ],
   "sent": [],
