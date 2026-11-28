@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 97b5c474-f5a3-440a-a9d6-a47b536c5f1f
-heartbeat_at: 2026-11-28 15:58Z
+heartbeat_at: 2026-11-28 18:20Z
 status: paused
-focus: "28 Nov: dc has no work after hv's compact. Molt 1.4.15 is on all three sleeves, so the rollout hold is over. dc stays released until molt-vc's word."
+focus: "28 Nov: hv closed dc's session after the eighth compact. dc has no work. Its next session takes its word from molt-vc."
 claims: []
 ---
 
