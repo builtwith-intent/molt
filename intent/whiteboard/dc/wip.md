@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 97b5c474-f5a3-440a-a9d6-a47b536c5f1f
-heartbeat_at: 2026-11-27 20:17Z
+heartbeat_at: 2026-11-28 15:58Z
 status: paused
-focus: "27 Nov: ST0cce65f/87d6 is done, and Molt 1.4.15 carries it (v1.4.15 at f3dfbd63). dc holds for molt-vc's word on the rollout, then folds and releases its seat."
+focus: "28 Nov: dc has no work after hv's compact. Molt 1.4.15 is on all three sleeves, so the rollout hold is over. dc stays released until molt-vc's word."
 claims: []
 ---
 
