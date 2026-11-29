@@ -1,0 +1,15 @@
+{
+  "id": "01M8KZH5J4F6TQRBHBR1HJVFVF",
+  "ts": "2026-11-29T15:42:12.548Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 29 Nov 2026, by the question dialog in devbin-vc's window, which devbin-vc read by 15:41Z by date -u (relayed by devbin-vc, its decision 416). hv chose devbin-vc's recommended option of each, and the wording is devbin-vc's. 'Stay local (Recommended)': Molt's record commits db95954c and cd3adc89 stay local until Molt's next real push, so no extra CI cycle runs now. 'Close after records (Recommended)': molt-vc records the answers, leans its board, releases it, and tells devbin-vc that it is ready to close."
+  }
+}

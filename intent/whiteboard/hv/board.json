@@ -361,6 +361,14 @@
       "text": "hv, 29 Nov 2026, in devbin-vc's window, read by 15:16Z by date -u (relayed by devbin-vc, its decision 415), hv's words: '1. a; 2. a; 3. a'. The questions and options are devbin-vc's wording. For Molt: (1) devbin's dev, opt and brew contract keeps its rule that a tool's scripts read the manifest's name and the runtime set from .devbin-tool and hold no copy. Molt fixes its code at its next release, with ST0cce65f (S), on a Molt issue that molt-vc files. No Molt release goes for it now. (2) Molt drops its own molt version verb in that same release, and the contract keeps its rule that a tool carries no version verb. (3) is kovacs-sysadm's, not Molt's: it removes the kovacs probe's two scratch folders.",
       "state": "live",
       "recorded_at": "2026-11-29T15:20:44.113Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 37,
+      "text": "hv, 29 Nov 2026, by the question dialog in devbin-vc's window, which devbin-vc read by 15:41Z by date -u (relayed by devbin-vc, its decision 416). hv chose devbin-vc's recommended option of each, and the wording is devbin-vc's. 'Stay local (Recommended)': Molt's record commits db95954c and cd3adc89 stay local until Molt's next real push, so no extra CI cycle runs now. 'Close after records (Recommended)': molt-vc records the answers, leans its board, releases it, and tells devbin-vc that it is ready to close.",
+      "state": "live",
+      "recorded_at": "2026-11-29T15:42:12.548Z"
     }
   ],
   "sent": [],

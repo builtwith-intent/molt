@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 405933a7-61f7-4399-ae49-b43bf698ddfe
-heartbeat_at: 2026-11-29 14:54Z
-status: active
-focus: "28 Nov: Molt 1.4.15 is released and on all three sleeves, and 87d6 is done. Molt's open work is in STeb98aaf and ST0cce65f."
+heartbeat_at: 2026-11-29 15:42Z
+status: paused
+focus: "29 Nov: molt-vc read devbin's contract amendments (AGREE at revision 3) and filed I15c45c6 for Molt's next release (hv decision 36). Molt's open work is in STeb98aaf, ST0cce65f and I15c45c6."
 claims: []
 ---
 
