@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 2472cc07-be26-4598-9b44-35f0f4446163
-heartbeat_at: 2026-10-30 11:34Z
-status: paused
-focus: "30 Oct: Molt 1.2.0 done for cc (vc accepted); 0067, 0068, 0073, 0074, 0075 closed with rollout proofs; only 0076's GNOME re-login (hv) stays open; holding for vc"
+session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
+heartbeat_at: 2026-11-30 15:02Z
+status: active
+focus: "30 Nov: Molt's release round (hv decision 39). cc builds I88123b6 with f942, then 286f, 8e26 and 48dd in $TMPDIR/molt-wt/cc-round; 5a84 waits for vc's design call."
 claims: []
 ---
 
@@ -13,21 +13,20 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Molt's release round (hv decision 39), stack in $TMPDIR/molt-wt/cc-round off main 195257d1: I88123b6 with STeb98aaf/f942, then ST0cce65f/286f, 8e26 and 48dd, then STeb98aaf/5a84. Each test is written first and red; one Desk run proves the stack, on devbin-vc's GO.
 
 ## TODO
 
-_(none)_
+- After the Desk run 01M8PHZ0TYZCXF5NTN2WY0XF49 ends, two commits on cc-round with no run (vc's word, hv decision 40): the bootstrap runbook says gtk.css reaches GTK3 apps only; backup.sh's comment near line 67 says resleeve now shows a check's error lines that stand after install (dc's a1ad).
 
 ## Holds
 
-- Holding the deletion of templates/env/retired/ (the claude liberator's old plist and claude.conf templates, kept only for the byte-identical retire check in lib/env.sh; vc's Q4 ruling, 24 Oct) until gyges has resleeved onto the env liberator. rhadamanth (v1.0.0) and kovacs (1.0.1 from brew) already have. hv, 25 Oct: gyges's resleeve is P3 or P4 and not today, as it needs the network reconfigured. DEFERRED by hv, 25 Oct 2026 (relayed by vc): out of Molt's next release, which ships templates/env/retired/ as it is; the deletion goes into the release after gyges resleeves. Released when vc confirms gyges's resleeve. (edited)
+_(none)_
 
 ## Watch-outs
 
 - macOS pgrep leaves out its own ancestors unless given -a; procps' pgrep leaves out only itself, and its -a means full command lines, so pass -a on macOS only. Name processes with ps -o pid=,args=, not pgrep -l. (edited)
 - In a git worktree, Intent's post-merge, post-checkout and post-rewrite hooks run intent sync in the worktree's own store, which can predate main and roll intent/ views back. Restore them there with git checkout, and never commit them from a worktree. (edited)
-- Verify a commit against a scratch export of HEAD plus your files (git init it for the no-Python test), not the shared tree a peer is editing. (edited)
 
 ## Decisions
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M8PHVK7YXED2T9Y0AGNRNSTH",
+  "ts": "2026-11-30T15:40:57.470Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "5a84 needs a design call, and it changes what kovacs gets. GTK4 removed CSS key bindings, so gtk.css cannot give Nautilus or any GTK4 app Super+C and Super+V, and no other GTK4 file can. A global keyd remap breaks Super+C in alacritty and Emacs, and GNOME's own Super+A and Super+V.\n(1) keyd's own app mapper, keyd-application-mapper, maps Super+C/V/X/A/Z to Ctrl for the GTK4 apps it lists. keyd's install already put it on kovacs, but it is a Python script: Molt would run it, not ship it. Cost M: the keys liberator installs its app.conf from Molt-matts, adds the user to the keyd group, and starts it at login; GNOME needs keyd's shell extension and one log out and in.\n(2) xremap with its GNOME extension: the same map per app, but a new Rust tool on kovacs. Cost M, plus the new dependency.\n(3) Close 5a84: GTK4 apps on kovacs keep Ctrl+C and Ctrl+V, and the sleeve-agents guide says gtk.css reaches GTK3 apps only. Cost XS, one doc line, which I can make now.\ncc recommends (3), unless hv wants the keys in Nautilus enough to run a login daemon for them; then (1).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
