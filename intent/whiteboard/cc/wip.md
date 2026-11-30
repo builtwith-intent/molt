@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-11-30 16:26Z
+heartbeat_at: 2026-11-30 17:27Z
 status: active
-focus: "30 Nov, fold: cc-round at b6d0ce1d holds cc's stack; round 2 (01M8PK5GGW8H6S1RZX6RHWH3RY) waits in the Desk's queue for the bounce, to start only on devbin-vc's GO."
+focus: "30 Nov: Molt v1.5.0 is out at 61df3ff8 with cc's round. cc holds, with no work, for its next word from molt-vc."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Molt's release round (hv decision 39): cc-round at b6d0ce1d, off c23d60fb, is green and ready for vc to land (run 1 red 11 of 11; round 2 bash 5 agents.bats 49 of 49 and bash 3.2 suite 662 of 662). After the landing, cc removes the cc-round and cc-round-red worktrees. (edited)
+_(none)_
 
 ## TODO
 

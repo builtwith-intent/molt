@@ -1,0 +1,16 @@
+{
+  "id": "01M8PQYH1ZD40WGJPAW9EMDCCT",
+  "ts": "2026-11-30T17:27:24.991Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 17,
+    "text": "Molt's release round (hv decision 39), done: cc's stack landed on main at 5abfd723 (I88123b6, STeb98aaf/f942, ST0cce65f/286f, 8e26, 48dd, and 5a84's runbook line under hv decision 40), proven by run 1 (red 11 of 11) and round 2 (bash 5 and bash 3.2 green), and shipped in Molt v1.5.0 at 61df3ff8. cc removed the cc-round and cc-round-red worktrees and the cc-round branch."
+  }
+}
