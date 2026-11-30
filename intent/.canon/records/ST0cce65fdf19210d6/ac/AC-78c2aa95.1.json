@@ -1,0 +1,9 @@
+{
+  "id": "AC-78c2aa95.1",
+  "text": "The repo root carries the MIT LICENSE file that README and the formula name, and npm.sh's comment no longer says that the status line runs npx at every refresh.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "commit 4af737e8, its diff; landed at d68dabc4"
+  }
+}

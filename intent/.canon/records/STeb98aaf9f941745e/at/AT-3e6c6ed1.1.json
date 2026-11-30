@@ -1,0 +1,10 @@
+{
+  "id": "AT-3e6c6ed1.1",
+  "kind": "test",
+  "file": "test/molt.bats:997",
+  "covers": [
+    "AC-3e6c6ed1.1"
+  ],
+  "status": "green",
+  "note": "red at 5d2028c7 under bash 5, Desk ask 01M8PJK7JM9F6APN14ZBH6XG05; green at 2944a400 under bash 5 and bash 3.2, Desk ask 01M8PJK7JM9F6APN14ZBH6XG05; landed at d68dabc4"
+}

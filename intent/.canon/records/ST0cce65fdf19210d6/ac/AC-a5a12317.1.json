@@ -1,0 +1,9 @@
+{
+  "id": "AC-a5a12317.1",
+  "text": "pr-checks.yml's documentation job fetches the whole history, so it can warn, and its commit-message job reads only the pull request's own commits.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "commit cdc0e53a; the replay of each fixed job passed in Desk ask 01M8PH61VZSJKYWVK31G9Z7Y3C; landed at d68dabc4"
+  }
+}

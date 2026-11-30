@@ -1,0 +1,9 @@
+{
+  "id": "AC-34e58256.1",
+  "text": "docs/guides/sleeve-agents.md names .claude/settings.json as the settings file that a session reads only from its start directory, as Claude Code's settings docs say.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "commit 1c59c87a, its diff and molt-dc's read of Claude Code's settings docs; landed at d68dabc4"
+  }
+}

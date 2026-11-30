@@ -1,0 +1,10 @@
+{
+  "id": "AT-e1b5cecb.1",
+  "kind": "test",
+  "file": "test/liberators/utilz.bats:310",
+  "covers": [
+    "AC-e1b5cecb.1"
+  ],
+  "status": "green",
+  "note": "red at cdc0e53a under bash 5, Desk ask 01M8PH61VZSJKYWVK31G9Z7Y3C; green at 2944a400 under bash 5 and bash 3.2, Desk ask 01M8PJK7JM9F6APN14ZBH6XG05; landed at d68dabc4"
+}

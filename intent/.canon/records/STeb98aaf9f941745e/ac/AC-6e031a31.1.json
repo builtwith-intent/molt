@@ -1,0 +1,8 @@
+{
+  "id": "AC-6e031a31.1",
+  "text": "On Linux, the timesyncd liberator installs the sleeve's instances/<host>/timesyncd.conf as molt.conf in systemd-timesyncd's drop-in directory and restarts the service; its check fails on a missing or different drop-in or an inactive service.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
