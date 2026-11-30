@@ -1341,6 +1341,53 @@ molt_gsettings_unreachable() {
   molt_report_faults "$1" "$2" "$3" "$MOLT_GSETTINGS_FAULT"
 }
 
+# --- GNOME dock ---
+
+# GNOME's dock favourites as gsettings prints them, eg ['a.desktop'], or
+# @as [] for an empty dock. Prints nothing, and fails, where gsettings cannot
+# answer, which is no GNOME.
+molt_dock_favourites() {
+  molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null
+}
+
+# The one writer of GNOME's dock favourites, for every liberator: sets them to
+# $1, a GVariant string array such as ['a.desktop', 'b.desktop']. Fails when
+# gsettings refuses the set, with its words on stderr (ST0cce65f/286f).
+molt_dock_favourites_set() {
+  molt_gsettings set org.gnome.shell favorite-apps "$1"
+}
+
+# True when GNOME's dock answers with favourites that lack the app $1, eg
+# code.desktop. False where the app is pinned, or where gsettings cannot
+# answer.
+molt_dock_lacks() {
+  local favorites
+  favorites="$(molt_dock_favourites)" || favorites=""
+  [[ -n "$favorites" && "$favorites" != *"'$1'"* ]]
+}
+
+# Pins the app $1 (eg code.desktop), called $2 (eg VS Code), after the dock's
+# favourites, for the liberator $3, where molt_dock_lacks it. An empty dock,
+# which gsettings prints as @as [], takes the app with no ", " ahead of it.
+# Fails, naming the app through molt_error, when the set is refused.
+molt_dock_pin() {
+  local app="$1" name="$2" label="$3" favorites entry
+  molt_dock_lacks "$app" || return 0
+  favorites="$(molt_dock_favourites)" || favorites=""
+  # A variable, because bash 3.2 keeps the backslashes of \' in a
+  # substitution's replacement (issue 0085).
+  entry="'$app'"
+  case "$favorites" in
+    "@as []" | "[]") favorites="[$entry]" ;;
+    *) favorites="${favorites/]/, $entry]}" ;;
+  esac
+  if ! molt_dock_favourites_set "$favorites"; then
+    molt_error "$label: could not add $name to the GNOME dock favorites"
+    return 1
+  fi
+  molt_info "Added $name to GNOME dock favorites"
+}
+
 # --- Claude Code ---
 
 # Where Claude Code keeps its state on this machine: CLAUDE_CONFIG_DIR when it
@@ -1472,35 +1519,41 @@ molt_claude_processes() {
 # Where Claude Code reads its managed settings, which nothing a user or an agent
 # writes can override: managed-settings.json, and the drop-ins beside it in
 # managed-settings.d/. Root-owned; molt writes molt-sysadm.json there through
-# sudo, and its sidecar, and nothing else (ST0006 WP06). MOLT_CLAUDE_MANAGED_DIR
-# stands in for it where set, which the tests do, so no test reaches the host's
-# (issue 0061).
+# sudo, and its sidecar, and nothing else (ST0006 WP06). The platform's dir is
+# in constants.sh, and MOLT_CLAUDE_MANAGED_DIR stands in for it where set, which
+# the tests do, so no test reaches the host's (issue 0061).
 molt_claude_managed_dir() {
   if [[ -n "${MOLT_CLAUDE_MANAGED_DIR:-}" ]]; then
     echo "$MOLT_CLAUDE_MANAGED_DIR"
     return 0
   fi
   case "$(molt_platform)" in
-    macos) echo "/Library/Application Support/ClaudeCode" ;;
-    *)     echo "/etc/claude-code" ;;
+    macos) echo "$MOLT_CLAUDE_MANAGED_DIR_MACOS" ;;
+    *)     echo "$MOLT_CLAUDE_MANAGED_DIR_LINUX" ;;
   esac
 }
 
-# Where AppArmor reads its profiles on a Linux sleeve. Root-owned, and AppArmor
-# loads every file in it at boot, so molt writes bwrap-userns-restrict there
-# through sudo and nothing else: its sidecar and the distro's copy are in
-# molt_apparmor_state_dir (issues 0032, 0099). MOLT_APPARMOR_DIR stands in for
-# it where set, which the tests do, so no test reaches the host's (issue 0061).
+# Where AppArmor reads its profiles on a Linux sleeve, MOLT_APPARMOR_DIR in
+# constants.sh. Root-owned, and AppArmor loads every file in it at boot, so
+# molt writes bwrap-userns-restrict there through sudo and nothing else: its
+# sidecar and the distro's copy are in molt_apparmor_state_dir (issues 0032,
+# 0099).
 molt_apparmor_dir() {
-  echo "${MOLT_APPARMOR_DIR:-/etc/apparmor.d}"
+  echo "$MOLT_APPARMOR_DIR"
 }
 
 # Where molt keeps, root-owned, what it holds of the profiles it writes in
-# molt_apparmor_dir: their sidecars, and the distro's copy of the one it
-# replaced (issue 0099). MOLT_APPARMOR_STATE_DIR stands in for it where set,
-# as MOLT_APPARMOR_DIR does.
+# molt_apparmor_dir, MOLT_APPARMOR_STATE_DIR in constants.sh: their sidecars,
+# and the distro's copy of the one it replaced (issue 0099).
 molt_apparmor_state_dir() {
-  echo "${MOLT_APPARMOR_STATE_DIR:-/var/lib/molt/apparmor}"
+  echo "$MOLT_APPARMOR_STATE_DIR"
+}
+
+# True when this sleeve's kernel has AppArmor enabled, read unprivileged from
+# MOLT_APPARMOR_ENABLED_FILE. Where it is not, no profile restricts anything,
+# and a load fails (issue I88123b6).
+molt_apparmor_enabled() {
+  [[ -r "$MOLT_APPARMOR_ENABLED_FILE" ]] && [[ "$(< "$MOLT_APPARMOR_ENABLED_FILE")" == Y ]]
 }
 
 # True when this sleeve's AppArmor parses the profile file $1, read with the
@@ -2532,8 +2585,9 @@ cmd_doctor() {
   fi
 
   # The sandbox profile (issue 0032): on a Linux sleeve with an ops or docs
-  # agent, molt's bwrap-userns-restrict is in place and bwrap's children can
-  # make the sandbox's user namespace; on any other, none of molt's is left.
+  # agent and AppArmor enabled, molt's bwrap-userns-restrict is in place and
+  # bwrap's children can make the sandbox's user namespace; on any other, none
+  # of molt's is left.
   checks=$((checks + 1))
   local sandbox_state sandbox_faults sandbox_fault
   if sandbox_state="$(molt_agent_sandbox_state)"; then
@@ -2547,6 +2601,9 @@ cmd_doctor() {
       unowned) sandbox_fault="none needed; not molt's, left as is" ;;
       *)       sandbox_fault="none needed, and none of molt's here" ;;
     esac
+    if molt_agent_sandbox_apparmor_off; then
+      sandbox_fault="none needed: AppArmor is not enabled"
+    fi
     echo "Checking sandbox profile... ✓ $sandbox_fault"
   else
     echo "Checking sandbox profile... ⚠"

@@ -54,17 +54,17 @@ BACKUP_ATTACH_FIXED_S=4
 BACKUP_ATTACH_WARN_PCT=75
 # A successful backup older than this is stale.
 BACKUP_MAX_AGE_DAYS=3
-# SuperDuper's own state. Overridable so tests can stand a fixture in for it;
-# nothing in a sleeve should ever set these.
-MOLT_SD_TILES="${MOLT_SD_TILES:-/Library/Application Support/SuperDuper4/tiles.json}"
-MOLT_SD_SCHEDULER_LOG="${MOLT_SD_SCHEDULER_LOG:-/Library/Logs/SuperDuper 4/scheduler.log}"
+# SuperDuper's own state is at MOLT_SD_TILES and MOLT_SD_SCHEDULER_LOG, in
+# constants.sh.
 
 # Sets each MOLT_BACKUP_* value to what this sleeve's vars.sh exports, empty
 # when it exports none, since the file declares and not the environment molt
 # runs in; and fails, saying which, when one it needs is empty.
 # They are read through molt_instance_var, in a subshell: sourced into molt's
 # own shell, an unset name in vars.sh ended molt under its nounset, and
-# backup_check, whose stderr molt discards, died without a word.
+# backup_check died without a word, as resleeve then discarded a check's
+# stderr. resleeve now shows a check's error lines that stand after install
+# (ST0cce65f/a1ad).
 _backup_vars() {
   local vars v value missing=()
   if ! vars="$(molt_instance_file vars.sh)"; then

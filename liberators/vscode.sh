@@ -20,6 +20,20 @@ _vscode_has_code() {
   return 1
 }
 
+# The links vscode_install makes from the user repo $1, one
+# "source<TAB>target" line each: settings.json and keybindings.json, each
+# where the repo has it, in VS Code's user settings directory. check, install
+# and verify all read this one list, so a settings file that links to the
+# wrong file is a fault (ST0cce65f/8e26).
+_vscode_links() {
+  local vf settings_dir
+  settings_dir="$(_vscode_settings_dir)"
+  for vf in settings.json keybindings.json; do
+    [[ -f "$1/config/vscode/$vf" ]] || continue
+    printf '%s\t%s\n' "$1/config/vscode/$vf" "$settings_dir/$vf"
+  done
+}
+
 vscode_check() {
   local ok=0
 
@@ -31,30 +45,14 @@ vscode_check() {
 
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" ]] && [[ -f "$user_repo/config/vscode/settings.json" ]]; then
-    local settings_dir
-    settings_dir="$(_vscode_settings_dir)"
-    # Report the file that is actually broken. Naming settings.json for a
-    # broken keybindings.json sends the reader to a healthy file.
-    local vf
-    for vf in settings.json keybindings.json; do
-      if [[ "$vf" == "keybindings.json" ]] \
-         && [[ ! -f "$user_repo/config/vscode/keybindings.json" ]]; then
-        continue
-      fi
-      if ! molt_link_healthy "$settings_dir/$vf"; then
-        molt_info "vscode: $vf $(molt_link_fault "$settings_dir/$vf")"
-        ok=1
-      fi
-    done
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_info "vscode: " "$(_vscode_links "$user_repo")" || ok=1
   fi
 
   # On Linux/GNOME, check VSCode is in dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_info "" vscode || ok=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"code.desktop"* ]]; then
+    if molt_dock_lacks code.desktop; then
       molt_info "vscode: not in GNOME dock favorites"
       ok=1
     fi
@@ -87,42 +85,12 @@ vscode_install() {
 
   local user_repo
   user_repo="$(molt_find_user_repo)" || return 1
-
-  # Symlink settings.json
-  if [[ -f "$user_repo/config/vscode/settings.json" ]]; then
-    local settings_dir
-    settings_dir="$(_vscode_settings_dir)"
-    mkdir -p "$settings_dir"
-    molt_link "$user_repo/config/vscode/settings.json" "$settings_dir/settings.json" || return 1
-  fi
-
-  # Symlink keybindings.json if present
-  if [[ -f "$user_repo/config/vscode/keybindings.json" ]]; then
-    local settings_dir
-    settings_dir="$(_vscode_settings_dir)"
-    molt_link "$user_repo/config/vscode/keybindings.json" "$settings_dir/keybindings.json" || return 1
-  fi
+  molt_link_all "$(_vscode_links "$user_repo")" || return 1
 
   # On Linux/GNOME, add to dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "" vscode || return 1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"code.desktop"* ]]; then
-      local entry="'code.desktop'" new_favorites
-      # gsettings prints an empty list as "@as []", which takes the entry with
-      # no ", " ahead of it. The entry is a variable because bash 3.2 keeps the
-      # backslashes of \' in a substitution's replacement (issue 0085).
-      case "$favorites" in
-        "@as []" | "[]") new_favorites="[$entry]" ;;
-        *) new_favorites="${favorites/]/, $entry]}" ;;
-      esac
-      if ! molt_gsettings set org.gnome.shell favorite-apps "$new_favorites"; then
-        molt_error "vscode: could not add VS Code to the GNOME dock favorites"
-        return 1
-      fi
-      molt_info "Added VS Code to GNOME dock favorites"
-    fi
+    molt_dock_pin code.desktop "VS Code" vscode || return 1
   fi
 
   molt_info "Liberator complete: vscode"
@@ -138,22 +106,8 @@ vscode_verify() {
 
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" ]] && [[ -f "$user_repo/config/vscode/settings.json" ]]; then
-    local settings_dir
-    settings_dir="$(_vscode_settings_dir)"
-    # Report the file that is actually broken. Naming settings.json for a
-    # broken keybindings.json sends the reader to a healthy file.
-    local vf
-    for vf in settings.json keybindings.json; do
-      if [[ "$vf" == "keybindings.json" ]] \
-         && [[ ! -f "$user_repo/config/vscode/keybindings.json" ]]; then
-        continue
-      fi
-      if ! molt_link_healthy "$settings_dir/$vf"; then
-        molt_error "VERIFY FAIL: VS Code $vf $(molt_link_fault "$settings_dir/$vf")"
-        errors=1
-      fi
-    done
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_error "VERIFY FAIL: " "$(_vscode_links "$user_repo")" || errors=1
   fi
 
   if [[ $errors -eq 0 ]]; then

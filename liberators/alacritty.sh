@@ -2,39 +2,40 @@
 # alacritty.sh — Liberator: Alacritty terminal emulator
 # Frees you from default terminals with a GPU-accelerated alternative.
 
-# Reports whether the installed config is wrong, for either form.
+# The link alacritty_install makes for the static form, as a
+# "source<TAB>target" line: the repo $1's alacritty.toml, where the repo
+# carries no template. A rendered config is not a link.
+_alacritty_links() {
+  [[ -f "$1/config/alacritty/alacritty.toml.tmpl" ]] && return 0
+  [[ -f "$1/config/alacritty/alacritty.toml" ]] || return 0
+  printf '%s\t%s\n' "$1/config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+}
+
+# Reports, through $1 (molt_info or molt_error) after the prefix $2, what is
+# wrong with the installed config, in whichever form the repo carries. Returns
+# non-zero when it reported anything.
 #
-# A rendered config is a regular FILE, so molt_link_healthy fails on it forever
-# and the liberator reinstalls every run. A linked config has no digest, so
+# A rendered config is a regular FILE, so a link check fails on it forever and
+# the liberator reinstalls every run. A linked config has no digest, so
 # molt_config_stale is meaningless for it. The right test depends on which form
 # the repo carries, which is exactly what writing-a-liberator.md's rule on
 # calling molt_config_stale in _check is about -- and the trap that switching
 # to molt_install_config would otherwise have set for whoever first renamed
-# this file to .tmpl.
-_alacritty_config_wrong() {
-  local user_repo target="$HOME/.config/alacritty/alacritty.toml"
+# this file to .tmpl. A link to the wrong file is a fault (ST0cce65f/8e26).
+_alacritty_report_config() {
+  local log="$1" prefix="$2" user_repo target="$HOME/.config/alacritty/alacritty.toml"
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  [[ -n "$user_repo" ]] || return 1
+  [[ -n "$user_repo" ]] || return 0
 
   # molt_config_stale takes the repo-relative source WITHOUT .tmpl, like
   # molt_install_config. Passing the absolute .tmpl path made it look for
   # alacritty.toml.tmpl.tmpl and answer "not stale" forever (issue 0007).
   if [[ -f "$user_repo/config/alacritty/alacritty.toml.tmpl" ]]; then
-    molt_config_stale "config/alacritty/alacritty.toml" "$target"
-  else
-    ! molt_link_healthy "$target"
+    molt_config_stale "config/alacritty/alacritty.toml" "$target" || return 0
+    "$log" "${prefix}$(molt_tilde "$target") differs from its template or instance vars -- re-rendering"
+    return 1
   fi
-}
-
-# Describes the fault, in whichever form applies.
-_alacritty_config_fault() {
-  local user_repo target="$HOME/.config/alacritty/alacritty.toml"
-  user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" && -f "$user_repo/config/alacritty/alacritty.toml.tmpl" ]]; then
-    echo "differs from its template or instance vars -- re-rendering"
-  else
-    molt_link_fault "$target"
-  fi
+  molt_report_link_faults "$log" "$prefix" "$(_alacritty_links "$user_repo")"
 }
 
 # True when the user repo carries an alacritty config in either form.
@@ -57,18 +58,13 @@ alacritty_check() {
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
   if [[ -n "$user_repo" ]] && _alacritty_config_present; then
-    if _alacritty_config_wrong; then
-      molt_info "alacritty: ~/.config/alacritty/alacritty.toml $(_alacritty_config_fault)"
-      ok=1
-    fi
+    _alacritty_report_config molt_info "alacritty: " || ok=1
   fi
 
   # On Linux/GNOME, check Alacritty is in the dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_info "" alacritty || ok=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"Alacritty.desktop"* ]]; then
+    if molt_dock_lacks Alacritty.desktop; then
       molt_info "alacritty: not in GNOME dock favorites"
       ok=1
     fi
@@ -98,18 +94,7 @@ alacritty_install() {
   # On Linux/GNOME, add Alacritty to dock favorites if not already there
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "" alacritty || return 1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"Alacritty.desktop"* ]]; then
-      # Append Alacritty.desktop to the favorites list
-      local new_favorites
-      new_favorites="${favorites/]/, \'Alacritty.desktop\']}"
-      if ! molt_gsettings set org.gnome.shell favorite-apps "$new_favorites"; then
-        molt_error "alacritty: gsettings could not add Alacritty to the GNOME dock favorites"
-        return 1
-      fi
-      molt_info "Added Alacritty to GNOME dock favorites"
-    fi
+    molt_dock_pin Alacritty.desktop Alacritty alacritty || return 1
   fi
 
   molt_info "Liberator complete: alacritty"
@@ -126,18 +111,13 @@ alacritty_verify() {
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
   if [[ -n "$user_repo" ]] && _alacritty_config_present; then
-    if _alacritty_config_wrong; then
-      molt_error "VERIFY FAIL: ~/.config/alacritty/alacritty.toml $(_alacritty_config_fault)"
-      errors=1
-    fi
+    _alacritty_report_config molt_error "VERIFY FAIL: " || errors=1
   fi
 
   # On Linux/GNOME, verify Alacritty is in dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "VERIFY FAIL: " alacritty || errors=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"Alacritty.desktop"* ]]; then
+    if molt_dock_lacks Alacritty.desktop; then
       molt_error "VERIFY FAIL: Alacritty not in GNOME dock favorites"
       errors=1
     fi

@@ -247,28 +247,26 @@ Set `os` in the manifest to restrict which platforms a liberator runs on. If a l
 
 ## GNOME dock integration
 
-For Linux apps that should appear in the GNOME dock:
+For Linux apps that should appear in the GNOME dock, pin the app in `<name>_install` and check for it in `<name>_check`:
 
 ```bash
+# In myapp_install:
 if [[ "$(molt_platform)" == "linux" ]]; then
   molt_gsettings_unreachable molt_error "" myapp || return 1
-  local favorites
-  favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-  if [[ -n "$favorites" ]] && [[ "$favorites" != *"myapp.desktop"* ]]; then
-    local entry="'myapp.desktop'" new_favorites
-    case "$favorites" in
-      "@as []" | "[]") new_favorites="[$entry]" ;;
-      *) new_favorites="${favorites/]/, $entry]}" ;;
-    esac
-    if ! molt_gsettings set org.gnome.shell favorite-apps "$new_favorites"; then
-      molt_error "myapp: could not add MyApp to the GNOME dock favorites"
-      return 1
-    fi
+  molt_dock_pin myapp.desktop MyApp myapp || return 1
+fi
+
+# In myapp_check:
+if [[ "$(molt_platform)" == "linux" ]]; then
+  molt_gsettings_unreachable molt_info "" myapp || ok=1
+  if molt_dock_lacks myapp.desktop; then
+    molt_info "myapp: not in GNOME dock favorites"
+    ok=1
   fi
 fi
 ```
 
-gsettings prints an empty list as `@as []`, which takes the first entry with no `, ` ahead of it. The entry is held in a variable because bash 3.2 keeps the backslashes of `\'` in a substitution's replacement. Never call bare `gsettings`. `molt_gsettings_unreachable` fails, naming why, when gsettings is on PATH but none reaches dconf, and passes when there is no gsettings at all, which is no GNOME; `molt_gsettings` runs the one that reaches dconf, and with no gsettings it fails, so `favorites` is empty and nothing is set. The `vscode` liberator is a worked example.
+`lib/molt.sh` is the one writer of the dock's favourites: a liberator never reads or sets `org.gnome.shell favorite-apps` itself. `molt_dock_pin` adds the app after the dock's favourites where it is not there, puts it alone on an empty dock, and fails, naming the app, when gsettings refuses the set. `molt_dock_lacks` is true only when the dock answers without the app. The `desktop` liberator sets the whole list through `molt_dock_favourites_set`. Never call bare `gsettings`. `molt_gsettings_unreachable` fails, naming why, when gsettings is on PATH but none reaches dconf, and passes when there is no gsettings at all, which is no GNOME. With no gsettings, the dock gives no answer, so nothing is set. The `vscode` liberator is a worked example.
 
 ## Testing
 

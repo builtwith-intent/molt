@@ -2,6 +2,16 @@
 # iterm2.sh — Liberator: iTerm2
 # Frees you from default Terminal.app with iTerm2 dynamic profiles.
 
+# The link iterm2_install makes from the user repo $1, as a
+# "source<TAB>target" line: molt's dynamic profile, where the repo has one.
+# check, install and verify all read it, so a profile that links to the wrong
+# file is a fault (ST0cce65f/8e26).
+_iterm2_links() {
+  [[ -f "$1/config/iterm2/molt-profile.json" ]] || return 0
+  printf '%s\t%s\n' "$1/config/iterm2/molt-profile.json" \
+    "$HOME/Library/Application Support/iTerm2/DynamicProfiles/molt-profile.json"
+}
+
 iterm2_check() {
   local ok=0
   local platform
@@ -20,12 +30,8 @@ iterm2_check() {
 
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" ]] && [[ -f "$user_repo/config/iterm2/molt-profile.json" ]]; then
-    local target="$HOME/Library/Application Support/iTerm2/DynamicProfiles/molt-profile.json"
-    if ! molt_link_healthy "$target"; then
-      molt_info "iterm2: dynamic profile $(molt_link_fault "$target")"
-      ok=1
-    fi
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_info "iterm2: " "$(_iterm2_links "$user_repo")" || ok=1
   fi
 
   return $ok
@@ -55,9 +61,7 @@ iterm2_install() {
     return 0
   fi
 
-  local target_dir="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
-  mkdir -p "$target_dir"
-  molt_link "$profile_src" "$target_dir/molt-profile.json" || return 1
+  molt_link_all "$(_iterm2_links "$user_repo")" || return 1
 
   molt_info "Liberator complete: iterm2"
 }
@@ -80,12 +84,8 @@ iterm2_verify() {
 
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" ]] && [[ -f "$user_repo/config/iterm2/molt-profile.json" ]]; then
-    local target="$HOME/Library/Application Support/iTerm2/DynamicProfiles/molt-profile.json"
-    if ! molt_link_healthy "$target"; then
-      molt_error "VERIFY FAIL: iTerm2 dynamic profile $(molt_link_fault "$target")"
-      errors=1
-    fi
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_error "VERIFY FAIL: " "$(_iterm2_links "$user_repo")" || errors=1
   fi
 
   if [[ $errors -eq 0 ]]; then

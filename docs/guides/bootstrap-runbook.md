@@ -200,6 +200,7 @@ GNOME desktop settings.
 - Config: `Molt-{user}/config/gtk/gtk.css`
 - Minimal styling overrides.
 - Linked into both `~/.config/gtk-3.0/gtk.css` and `~/.config/gtk-4.0/gtk.css`.
+- Its key bindings, eg Super+C and Super+V, reach GTK3 apps only. GTK4 reads no key bindings from CSS, so GTK4 apps, eg Nautilus, keep Ctrl+C and Ctrl+V (STeb98aaf/5a84).
 
 ---
 

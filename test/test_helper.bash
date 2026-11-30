@@ -48,10 +48,13 @@ export MOLT_AGT_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-agt"
 # Nor with the host's AppArmor profiles, Claude Code's managed settings or
 # systemd-timesyncd's drop-ins, which molt writes through sudo: the same, for
 # MOLT_APPARMOR_DIR, MOLT_APPARMOR_STATE_DIR, MOLT_CLAUDE_MANAGED_DIR and
-# MOLT_TIMESYNCD_DIR (issues 0061, 0099; STeb98aaf/6e03). setup gives each
-# test its own, made only by a test that wants them.
+# MOLT_TIMESYNCD_DIR (issues 0061, 0099; STeb98aaf/6e03). Nor with the host
+# kernel's word on whether AppArmor is enabled: the same, for
+# MOLT_APPARMOR_ENABLED_FILE (issue I88123b6). setup gives each test its own,
+# made only by a test that wants them.
 export MOLT_APPARMOR_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-apparmor.d"
 export MOLT_APPARMOR_STATE_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-apparmor-state"
+export MOLT_APPARMOR_ENABLED_FILE="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-apparmor-enabled"
 export MOLT_CLAUDE_MANAGED_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-managed"
 export MOLT_TIMESYNCD_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-timesyncd.conf.d"
 
@@ -108,6 +111,7 @@ molt_test_setup() {
     export MOLT_AGT_DIR="$BATS_TEST_TMPDIR/agt"
     export MOLT_APPARMOR_DIR="$BATS_TEST_TMPDIR/apparmor.d"
     export MOLT_APPARMOR_STATE_DIR="$BATS_TEST_TMPDIR/apparmor-state"
+    export MOLT_APPARMOR_ENABLED_FILE="$BATS_TEST_TMPDIR/apparmor-enabled"
     export MOLT_CLAUDE_MANAGED_DIR="$BATS_TEST_TMPDIR/managed"
     # A HOME of its own, so no test reads or writes the HOME of whoever runs
     # bats, nor a zsh it starts reads that HOME's .zshenv (issue 0065). A file
@@ -172,6 +176,38 @@ no_gsettings() {
 # fake there.
 gsettings_from_path() {
     unset _MOLT_GSETTINGS_STATUS
+}
+
+# A gsettings first on PATH that reaches dconf and keeps GNOME's dock
+# favourites in $GS_STORE/org.gnome.shell/favorite-apps, starting with the
+# list $1, eg "@as []" for an empty dock. A set fails, saying so on stderr,
+# while $GS_STORE/refuse is there. fake_dock prints the list it holds.
+install_fake_dock() {
+    export GS_STORE="$BATS_TEST_TMPDIR/gs"
+    mkdir -p "$BATS_TEST_TMPDIR/bin" "$GS_STORE/org.gnome.shell"
+    cat > "$BATS_TEST_TMPDIR/bin/gsettings" <<'FAKE'
+#!/bin/sh
+d="$GS_STORE/$2"
+case "$1" in
+  list-schemas) echo org.gnome.shell ;;
+  list-keys) echo favorite-apps ;;
+  set)
+    if [ -e "$GS_STORE/refuse" ]; then echo "set refused" >&2; exit 1; fi
+    printf '%s\n' "$4" > "$d/$3" ;;
+  get) cat "$d/$3" ;;
+esac
+FAKE
+    chmod +x "$BATS_TEST_TMPDIR/bin/gsettings"
+    printf '%s\n' "$1" > "$GS_STORE/org.gnome.shell/favorite-apps"
+    case ":$PATH:" in
+        *":$BATS_TEST_TMPDIR/bin:"*) ;;
+        *) export PATH="$BATS_TEST_TMPDIR/bin:$PATH" ;;
+    esac
+    gsettings_from_path
+}
+
+fake_dock() {
+    cat "$GS_STORE/org.gnome.shell/favorite-apps"
 }
 
 # Load a specific liberator for function-level testing
@@ -325,7 +361,8 @@ FAKE
 }
 
 # AppArmor in the test directory: $MOLT_APPARMOR_DIR, which setup points at
-# $BATS_TEST_TMPDIR/apparmor.d, made here, and a fake apparmor_parser, bwrap and
+# $BATS_TEST_TMPDIR/apparmor.d, made here, AppArmor enabled, as the kernel says
+# with Y in $MOLT_APPARMOR_ENABLED_FILE, and a fake apparmor_parser, bwrap and
 # unshare go first on PATH, with the fake sudo. The parser logs each call to
 # $BATS_TEST_TMPDIR/apparmor.log and exits FAKE_PARSER_STATUS, or
 # FAKE_PARSER_CHECK_STATUS for a -Q parse that loads nothing; bwrap exits
@@ -334,6 +371,7 @@ FAKE
 install_fake_apparmor() {
     install_fake_sudo
     mkdir -p "$MOLT_APPARMOR_DIR"
+    echo Y > "$MOLT_APPARMOR_ENABLED_FILE"
     cat > "$BATS_TEST_TMPDIR/bin/apparmor_parser" <<'FAKE'
 #!/usr/bin/env bash
 echo "apparmor_parser $*" >> "$BATS_TEST_TMPDIR/apparmor.log"

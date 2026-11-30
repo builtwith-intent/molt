@@ -175,6 +175,18 @@ _desktop_gtk_versions() {
   echo "gtk-3.0 gtk-4.0"
 }
 
+# The links desktop_install makes from the user repo $1, one
+# "source<TAB>target" line each: the GTK stylesheet, where the repo has one,
+# for each GTK version. check, install and verify all read this one list, so a
+# stylesheet that links to the wrong file is a fault (ST0cce65f/8e26).
+_desktop_links() {
+  local gv
+  [[ -f "$1/config/gtk/gtk.css" ]] || return 0
+  for gv in $(_desktop_gtk_versions); do
+    printf '%s\t%s\n' "$1/config/gtk/gtk.css" "$HOME/.config/$gv/gtk.css"
+  done
+}
+
 desktop_check() {
   local ok=0
   local platform
@@ -209,14 +221,8 @@ desktop_check() {
   # Check GTK config
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" ]] && [[ -f "$user_repo/config/gtk/gtk.css" ]]; then
-    local gv
-    for gv in $(_desktop_gtk_versions); do
-      if ! molt_link_healthy "$HOME/.config/$gv/gtk.css"; then
-        molt_info "desktop: ~/.config/${gv}/gtk.css $(molt_link_fault "$HOME/.config/$gv/gtk.css")"
-        ok=1
-      fi
-    done
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_info "desktop: " "$(_desktop_links "$user_repo")" || ok=1
   fi
 
   # Dock favourites drift
@@ -229,7 +235,7 @@ desktop_check() {
     else
       local want have
       want="$(_desktop_favorites_wanted "$fav_file")"
-      have="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
+      have="$(molt_dock_favourites)" || have=""
       if [[ "$want" != "$have" ]]; then
         molt_info "desktop: dock favourites differ from ${fav_file#"$HOME/"}"
         ok=1
@@ -273,13 +279,7 @@ desktop_install() {
   # Install GTK config
   local user_repo
   user_repo="$(molt_find_user_repo)" || return 1
-  if [[ -f "$user_repo/config/gtk/gtk.css" ]]; then
-    local gv
-    for gv in $(_desktop_gtk_versions); do
-      mkdir -p "$HOME/.config/$gv"
-      molt_link "$user_repo/config/gtk/gtk.css" "$HOME/.config/$gv/gtk.css" || return 1
-    done
-  fi
+  molt_link_all "$(_desktop_links "$user_repo")" || return 1
 
   # Dock favourites
   local fav_file
@@ -291,7 +291,7 @@ desktop_install() {
     else
       local want
       want="$(_desktop_favorites_wanted "$fav_file")"
-      if molt_gsettings set org.gnome.shell favorite-apps "$want" 2>/dev/null; then
+      if molt_dock_favourites_set "$want" 2>/dev/null; then
         molt_info "Dock favourites set from ${fav_file#"$HOME/"}"
       else
         molt_warn "desktop: could not set dock favourites (gsettings refused '${want}')"
@@ -336,14 +336,8 @@ desktop_verify() {
   # _install links the GTK stylesheet, so verify checks it too.
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
-  if [[ -n "$user_repo" ]] && [[ -f "$user_repo/config/gtk/gtk.css" ]]; then
-    local gv
-    for gv in $(_desktop_gtk_versions); do
-      if ! molt_link_healthy "$HOME/.config/$gv/gtk.css"; then
-        molt_error "VERIFY FAIL: ~/.config/${gv}/gtk.css $(molt_link_fault "$HOME/.config/$gv/gtk.css")"
-        errors=1
-      fi
-    done
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_error "VERIFY FAIL: " "$(_desktop_links "$user_repo")" || errors=1
   fi
 
   [[ $errors -eq 0 ]] || return 1

@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 # liberator.sh — Liberator loading and execution framework
-# Each liberator frees you from a default. This is the runner.
-
-# Directory containing liberator scripts
-MOLT_LIBERATORS_DIR="${MOLT_LIBERATORS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../liberators" && pwd)}"
+# Each liberator frees you from a default. This is the runner. The directory of
+# the liberator scripts, MOLT_LIBERATORS_DIR, is in constants.sh.
 
 # Track loaded liberators (space-delimited string for bash 3.2 compat)
 _MOLT_LOADED_LIBERATORS=" "

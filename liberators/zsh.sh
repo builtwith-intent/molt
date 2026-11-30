@@ -159,6 +159,17 @@ _zsh_iterm2_ssh_colors_fault() {
   esac
 }
 
+# Every link zsh_install makes, one "source<TAB>target" line each. check,
+# install and verify all read this one list, so each of .zshrc, .zshenv and
+# .zprofile is checked, and one that links to the wrong file is a fault
+# (ST0cce65f/8e26).
+_zsh_links() {
+  local zf
+  for zf in zshrc zshenv zprofile; do
+    printf '%s\t%s\n' "$1/config/zsh/$zf" "$HOME/.$zf"
+  done
+}
+
 zsh_check() {
   local ok=0
 
@@ -194,15 +205,7 @@ zsh_check() {
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
   if [[ -n "$user_repo" ]]; then
-    # _install links .zshrc, .zshenv and .zprofile, so each must be checked.
-    # Checking only .zshrc let a broken .zshenv or .zprofile report healthy.
-    local zf
-    for zf in .zshrc .zshenv .zprofile; do
-      if ! molt_link_healthy "$HOME/$zf"; then
-        molt_info "zsh: ~/${zf} $(molt_link_fault "$HOME/$zf")"
-        ok=1
-      fi
-    done
+    molt_report_link_faults molt_info "zsh: " "$(_zsh_links "$user_repo")" || ok=1
 
     local colors_fault
     colors_fault="$(_zsh_iterm2_ssh_colors_fault)"
@@ -251,9 +254,7 @@ zsh_install() {
   local user_repo
   user_repo="$(molt_find_user_repo)" || return 1
 
-  molt_link "$user_repo/config/zsh/zshrc" "$HOME/.zshrc" || return 1
-  molt_link "$user_repo/config/zsh/zshenv" "$HOME/.zshenv" || return 1
-  molt_link "$user_repo/config/zsh/zprofile" "$HOME/.zprofile" || return 1
+  molt_link_all "$(_zsh_links "$user_repo")" || return 1
 
   molt_install_config "config/starship/starship.toml" "$HOME/.config/starship.toml" || return 1
 
@@ -276,15 +277,14 @@ zsh_verify() {
     errors=1
   fi
 
-  # _install links each of them; verifying only .zshrc let a broken .zshenv or
-  # .zprofile pass verify after passing check. Same gap, one phase later.
-  local zf
-  for zf in .zshrc .zshenv .zprofile; do
-    if ! molt_link_healthy "$HOME/$zf"; then
-      molt_error "VERIFY FAIL: ~/${zf} $(molt_link_fault "$HOME/$zf")"
-      errors=1
-    fi
-  done
+  local user_repo
+  user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
+  if [[ -z "$user_repo" ]]; then
+    molt_error "VERIFY FAIL: user config repo not found, so the zsh config links were not checked"
+    errors=1
+  else
+    molt_report_link_faults molt_error "VERIFY FAIL: " "$(_zsh_links "$user_repo")" || errors=1
+  fi
 
   if [[ $errors -eq 0 ]]; then
     molt_info "Verified: zsh liberator is fully operational"

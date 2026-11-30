@@ -10,11 +10,10 @@ TACTILE_UUID="tactile@lundal.io"
 TACTILE_SCHEMA="org.gnome.shell.extensions.tactile"
 TACTILE_EXT_DIR="$HOME/.local/share/gnome-shell/extensions/$TACTILE_UUID"
 
-# gsettings reads Tactile's schema from the system schema dir, where install
-# puts a copy of the extension's own. MOLT_SYSTEM_SCHEMA_DIR stands in for it in
-# tests.
+# gsettings reads Tactile's schema from the system schema dir,
+# MOLT_SYSTEM_SCHEMA_DIR in constants.sh, where install puts a copy of the
+# extension's own.
 TACTILE_SCHEMA_XML="$TACTILE_SCHEMA.gschema.xml"
-TACTILE_SYSTEM_SCHEMA_DIR="${MOLT_SYSTEM_SCHEMA_DIR:-/usr/share/glib-2.0/schemas}"
 
 # Default activation binding. A sleeve that needs a different one exports
 # MOLT_TACTILE_ACTIVATE in its instance vars.sh — the binding is the one piece
@@ -42,13 +41,13 @@ _tiling_activate() {
 # (issue 0014).
 _tiling_schema_fault() {
   local ours="$TACTILE_EXT_DIR/schemas/$TACTILE_SCHEMA_XML"
-  local installed="$TACTILE_SYSTEM_SCHEMA_DIR/$TACTILE_SCHEMA_XML"
+  local installed="$MOLT_SYSTEM_SCHEMA_DIR/$TACTILE_SCHEMA_XML"
   if [[ ! -f "$ours" ]]; then
     echo "cannot be checked: $ours is missing"
     return 1
   fi
   if [[ ! -f "$installed" ]]; then
-    echo "is not installed in $TACTILE_SYSTEM_SCHEMA_DIR"
+    echo "is not installed in $MOLT_SYSTEM_SCHEMA_DIR"
     return 0
   fi
   # cmp exits 1 when the files differ and 2 when it could not compare them.
@@ -56,7 +55,7 @@ _tiling_schema_fault() {
   cmp -s "$ours" "$installed" || rc=$?
   case "$rc" in
     0) ;;
-    1) echo "in $TACTILE_SYSTEM_SCHEMA_DIR is not the installed extension's" ;;
+    1) echo "in $MOLT_SYSTEM_SCHEMA_DIR is not the installed extension's" ;;
     *)
       echo "cannot be checked: cmp could not compare $ours with $installed"
       return 1
@@ -72,21 +71,21 @@ _tiling_schema_fault() {
 # a file it cannot parse and still exits 0.
 _tiling_install_schema() {
   local ours="$TACTILE_EXT_DIR/schemas/$TACTILE_SCHEMA_XML"
-  local installed="$TACTILE_SYSTEM_SCHEMA_DIR/$TACTILE_SCHEMA_XML"
+  local installed="$MOLT_SYSTEM_SCHEMA_DIR/$TACTILE_SCHEMA_XML"
   if ! glib-compile-schemas --strict --dry-run "$TACTILE_EXT_DIR/schemas"; then
     molt_error "tiling: Tactile's own schema does not compile, so it was not installed: $ours"
     return 1
   fi
   local why
   if ! why="$(molt_sudo_install "$ours" "$installed")"; then
-    molt_error "tiling: could not install Tactile's gsettings schema into $TACTILE_SYSTEM_SCHEMA_DIR: $why"
+    molt_error "tiling: could not install Tactile's gsettings schema into $MOLT_SYSTEM_SCHEMA_DIR: $why"
     return 1
   fi
-  if ! sudo glib-compile-schemas "$TACTILE_SYSTEM_SCHEMA_DIR/"; then
+  if ! sudo glib-compile-schemas "$MOLT_SYSTEM_SCHEMA_DIR/"; then
     if why="$(molt_sudo_remove "$installed")"; then
-      molt_error "tiling: could not compile the schemas in $TACTILE_SYSTEM_SCHEMA_DIR, so Tactile's copy was taken back out"
+      molt_error "tiling: could not compile the schemas in $MOLT_SYSTEM_SCHEMA_DIR, so Tactile's copy was taken back out"
     else
-      molt_error "tiling: could not compile the schemas in $TACTILE_SYSTEM_SCHEMA_DIR, nor take Tactile's copy back out ($why). Remove $installed by hand, or the next check passes over a stale database"
+      molt_error "tiling: could not compile the schemas in $MOLT_SYSTEM_SCHEMA_DIR, nor take Tactile's copy back out ($why). Remove $installed by hand, or the next check passes over a stale database"
     fi
     return 1
   fi

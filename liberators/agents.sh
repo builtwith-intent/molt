@@ -228,15 +228,19 @@ _agents_sandbox_take() {
 
 # Puts this sleeve's sandbox profile right. First moves molt's files that molt
 # 1.4.5 and earlier kept beside the profile, where AppArmor loads them at boot,
-# to their places in molt_apparmor_state_dir (issue 0099). Where a Linux sleeve
+# to their places in molt_apparmor_state_dir (issue 0099), and keeps the
+# distro's new file from an apparmor update as the distro's copy
+# (STeb98aaf/f942). Where a Linux sleeve
 # gives an ops or docs agent a home: checks this sleeve's AppArmor parses
 # molt's, keeps the distro's profile once as .molt-orig, installs molt's, its
 # sidecar first, then loads it and tries bwrap; loads molt's again where it is
 # in place but bwrap's children are still refused, or where files were moved.
 # Where none is wanted and molt's is in place: puts the distro's back and loads
-# it, then removes the sidecar and the orig. Any other profile is left.
+# it, then removes the sidecar and the orig. Any other profile is left. Where
+# AppArmor is not enabled, nothing is loaded, and a sleeve that would take
+# molt's profile says why it takes none (issue I88123b6).
 _agents_sandbox() {
-  local state target orig src why old new moved=0 status=0
+  local state target orig src why old new update unloaded="" moved=0 status=0
   target="$(molt_agent_sandbox_target)"
   orig="$(molt_agent_sandbox_orig)"
   src="$(molt_agent_sandbox_source)"
@@ -256,6 +260,21 @@ _agents_sandbox() {
     molt_info "Moved: $(molt_tilde "$old") -> $(molt_tilde "$new")"
     moved=1
   done <<< "$(molt_agent_sandbox_strays)"
+  # The distro's new file from an apparmor update is kept as the distro's, so
+  # a later restore puts back the distro's file as it is now; dpkg's
+  # .dpkg-dist goes once it is kept (STeb98aaf/f942).
+  update="$(molt_agent_sandbox_update)"
+  if [[ -n "$update" ]] && ! cmp -s "$update" "$orig"; then
+    if ! why="$(molt_sudo_install "$update" "$orig")"; then
+      molt_error "agents: sandbox profile: $why"
+      return 1
+    fi
+    molt_info "Kept the distro's updated $(molt_tilde "$update") as $(molt_tilde "$orig")"
+  fi
+  if [[ "$update" == "${target}.dpkg-dist" ]] && ! why="$(molt_sudo_remove "$update")"; then
+    molt_error "agents: sandbox profile: $why"
+    return 1
+  fi
   if ! state="$(molt_agent_sandbox_state)"; then
     molt_error "agents: sandbox profile: $state, so nothing was written"
     return 1
@@ -269,7 +288,11 @@ _agents_sandbox() {
       fi ;;
   esac
   case "$state" in
-    absent | unowned) return 0 ;;
+    absent | unowned)
+      if molt_agent_sandbox_apparmor_off; then
+        molt_info "No sandbox profile needed: AppArmor is not enabled, so no profile restricts bwrap"
+      fi
+      return 0 ;;
     current)
       # The kernel may hold what AppArmor loaded at boot from the moved copy,
       # the distro's profiles in place of molt's.
@@ -293,14 +316,16 @@ _agents_sandbox() {
       fi
       # The sidecar and the orig go only once the distro's is back and loaded,
       # so a run cut short, or a load refused, leaves a profile molt still
-      # answers for.
+      # answers for. With AppArmor not enabled, the kernel holds no profile,
+      # and nothing is loaded.
+      molt_apparmor_enabled || unloaded="; AppArmor is not enabled, so nothing was loaded"
       if ! why="$(molt_sudo_install "$orig" "$target")" \
-          || ! why="$(molt_apparmor_load "$target")" \
+          || { [[ -z "$unloaded" ]] && ! why="$(molt_apparmor_load "$target")"; } \
           || ! why="$(molt_sudo_remove "$(molt_root_file_sidecar "$target")" "$orig")"; then
         molt_error "agents: sandbox profile: $why"
         return 1
       fi
-      molt_info "Restored the distro's $(molt_tilde "$target") from $(molt_tilde "$orig")"
+      molt_info "Restored the distro's $(molt_tilde "$target") from $(molt_tilde "$orig")$unloaded"
       return 0 ;;
     foreign)
       # Only the distro's is replaced: kept first, or kept already by a run cut

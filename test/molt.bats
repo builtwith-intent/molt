@@ -1451,6 +1451,17 @@ _floor_sleeve() {
     assert_output_contains "Checking sandbox profile... ✓ none needed, and none of molt's here"
 }
 
+@test "doctor's sandbox profile check passes on a Linux ops sleeve whose AppArmor is not enabled, with the distro's profile in place, and says why it needs none (issue I88123b6)" {
+    _floor_sleeve
+    mkdir -p "$REPO/config/agents/roles/ops"
+    printf '[stack]\nname = "test"\n\n[[agent]]\nrole = "ops"\n' > "$INSTANCE/molt.toml"
+    eval 'molt_platform() { echo linux; }'
+    echo "the distro's profile" > "$BATS_TEST_TMPDIR/apparmor.d/bwrap-userns-restrict"
+    echo N > "$MOLT_APPARMOR_ENABLED_FILE"
+    run cmd_doctor
+    grep -qxF -- "Checking sandbox profile... ✓ none needed: AppArmor is not enabled" <<< "$output"
+}
+
 # Fails naming each ✓ line in $output that names a path, tilde or absolute.
 refute_path_on_pass() {
     local line found=""

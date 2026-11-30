@@ -1094,6 +1094,26 @@ _sandbox_sleeve() {
     [ "$output" = "/var/lib/molt/apparmor" ]
 }
 
+# The course's WSL2 devvm, 30 Nov 2026: AppArmor disabled at boot, and molt
+# resleeve put molt's sandbox profile in place, then failed to load it (issue
+# I88123b6).
+@test "whether AppArmor is enabled is the test's: MOLT_APPARMOR_ENABLED_FILE stands in for the kernel's /sys/module/apparmor/parameters/enabled, where Y is enabled, and N or no file is not (issue I88123b6)" {
+    setup_agents
+    [ "$MOLT_APPARMOR_ENABLED_FILE" = "$BATS_TEST_TMPDIR/apparmor-enabled" ]
+    local libs='source "$MOLT_LIB_DIR/constants.sh"; source "$MOLT_LIB_DIR/molt.sh"'
+    run env -u MOLT_APPARMOR_ENABLED_FILE bash -c "$libs; echo \"\$MOLT_APPARMOR_ENABLED_FILE\""
+    assert_success
+    [ "$output" = "/sys/module/apparmor/parameters/enabled" ]
+    run molt_apparmor_enabled
+    assert_failure
+    echo Y > "$MOLT_APPARMOR_ENABLED_FILE"
+    run molt_apparmor_enabled
+    assert_success
+    echo N > "$MOLT_APPARMOR_ENABLED_FILE"
+    run molt_apparmor_enabled
+    assert_failure
+}
+
 @test "the managed floor is the test's: molt_claude_managed_dir answers MOLT_CLAUDE_MANAGED_DIR, in this shell and in a fresh one, and the platform's root-owned dir without it (issue 0061)" {
     setup_agents
     [ "$MOLT_CLAUDE_MANAGED_DIR" = "$BATS_TEST_TMPDIR/managed" ]
@@ -1165,16 +1185,18 @@ _sandbox_sleeve() {
     refute_output_contains "$PROFILE"
     [ ! -e "$BATS_TEST_TMPDIR/sudo.log" ]
 
-    # A distro update that rewrote the file reads as stale, and molt's goes
-    # back; the distro's first copy is never overwritten.
+    # An apparmor update that put the distro's new file in molt's place reads
+    # as stale: molt's goes back, and the new file is kept as the distro's
+    # (STeb98aaf/f942).
     echo "the distro's next profile" > "$PROFILE"
     run agents_check
     assert_failure
     assert_output_contains "agents: sandbox profile: $PROFILE is not $PROFILE_SRC"
     run agents_install
     assert_success
+    assert_output_contains "Kept the distro's updated $PROFILE as $ORIG"
     cmp "$PROFILE_SRC" "$PROFILE"
-    [ "$(cat "$ORIG")" = "the distro's profile" ]
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
 
     # A run cut short after the distro's was put back, before the sidecar
     # went, is picked up where it stopped.
@@ -1184,7 +1206,7 @@ _sandbox_sleeve() {
     assert_success
     refute_output_contains "Kept the distro's"
     cmp "$PROFILE_SRC" "$PROFILE"
-    [ "$(cat "$ORIG")" = "the distro's profile" ]
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
 
     # Somebody else's in molt's place is neither replaced nor kept over the
     # distro's.
@@ -1197,7 +1219,7 @@ _sandbox_sleeve() {
     assert_failure
     assert_output_contains "agents: sandbox profile: $PROFILE is neither molt's nor the distro's kept in $ORIG, so molt leaves it"
     [ "$(cat "$PROFILE")" = "somebody's profile" ]
-    [ "$(cat "$ORIG")" = "the distro's profile" ]
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
     cp "$ORIG" "$PROFILE"
     agents_install >/dev/null
 
@@ -1208,6 +1230,37 @@ _sandbox_sleeve() {
     run molt_agent_sandbox_state
     assert_success
     [ "$output" = current ]
+}
+
+@test "an apparmor update that kept molt's sandbox profile, and left the distro's new file as .dpkg-dist, has that file kept as the distro's, and a later restore puts it back; a template molt changed keeps the distro's copy as it is (STeb98aaf/f942)" {
+    # AT-f9423278.1 (STeb98aaf AC-f9423278.1).
+    _sandbox_sleeve
+    agents_install >/dev/null
+    echo "the distro's next profile" > "$PROFILE.dpkg-dist"
+    run agents_install
+    assert_success
+    assert_output_contains "Kept the distro's updated $PROFILE.dpkg-dist as $ORIG"
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
+    [ ! -e "$PROFILE.dpkg-dist" ]
+    cmp "$PROFILE_SRC" "$PROFILE"
+
+    # A template molt changed reads as stale too, but the file is still what
+    # molt wrote, so the distro's copy stays as it is.
+    local src="$BATS_TEST_TMPDIR/profile.tmpl"
+    cp "$PROFILE_SRC" "$src"
+    echo "# a change" >> "$src"
+    eval "molt_agent_sandbox_source() { echo \"$src\"; }"
+    run agents_install
+    assert_success
+    refute_output_contains "Kept the distro's"
+    cmp "$src" "$PROFILE"
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
+
+    # A sleeve that no longer takes the profile gets the distro's new file.
+    write_manifest '[[agent]]' 'role = "ops"' 'enabled = false'
+    run agents_install
+    assert_success
+    [ "$(cat "$PROFILE")" = "the distro's next profile" ]
 }
 
 @test "the sandbox profile fails by name: sudo refusing, a profile that does not parse, apparmor_parser failing or absent, bwrap's children still refused, bwrap or unshare absent, a target that cannot be read; a Linux sleeve with no distro profile takes none" {
@@ -1380,6 +1433,61 @@ _sandbox_sleeve() {
     run agents_install
     assert_failure
     cmp "$PROFILE_SRC" "$PROFILE"
+}
+
+@test "a Linux ops sleeve whose AppArmor is not enabled, with the distro's sandbox profile in place, takes none: install writes nothing, loads nothing, and says why, and check passes (issue I88123b6)" {
+    _sandbox_sleeve
+    echo N > "$MOLT_APPARMOR_ENABLED_FILE"
+    run molt_agent_sandbox_wanted
+    assert_failure
+    run agents_install
+    assert_success
+    assert_output_contains "No sandbox profile needed: AppArmor is not enabled, so no profile restricts bwrap"
+    [ "$(cat "$PROFILE")" = "the distro's profile" ]
+    [ ! -e "$SIDECAR" ]
+    [ ! -e "$ORIG" ]
+    [ ! -e "$BATS_TEST_TMPDIR/sudo.log" ]
+    [ ! -e "$BATS_TEST_TMPDIR/apparmor.log" ]
+    # The ops home is rendered now, so nothing else stands in the check's way.
+    run agents_check
+    assert_success
+
+    # A kernel with no AppArmor built in has no such file, and is the same.
+    rm -f "$MOLT_APPARMOR_ENABLED_FILE"
+    run agents_install
+    assert_success
+    assert_output_contains "No sandbox profile needed: AppArmor is not enabled"
+    [ ! -e "$BATS_TEST_TMPDIR/sudo.log" ]
+
+    # A sleeve that takes none for another reason says nothing of AppArmor.
+    write_manifest '[[agent]]' 'role = "ops"' 'enabled = false'
+    run agents_install
+    assert_success
+    refute_output_contains "AppArmor is not enabled"
+}
+
+@test "a Linux ops sleeve whose AppArmor is not enabled, carrying molt's sandbox profile from a run that could not load it, fails the check saying why; install puts the distro's back, loads nothing, and removes the sidecar and the orig (issue I88123b6)" {
+    _sandbox_sleeve
+    # The devvm's run before the fix: molt's profile written, and its load
+    # refused.
+    FAKE_PARSER_STATUS=1 run agents_install
+    assert_failure
+    assert_output_contains "agents: sandbox profile: apparmor_parser could not load $PROFILE"
+    cmp "$PROFILE_SRC" "$PROFILE"
+    echo N > "$MOLT_APPARMOR_ENABLED_FILE"
+    run agents_check
+    assert_failure
+    assert_output_contains "agents: sandbox profile: $PROFILE is molt's, and this sleeve takes no sandbox profile: AppArmor is not enabled, so no profile restricts bwrap"
+    rm -f "$BATS_TEST_TMPDIR/apparmor.log"
+    FAKE_PARSER_STATUS=1 run agents_install
+    assert_success
+    assert_output_contains "Restored the distro's $PROFILE from $ORIG; AppArmor is not enabled, so nothing was loaded"
+    [ "$(cat "$PROFILE")" = "the distro's profile" ]
+    [ ! -e "$SIDECAR" ]
+    [ ! -e "$ORIG" ]
+    [ ! -e "$BATS_TEST_TMPDIR/apparmor.log" ]
+    run agents_check
+    assert_success
 }
 
 # kovacs, 3 Nov 2026: molt 1.4.5 kept the profile's sidecar and the distro's
