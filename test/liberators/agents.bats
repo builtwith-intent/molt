@@ -1233,6 +1233,7 @@ _sandbox_sleeve() {
 }
 
 @test "an apparmor update that kept molt's sandbox profile, and left the distro's new file as .dpkg-dist, has that file kept as the distro's, and a later restore puts it back; a template molt changed keeps the distro's copy as it is (STeb98aaf/f942)" {
+    # AT-f9423278.1 (STeb98aaf AC-f9423278.1).
     _sandbox_sleeve
     agents_install >/dev/null
     echo "the distro's next profile" > "$PROFILE.dpkg-dist"
