@@ -147,6 +147,7 @@ The framework discovers liberator scripts in `liberators/`, loads them on demand
 | keys           | keyd build from source, key remapping                         | linux        |
 | desktop        | GNOME keys, GTK stylesheet, dock favourites                   | linux        |
 | tiling         | Tactile GNOME extension grid tiling                           | linux        |
+| timesyncd      | systemd-timesyncd drop-in, from the sleeve's repo             | linux        |
 | vscode         | VS Code settings linking, CLI setup, dock pin                 | linux, macos |
 | dev-tools      | CLI tools (jq, tree, rg, fzf, curl)                           | linux, macos |
 | mise           | mise runtime manager, off in the templates                    | linux, macos |

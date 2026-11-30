@@ -88,6 +88,11 @@ MOLT_LOCAL_BIN="${MOLT_LOCAL_BIN:-$HOME/.local/bin}"
 # desktop session starts from (issue 0056).
 MOLT_ETC_ENVIRONMENT="${MOLT_ETC_ENVIRONMENT:-/etc/environment}"
 
+# systemd-timesyncd's drop-in directory on Linux, root-owned, where the
+# timesyncd liberator writes molt.conf through sudo and nothing else (Molt hv
+# decision 30). The tests move it, so no test reaches the host's.
+MOLT_TIMESYNCD_DIR="${MOLT_TIMESYNCD_DIR:-/etc/systemd/timesyncd.conf.d}"
+
 # --- Git host check ---
 # The bounds on each of molt doctor's `ssh -T git@<host>`, in seconds: ssh's
 # own, on its connect and handshake, and the bound on the whole exchange, which

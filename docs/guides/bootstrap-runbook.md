@@ -203,6 +203,18 @@ GNOME desktop settings.
 
 ---
 
+## timesyncd
+
+systemd-timesyncd's drop-in, for a Linux sleeve whose clock lags after its host sleeps.
+
+### Write the timesyncd drop-in [instance]
+
+- **Why**: when rhadamanth sleeps, Parallels pauses kovacs, and the guest sees no suspend, so systemd-timesyncd lags by the time slept until its next poll, up to 34 min (Molt hv decision 30).
+- Config: `Molt-{user}/instances/{hostname}/timesyncd.conf`, eg a `[Time]` line and `PollIntervalMaxSec=64`.
+- Install target: `/etc/systemd/timesyncd.conf.d/molt.conf`. The liberator copies the file there through sudo and runs `sudo systemctl restart systemd-timesyncd`. A sleeve with no such file has nothing to install.
+
+---
+
 ## dev-tools
 
 CLI tools. The liberator checks for jq, tree, rg, fzf and curl, and installs none.

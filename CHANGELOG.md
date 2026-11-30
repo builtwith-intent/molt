@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - The MIT `LICENSE` file at the repository's root. `README.md` and the Homebrew formula (`license "MIT"`) named the licence, but the repository had no file for it.
+- A `timesyncd` liberator, for Linux. A sleeve keeps a systemd-timesyncd drop-in in its user repo, at `instances/<host>/timesyncd.conf`, and Molt installs it at `/etc/systemd/timesyncd.conf.d/molt.conf` through sudo, then restarts systemd-timesyncd. A sleeve whose host sleeps, as kovacs's does, can declare `PollIntervalMaxSec=64`, so its clock resyncs within about a minute after the host wakes. A sleeve with no drop-in has nothing to install (Molt hv decision 30; STeb98aaf/6e03).
 
 ### Changed
 
