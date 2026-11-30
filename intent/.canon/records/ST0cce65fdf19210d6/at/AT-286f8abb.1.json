@@ -1,0 +1,10 @@
+{
+  "id": "AT-286f8abb.1",
+  "kind": "test",
+  "file": "test/liberators/editors.bats:237",
+  "covers": [
+    "AC-286f8abb.1"
+  ],
+  "status": "green",
+  "note": "red at c23d60fb under bash 5, Desk ask 01M8PHZ0TYZCXF5NTN2WY0XF49; green at fd290cdd under bash 5 in the same ask, and at b6d0ce1d in the whole suite under bash 3.2, Desk ask 01M8PK5GGW8H6S1RZX6RHWH3RY; landed at 5abfd723"
+}

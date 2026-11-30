@@ -1,0 +1,9 @@
+{
+  "id": "AC-48dd3556.1",
+  "text": "lib/constants.sh holds the configurable paths and defaults that ARCHITECTURE.md, MODULES.md and DECISION_TREE.md say it holds.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "commit fd290cdd, its diff; the whole suite green under bash 3.2 at b6d0ce1d, Desk ask 01M8PK5GGW8H6S1RZX6RHWH3RY; landed at 5abfd723"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-8e26b748.1",
+  "text": "alacritty, desktop, editors, iterm2, tmux, vscode, web and zsh report a config link that leads to the wrong file, with molt_report_link_faults.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

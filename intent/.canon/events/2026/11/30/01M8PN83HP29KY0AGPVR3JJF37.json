@@ -1,0 +1,16 @@
+{
+  "id": "01M8PN83HP29KY0AGPVR3JJF37",
+  "ts": "2026-11-30T16:40:13.111Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wp.cancel",
+  "subject": {
+    "type": "wp",
+    "id": "STeb98aaf9f941745e/5a84c402"
+  },
+  "payload": {
+    "from": "wip",
+    "reason": "hv decision 40 (30 Nov 2026): GTK4 removed CSS key bindings, so kovacs's GTK4 apps keep Ctrl+C and Ctrl+V. The bootstrap runbook says that gtk.css reaches GTK3 apps only (ed600392, landed at 5abfd723).",
+    "to": "cancelled"
+  }
+}

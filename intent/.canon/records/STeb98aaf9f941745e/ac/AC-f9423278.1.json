@@ -1,0 +1,8 @@
+{
+  "id": "AC-f9423278.1",
+  "text": "After an apparmor package update, molt keeps the distro's new bwrap-userns-restrict as its copy in molt_apparmor_state_dir, from .dpkg-dist or from the profile's place, so a later removal of molt's profile puts back the distro's current file.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -3,7 +3,8 @@
   "origin": "01M8E4FHFDR6QZ7PHQASSNZKYP",
   "title": "kovacs: GTK4 apps get no Super+C and Super+V",
   "scope": "S",
-  "status": "wip",
+  "status": "cancelled",
+  "status_reason": "hv decision 40 (30 Nov 2026): GTK4 removed CSS key bindings, so kovacs's GTK4 apps keep Ctrl+C and Ctrl+V. The bootstrap runbook says that gtk.css reaches GTK3 apps only (ed600392, landed at 5abfd723).",
   "objective": "On kovacs, GTK4 apps, eg Nautilus, get no Super+C and Super+V, because Molt's `gtk.css` covers GTK3 only. Make GTK4 apps take the same keys.\n\nSource: ST0001's tasks.",
   "body": "",
   "preamble": ""

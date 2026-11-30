@@ -1,0 +1,8 @@
+{
+  "id": "AC-286f8abb.1",
+  "text": "On an empty GNOME dock, the editors and alacritty pins write a list that gsettings takes, editors names a failed set, and the dock favourites have one writer.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
