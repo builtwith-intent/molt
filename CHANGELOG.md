@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- The MIT `LICENSE` file at the repository's root. `README.md` and the Homebrew formula (`license "MIT"`) named the licence, but the repository had no file for it.
+
 ## [1.4.15] - 2026-11-28
 
 ### Fixed

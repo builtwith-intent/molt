@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # npm.sh — Liberator: npm's cache out of $HOME
-# npm caches under ~/.npm unless told otherwise, and npx, which the status line
-# runs at every refresh, fills it there on every sleeve (issue 0031). ~/.npmrc
-# is the one setting every npm reads, from a terminal or a GUI child alike, so
-# this renders it from templates/npm/npmrc.tmpl, keeping the user's lines above
-# its marker. Nothing here removes ~/.npm: it is data, left for the user.
+# npm caches under ~/.npm unless told otherwise. Until 1.4.14 the status line
+# ran npx at every refresh, which filled it there on every sleeve (issue 0031),
+# and npm still writes it, eg the claude liberator's npm install of the pinned
+# ccstatusline. ~/.npmrc is the one setting every npm reads, from a terminal or
+# a GUI child alike, so this renders it from templates/npm/npmrc.tmpl, keeping
+# the user's lines above its marker. Nothing here removes ~/.npm: it is data,
+# left for the user.
 
 _npm_template() { echo "${MOLT_ROOT}/templates/npm/npmrc.tmpl"; }
 _npm_rc() { echo "$HOME/.npmrc"; }
