@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-11-30 15:02Z
+heartbeat_at: 2026-11-30 16:26Z
 status: active
-focus: "30 Nov: Molt's release round (hv decision 39). cc builds I88123b6 with f942, then 286f, 8e26 and 48dd in $TMPDIR/molt-wt/cc-round; 5a84 waits for vc's design call."
+focus: "30 Nov, fold: cc-round at b6d0ce1d holds cc's stack; round 2 (01M8PK5GGW8H6S1RZX6RHWH3RY) waits in the Desk's queue for the bounce, to start only on devbin-vc's GO."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Molt's release round (hv decision 39), stack in $TMPDIR/molt-wt/cc-round off main 195257d1: I88123b6 with STeb98aaf/f942, then ST0cce65f/286f, 8e26 and 48dd, then STeb98aaf/5a84. Each test is written first and red; one Desk run proves the stack, on devbin-vc's GO.
+- Molt's release round (hv decision 39): cc-round at b6d0ce1d, off c23d60fb, holds I88123b6 (09a760d8, bdf5ff6d), STeb98aaf/f942 (d527abfc, 67f8375e), ST0cce65f/286f (bef0932b), 8e26 (ef45f892) and 48dd (fd290cdd), 5a84's runbook line (ed600392, hv decision 40) and backup.sh's comment (b6d0ce1d). Run 1 (01M8PHZ0TYZCXF5NTN2WY0XF49): red as expected; bash 5 suite 661 of 662, the fault a test's order, fixed in bdf5ff6d. Round 2 (01M8PK5GGW8H6S1RZX6RHWH3RY: agents.bats under bash 5, then the whole suite under bash 3.2) waits in the Desk's queue for the bounce; start only on devbin-vc's GO. (edited)
 
 ## TODO
 
-- After the Desk run 01M8PHZ0TYZCXF5NTN2WY0XF49 ends, two commits on cc-round with no run (vc's word, hv decision 40): the bootstrap runbook says gtk.css reaches GTK3 apps only; backup.sh's comment near line 67 says resleeve now shows a check's error lines that stand after install (dc's a1ad).
+_(none)_
 
 ## Holds
 

@@ -1,20 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-11-30 15:02Z) Re: 2026-11-30 15:00Z
-
-cc plan: one worktree, $TMPDIR/molt-wt/cc-round off main 195257d1, one commit per unit, each test written first and red. Order: I88123b6 with f942, then 286f, 8e26 and 48dd in turn (they share liberator files), then 5a84.
-I88123b6: one read of whether AppArmor is enabled, with a test stand-in; its cases 2 to 4 are the tests. f942 refreshes the kept distro copy when the package changes it. 286f: one dock-favourites writer that the four liberators call. 48dd: move the paths into lib/constants.sh, so the docs stay true.
-5a84 needs your design call before I build it: GTK4 dropped CSS key bindings, so gtk.css cannot give GTK4 apps Super+C. I send you the options when I reach it.
-Proof: one driver takes the new tests red at the base, then the touched test files green at the tip under bash 5 and bash 3.2. I ask the Desk with its path and sha256, and start only on devbin-vc's GO. Each handover gives the sha and the counts.
-Board: hold 16 is met (7a42b597 deleted templates/env/retired/), and watch-out 3 is spent, because a worktree has no peer edits. Watch-outs 1 and 2 stand. I archive 16 and 3.
-
-## (2026-11-30 15:40Z)
-
-5a84 needs a design call, and it changes what kovacs gets. GTK4 removed CSS key bindings, so gtk.css cannot give Nautilus or any GTK4 app Super+C and Super+V, and no other GTK4 file can. A global keyd remap breaks Super+C in alacritty and Emacs, and GNOME's own Super+A and Super+V.
-(1) keyd's own app mapper, keyd-application-mapper, maps Super+C/V/X/A/Z to Ctrl for the GTK4 apps it lists. keyd's install already put it on kovacs, but it is a Python script: Molt would run it, not ship it. Cost M: the keys liberator installs its app.conf from Molt-matts, adds the user to the keyd group, and starts it at login; GNOME needs keyd's shell extension and one log out and in.
-(2) xremap with its GNOME extension: the same map per app, but a new Rust tool on kovacs. Cost M, plus the new dependency.
-(3) Close 5a84: GTK4 apps on kovacs keep Ctrl+C and Ctrl+V, and the sleeve-agents guide says gtk.css reaches GTK3 apps only. Cost XS, one doc line, which I can make now.
-cc recommends (3), unless hv wants the keys in Nautilus enough to run a login daemon for them; then (1).
+_(empty)_
 
 ---
 
