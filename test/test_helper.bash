@@ -45,13 +45,15 @@ export MOLT_CCUSAGE=""
 # for the files whose setup replaces it.
 export MOLT_AGT_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-agt"
 
-# Nor with the host's AppArmor profiles or Claude Code's managed settings,
-# which molt writes through sudo: the same, for MOLT_APPARMOR_DIR,
-# MOLT_APPARMOR_STATE_DIR and MOLT_CLAUDE_MANAGED_DIR (issues 0061, 0099).
-# setup gives each test its own, made only by a test that wants them.
+# Nor with the host's AppArmor profiles, Claude Code's managed settings or
+# systemd-timesyncd's drop-ins, which molt writes through sudo: the same, for
+# MOLT_APPARMOR_DIR, MOLT_APPARMOR_STATE_DIR, MOLT_CLAUDE_MANAGED_DIR and
+# MOLT_TIMESYNCD_DIR (issues 0061, 0099; STeb98aaf/6e03). setup gives each
+# test its own, made only by a test that wants them.
 export MOLT_APPARMOR_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-apparmor.d"
 export MOLT_APPARMOR_STATE_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-apparmor-state"
 export MOLT_CLAUDE_MANAGED_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-managed"
+export MOLT_TIMESYNCD_DIR="${BATS_RUN_TMPDIR:-${BATS_TMPDIR:-/tmp}}/molt-test-timesyncd.conf.d"
 
 # Nor reaching the host's root-owned state: molt doctor, status and list read
 # launchd with launchctl print (issue 0072), and the agents liberator's sandbox

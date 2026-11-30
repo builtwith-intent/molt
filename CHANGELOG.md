@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- The MIT `LICENSE` file at the repository's root. `README.md` and the Homebrew formula (`license "MIT"`) named the licence, but the repository had no file for it.
+- A `timesyncd` liberator, for Linux. A sleeve keeps a systemd-timesyncd drop-in in its user repo, at `instances/<host>/timesyncd.conf`, and Molt installs it at `/etc/systemd/timesyncd.conf.d/molt.conf` through sudo, then restarts systemd-timesyncd. A sleeve whose host sleeps, as kovacs's does, can declare `PollIntervalMaxSec=64`, so its clock resyncs within about a minute after the host wakes. A sleeve with no drop-in has nothing to install (Molt hv decision 30; STeb98aaf/6e03).
+
+### Changed
+
+- Molt reads its manifest's name and its runtime set from the tree's facts file, `.devbin-tool`, which devbin writes, and holds no copy of either (devbin's dev, opt and brew contract, T1 and T3). A dev tree reads `+dirty` for an untracked file only in `liberators/` and `templates/`, where Molt loads every file, and no longer for one in `lib/`, which does not run. A manifest without the `# line:` header is the older form, as one without `# tool:` is, so an opt tree published before devbin wrote `line` fails `molt doctor`, which names `bin/devbin install --force`. A tree with no facts file names its remedy: `bin/devbin upgrade` in dev, `bin/devbin install --force` for opt, and `brew upgrade matthewsinclair/molt/molt` for a keg, where it is a note (issue I15c45c6).
+
+### Removed
+
+- `molt version`. `molt --version` prints the same line, and `molt version` now says so, because devbin's contract gives a tool no version verb (issue I15c45c6).
+
+### Fixed
+
+- On a sleeve whose utilz source is `checkout`, `molt install` pointed Utilz's links back at the checkout after `bin/devbin use opt` in the Utilz checkout, because it linked with `molt_link`, which replaces a link that points elsewhere. devbin's contract makes `bin/devbin use` the one verb that points Utilz's links, so Molt now moves no link that leads elsewhere, and the utilz check warns of Utilz's opt or brew tree, naming `bin/devbin use dev`, as a brew sleeve warns of a dev or opt tree (ST0cce65f/e1b5).
+- `molt resleeve` dropped each liberator check's error lines, so only `molt doctor` showed them, and an install that returned 0 printed "installed" over them, as the backup liberator's does. A dry run now shows a check's error lines. A real run checks again after an install, shows the lines that still stand, and says installed only when that check passes; otherwise it says that the install ran and the check still fails (ST0cce65f/a1ad).
+- `molt upgrade` refused the user config repo for a desk that arngz had saved there, so each desk save had to be committed before an upgrade could run. A liberator now names what its tool saves into the user repo with `<name>_saves`, as the arngz liberator names `config/arngz/desks`. An uncommitted change under such a path is named in a warning, and the upgrade pulls. Any other uncommitted change still refuses the upgrade, and git still refuses a pull that would overwrite a save (STeb98aaf/3e6c).
+
 ## [1.4.15] - 2026-11-28
 
 ### Fixed

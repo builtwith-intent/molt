@@ -18,7 +18,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # The whole history, so origin/main is there to diff against. At the
+    # default depth of 1 it is not, the diff fails inside the if, and the
+    # job never warns.
     - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
 
     - name: Check for documentation updates
       run: |
@@ -42,10 +47,15 @@ jobs:
       with:
         fetch-depth: 0
 
+    # HEAD is the merge commit GitHub makes for the pull request, whose
+    # subject is longer than 72 characters, so the range ends at the pull
+    # request's own head and reads only its commits.
     - name: Check commit messages
+      env:
+        PR_HEAD: ${{ github.event.pull_request.head.sha }}
       run: |
         echo "Checking commit message format..."
-        git log --format="%s" origin/main..HEAD | while read -r commit; do
+        git log --format="%s" "origin/main..$PR_HEAD" | while read -r commit; do
           echo "Checking: $commit"
           if [ ${#commit} -lt 10 ]; then
             echo "  Warning: Very short commit message"

@@ -26,7 +26,7 @@ myapp_verify() {
 }
 ```
 
-The framework discovers scripts in `liberators/` and loads them on demand by sourcing the file. `molt resleeve` calls `_check`, and `_install` only when the check fails; `molt doctor` reports each enabled liberator's `_check`. A check that passes can still warn with `molt_warn`: the liberator counts as installed, and doctor, resleeve and upgrade show the warning. `molt resleeve --dry-run`, `molt status` and `molt list` call `_check` too.
+The framework discovers scripts in `liberators/` and loads them on demand by sourcing the file. `molt resleeve` calls `_check`, and only when the check fails, `_install` and then `_check` again; `molt doctor` reports each enabled liberator's `_check`. A check that passes can still warn with `molt_warn`: the liberator counts as installed, and doctor, resleeve and upgrade show the warning. `molt resleeve --dry-run`, `molt status` and `molt list` call `_check` too.
 
 The file is `liberators/<name>.sh`, and each function is named for it, hyphens included, as in `local-bin_check`. `molt doctor` finds a liberator's check by the text `<name>_check()` at the start of a line, so define it that way.
 
@@ -44,10 +44,10 @@ So write and test a new liberator in the dev tree, commit it, and then publish i
 `molt` sources a liberator into its own bash, which runs under `set -euo pipefail`, and calls `_check`, `_install`, `_upgrade` and `_maintain` inside a condition, where `set -e` does not apply. So:
 
 - A step that fails stops nothing by itself. Return its failure, as the [minimal example](#minimal-example) does with `|| return 1`.
-- `set -u` still applies. An unset variable ends the run there and then (doctor runs each check in a subshell, so only that check ends), and resleeve, `molt status` and `molt list` drop a check's stderr, so they end without saying why.
+- `set -u` still applies. An unset variable ends the run there and then (doctor runs each check in a subshell, so only that check ends), and `molt status`, `molt list` and resleeve's first run of a check drop its stderr, so they end without saying why.
 - `pipefail` fails `producer | grep -q pattern` whenever `grep` matches before the producer has finished writing. Capture the output first, then match it.
 - Molt runs on macOS's bash 3.2 as well as bash 5. Under `set -u`, bash 3.2 takes an empty `"${list[@]}"` for an unset variable, so write `${list+"${list[@]}"}`.
-- `_check` reports with `molt_info`, on stdout: `molt_error` writes to stderr, which resleeve drops from a check.
+- `_check` reports with `molt_info`, on stdout. `molt_error` writes to stderr, which resleeve shows only in a dry run, and after an install when the check still fails.
 
 ### Optional callbacks
 
@@ -74,11 +74,17 @@ myapp_repo() {
 # {name}_repo_git_commands: the git commands molt git may run in that repo,
 # space-separated. Without it, molt git runs any.
 myapp_repo_git_commands() { echo "pull status log diff fetch"; }
+
+# {name}_saves: the paths in the user repo that this liberator's tool writes
+# as it runs, relative to the repo, one a line. molt upgrade warns of an
+# uncommitted change under them, and does not refuse the upgrade for it.
+myapp_saves() { echo config/myapp/state; }
 ```
 
 - **`_upgrade()`** = config sync (fast, safe, daily): pull repos, `doom sync`
 - **`_maintain()`** = system maintenance (slow, heavier, weekly/monthly): `brew upgrade`, `doom upgrade`
 - Both return non-zero when what they ran failed. `molt upgrade` and `molt maintain` name the hook, run the rest and exit 1, and the resleeve after a failed upgrade hook does not call the sleeve ready. A hook that warns and returns 0 has them report success over the failure.
+- **`_saves()`** names what the liberator's tool saves into the user repo while it runs, as the `arngz` liberator names `config/arngz/desks` for the desks that arngz saves through the linked `~/.config/arngz`. `molt upgrade` refuses a user repo that holds uncommitted changes, unless each change is under a path that an enabled liberator's `_saves` names: then it names them in a warning, since they reach no other machine until they are committed, and pulls. git still refuses a pull that would overwrite one of them.
 
 ## Rules
 

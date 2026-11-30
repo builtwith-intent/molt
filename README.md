@@ -83,7 +83,7 @@ molt agent config <role>   # An agent's home, its files' state, and its permissi
 molt git <cmd>             # Run a git command across all managed repos
 molt doctor                # System diagnostics and health checks
 molt test [liberator]      # Run bats test suite (all or one liberator), in the dev tree only
-molt version               # Show the version, the tree (dev, opt or brew) and its commit
+molt --version             # Show the version, the tree (dev, opt or brew) and its commit
 molt help                  # Show help
 ```
 
@@ -147,6 +147,7 @@ The framework discovers liberator scripts in `liberators/`, loads them on demand
 | keys           | keyd build from source, key remapping                         | linux        |
 | desktop        | GNOME keys, GTK stylesheet, dock favourites                   | linux        |
 | tiling         | Tactile GNOME extension grid tiling                           | linux        |
+| timesyncd      | systemd-timesyncd drop-in, from the sleeve's repo             | linux        |
 | vscode         | VS Code settings linking, CLI setup, dock pin                 | linux, macos |
 | dev-tools      | CLI tools (jq, tree, rg, fzf, curl)                           | linux, macos |
 | mise           | mise runtime manager, off in the templates                    | linux, macos |

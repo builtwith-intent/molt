@@ -30,10 +30,7 @@ load "test_helper.bash"
 
 # --- Version ---
 
-@test "molt version names the version, the dev tree and its commit" {
-    run_molt version
-    assert_success
-    assert_output_contains "molt $(cat "$MOLT_ROOT/VERSION") (dev, "
+@test "molt --version names the version, the dev tree and its commit" {
     run_molt --version
     assert_success
     assert_output_contains "molt $(cat "$MOLT_ROOT/VERSION") (dev, "
@@ -720,6 +717,37 @@ EOF
     refute_output_contains "Sleeve ready"
 }
 
+# ST0cce65f/a1ad. resleeve dropped a check's stderr, so a check's error lines
+# never showed there, and an install that returned 0 printed "installed" over
+# them, as backup's does: it verifies, and configures nothing. Only doctor
+# showed them. aaa's install puts right what its check names; bbb's, as
+# backup's, leaves its check failing.
+@test "molt resleeve shows a check's error lines that stand, and says installed only when the check then passes" {
+    # AT-a1ad2173.1 (ST0cce65f AC-a1ad2173.1).
+    local libs="$BATS_TEST_TMPDIR/liberators" home="$BATS_TEST_TMPDIR/home"
+    mkdir -p "$libs" "$home" "$BATS_TEST_TMPDIR/cfg/Molt-$(whoami)/config"
+    printf '%s\n' \
+        'aaa_check() { [[ -e "$HOME/aaa" ]] || { molt_error "aaa: not in place"; return 1; }; }' \
+        'aaa_install() { touch "$HOME/aaa"; }' > "$libs/aaa.sh"
+    printf '%s\n' \
+        'bbb_check() { molt_error "bbb: no recent copy"; return 1; }' \
+        'bbb_install() { molt_info "bbb: nothing to install"; }' > "$libs/bbb.sh"
+    run env -u MOLT_PRJ_DIR HOME="$home" MOLT_CFG_DIR="$BATS_TEST_TMPDIR/cfg" \
+        MOLT_LIBERATORS_DIR="$libs" molt resleeve --dry-run
+    assert_output_contains "Zen [error]: aaa: not in place"
+    assert_output_contains "aaa: WOULD INSTALL"
+    assert_output_contains "Zen [error]: bbb: no recent copy"
+    assert_output_contains "bbb: WOULD INSTALL"
+    run env -u MOLT_PRJ_DIR HOME="$home" MOLT_CFG_DIR="$BATS_TEST_TMPDIR/cfg" \
+        MOLT_LIBERATORS_DIR="$libs" molt resleeve
+    assert_success
+    assert_output_contains "aaa: ✓ installed"
+    refute_output_contains "aaa: not in place"
+    assert_output_contains "Zen [error]: bbb: no recent copy"
+    assert_output_contains "bbb: ⚠ install ran, but its check still fails, as the lines above say"
+    refute_output_contains "bbb: ✓ installed"
+}
+
 # resleeve looked only at its first argument, and only for --dry-run, so any
 # other argument ran a real resleeve: molt-vc's `molt resleeve --help` did on
 # rhadamanth (issue 0070). An argument it does not take, flag or word, is now
@@ -958,6 +986,48 @@ _pull_upgrade() {
     assert_output_contains "zzz upgraded"
     assert_output_contains "Upgrade incomplete: the pull failed for the user config repo ($USER_REPO)"
     refute_output_contains "Sleeve ready"
+}
+
+# STeb98aaf/3e6c. arngz saves hv's desks into the user repo through the linked
+# ~/.config/arngz, and molt upgrade refused the repo for any uncommitted
+# change, so hv committed desk saves three times in a week before an upgrade
+# could run. zzz names config/zzz as its tool's saves, as arngz names
+# config/arngz/desks.
+@test "molt upgrade warns of uncommitted changes under a liberator's saves and pulls, and still refuses any other change" {
+    # AT-3e6c6ed1.1 (STeb98aaf AC-3e6c6ed1.1).
+    _pull_sleeve
+    printf 'zzz_saves() { echo config/zzz; }\n' >> "$ORIGIN/liberators/zzz.sh"
+    "${G[@]}" -C "$ORIGIN" commit -qam saves
+    git -C "$FW" pull -q
+    mkdir -p "$CFG_ORIGIN/config/zzz"
+    echo one > "$CFG_ORIGIN/config/zzz/desk.yaml"
+    "${G[@]}" -C "$CFG_ORIGIN" add -A
+    "${G[@]}" -C "$CFG_ORIGIN" commit -qm desk
+    git -C "$USER_REPO" pull -q
+    echo saved > "$USER_REPO/config/zzz/desk.yaml"
+    _pull_upgrade
+    assert_success
+    assert_output_contains "User config repo has uncommitted changes that its tools saved, which reach no other machine until you commit them:"
+    assert_output_contains "    config/zzz/desk.yaml"
+    refute_output_contains "Commit or stash before upgrading"
+    assert_output_contains "zzz upgraded"
+    assert_output_contains "Sleeve ready"
+
+    # A change outside the saves is still refused.
+    echo changed > "$USER_REPO/config/.keep"
+    _pull_upgrade
+    assert_failure
+    assert_output_contains "User config repo has uncommitted changes. Commit or stash before upgrading."
+    git -C "$USER_REPO" checkout -q -- config/.keep
+
+    # A pull that would overwrite a save is refused by git, in git's words.
+    echo pushed > "$CFG_ORIGIN/config/zzz/desk.yaml"
+    "${G[@]}" -C "$CFG_ORIGIN" commit -qam "desk from another sleeve"
+    _pull_upgrade
+    assert_failure
+    assert_output_contains "User config pull failed in $USER_REPO:"
+    assert_output_contains "config/zzz/desk.yaml"
+    [ "$(cat "$USER_REPO/config/zzz/desk.yaml")" = saved ]
 }
 
 @test "molt upgrade refuses --self with --no-pull" {

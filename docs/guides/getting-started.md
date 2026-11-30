@@ -21,7 +21,7 @@ This guide walks you through setting up MOLT on a new machine.
 brew install matthewsinclair/molt/molt
 ```
 
-The formula installs Molt into its keg and links `molt` into Homebrew's `bin`, so the `molt` on your PATH is it. `molt version` names the install, as `molt <version> (brew, <commit>)`. It needs two things more before it can resleeve: `MOLT_PRJ_DIR` and your config repo, the next two steps.
+The formula installs Molt into its keg and links `molt` into Homebrew's `bin`, so the `molt` on your PATH is it. `molt --version` names the install, as `molt <version> (brew, <commit>)`. It needs two things more before it can resleeve: `MOLT_PRJ_DIR` and your config repo, the next two steps.
 
 ## Set MOLT_PRJ_DIR
 
@@ -148,7 +148,7 @@ $HOMEBREW_PREFIX/opt/molt/libexec  brew   the formula, published from a release 
 
 The checkout is the bleeding edge. The opt install is a published copy of it, which keeps what works apart from what is mid-development. The brew formula is the one publish to prod: what users install. (`opt` names the tier; Homebrew's own `opt/` path, on the brew line, is a different thing.)
 
-**devbin publishes and switches every tree, and Molt does neither.** `bin/devbin install` and `bin/devbin use`, run in the checkout, are the one implementation every Homebrew'd tool shares. `molt install` and `molt use` refuse, and name the `bin/devbin` verb to run. Molt still reads every tree, so `molt version`, `molt doctor` and `molt upgrade` work on a sleeve that has no `bin/devbin`.
+**devbin publishes and switches every tree, and Molt does neither.** `bin/devbin install` and `bin/devbin use`, run in the checkout, are the one implementation every Homebrew'd tool shares. `molt install` and `molt use` refuse, and name the `bin/devbin` verb to run. Molt still reads every tree, so `molt --version`, `molt doctor` and `molt upgrade` work on a sleeve that has no `bin/devbin`.
 
 ### The dev checkout
 

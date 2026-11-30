@@ -2025,7 +2025,9 @@ cmd_doctor() {
   # The tree molt runs from (ST0008). A dev tree carries test/; opt and brew
   # carry none, and are checked file by file against their manifest instead.
   # An old-form or missing manifest fails opt and is a note in brew (devbin
-  # docs/dev-opt-brew.md T3, as decision 58 amends it).
+  # docs/dev-opt-brew.md T3, as decision 58 amends it). A missing facts file,
+  # .devbin-tool, fails dev and opt, and is a note in brew, each with its
+  # remedy (issue I15c45c6).
   checks=$((checks + 1))
   local tree tree_drift line form_fault commit_fault
   tree="$(molt_tree)"
@@ -2039,7 +2041,10 @@ cmd_doctor() {
         fi
       done
       commit_fault="$(molt_tree_commit_fault "$MOLT_ROOT")"
-      if [[ -n "$commit_fault" ]]; then
+      if [[ -n "$form_fault" ]]; then
+        echo "Checking tree... ✗ dev: $form_fault"
+        not_passed=$((not_passed + 1))
+      elif [[ -n "$commit_fault" ]]; then
         echo "Checking tree... ✗ dev, its commit cannot be read: $commit_fault"
         not_passed=$((not_passed + 1))
       elif [[ "$dirs_ok" -eq 1 ]]; then
@@ -2743,21 +2748,32 @@ molt_resleeve() {
       continue
     fi
     ran=$((ran + 1))
-    if ! liberator_check "$lib" 2>/dev/null; then
-      if $dry_run; then
+    # A check's error lines go to stderr (issue 0016). A dry run shows them, as
+    # it changes nothing they say. A real run holds them back while install
+    # runs, then checks again, so they show if they still stand, and it says
+    # installed only when that check passes. backup's install, which verifies
+    # and configures nothing, returns 0, and resleeve printed "installed" over
+    # error lines that only molt doctor showed (ST0cce65f/a1ad). The install's
+    # own status still says whether the liberator failed.
+    if $dry_run; then
+      if liberator_check "$lib"; then
+        echo "  $lib: ✓ ok"
+      else
         echo "  $lib: WOULD INSTALL"
         would_install=$((would_install + 1))
+      fi
+    elif liberator_check "$lib" 2>/dev/null; then
+      echo "  $lib: ✓ ok"
+    elif liberator_run "$lib" install; then
+      if liberator_check "$lib" >/dev/null; then
+        echo "  $lib: ✓ installed"
       else
-        if liberator_run "$lib" install; then
-          echo "  $lib: ✓ installed"
-        else
-          molt_error "Liberator failed: $lib — continuing with remaining liberators"
-          failed=$((failed + 1))
-          failed_names="${failed_names:+$failed_names, }$lib"
-        fi
+        echo "  $lib: ⚠ install ran, but its check still fails, as the lines above say"
       fi
     else
-      echo "  $lib: ✓ ok"
+      molt_error "Liberator failed: $lib — continuing with remaining liberators"
+      failed=$((failed + 1))
+      failed_names="${failed_names:+$failed_names, }$lib"
     fi
   done 3<<< "$liberators"
 
@@ -2803,17 +2819,67 @@ molt_git_pull() {
   [[ -z "$out" ]] || printf '%s\n' "$out"
 }
 
+# The paths in the user repo that an enabled liberator's tool writes there as
+# it runs, one per line, relative to the repo, as each liberator's
+# <name>_saves prints them: eg config/arngz/desks, where arngz saves hv's
+# desks. Nothing when no enabled liberator names one (STeb98aaf/3e6c).
+_upgrade_saves() {
+  local liberators lib
+  liberators="$(molt_run_liberators 2>/dev/null)" || return 0
+  while IFS= read -r lib <&3; do
+    [[ -n "$lib" ]] || continue
+    liberator_load "$lib" 2>/dev/null || continue
+    if declare -f "${lib}_saves" &>/dev/null; then
+      "${lib}_saves"
+    fi
+  done 3<<< "$liberators"
+}
+
+# True when the repo-relative path $1 is one of the saves $2, one per line, or
+# under one of them.
+_upgrade_is_save() {
+  local path="$1" save
+  while IFS= read -r save; do
+    save="${save%/}"
+    [[ -n "$save" ]] || continue
+    if [[ "$path" == "$save" || "$path" == "$save"/* ]]; then
+      return 0
+    fi
+  done <<< "$2"
+  return 1
+}
+
+# Refuses the repo $1, which $2 names, when it holds uncommitted changes: but
+# not for a change that is all under the saves $3, one per line, which a tool
+# wrote as it ran. Those it names in a warning, since they reach no other
+# machine until they are committed. A pull that would overwrite one is still
+# refused, by git (STeb98aaf/3e6c: hv committed arngz's desk saves three times
+# in a week so that an upgrade could run).
 _upgrade_check_clean() {
   local repo_path="$1"
   local label="$2"
+  local saves="${3:-}"
 
-  local staged unstaged
+  local staged unstaged changed path saved="" other=""
   staged="$(git -C "$repo_path" diff --cached --name-only 2>/dev/null)"
   unstaged="$(git -C "$repo_path" diff --name-only 2>/dev/null)"
+  changed="$(printf '%s\n%s\n' "$staged" "$unstaged" | LC_ALL=C sort -u)"
+  while IFS= read -r path; do
+    [[ -n "$path" ]] || continue
+    if [[ -n "$saves" ]] && _upgrade_is_save "$path" "$saves"; then
+      saved="${saved}    ${path}"$'\n'
+    else
+      other="${other}${path}"$'\n'
+    fi
+  done <<< "$changed"
 
-  if [[ -n "$staged" ]] || [[ -n "$unstaged" ]]; then
+  if [[ -n "$other" ]]; then
     molt_error "$label repo has uncommitted changes. Commit or stash before upgrading."
     return 1
+  fi
+  if [[ -n "$saved" ]]; then
+    molt_warn "$label repo has uncommitted changes that its tools saved, which reach no other machine until you commit them:"
+    printf '%s' "$saved"
   fi
 
   _upgrade_warn_untracked "$repo_path" "$label"
@@ -2886,7 +2952,7 @@ _upgrade_pull_repos() {
     return 1
   }
   molt_info "Checking user config repo: $user_repo"
-  if ! _upgrade_check_clean "$user_repo" "User config"; then
+  if ! _upgrade_check_clean "$user_repo" "User config" "$(_upgrade_saves)"; then
     return 1
   fi
 

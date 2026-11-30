@@ -8,7 +8,9 @@
 # WRITTEN APART FROM BOTH SIDES. It copies what git names in the runtime set
 # and writes the manifest in T3's form, the four keys, then `line`, then one
 # `<sha256>  <path>` line per file in LC_ALL=C order, from the contract and not
-# from Molt's readers or devbin's writer. devbin runs on bash 5 alone, and the
+# from Molt's readers or devbin's writer. It copies the dev tree's facts file,
+# .devbin-tool, beside the manifest, which does not list it, as a publish
+# writes it from the same install: block (T1). devbin runs on bash 5 alone, and the
 # suite runs under /bin/bash 3.2 too, so it cannot be devbin's own publish; a
 # real bin/devbin install is the change's proof, outside the suite.
 #
@@ -41,3 +43,4 @@ tree=opt
     printf '%s  %s\n' "$(sha256 "$prefix/$f")" "$f"
   done <<< "$files"
 } > "$prefix/.molt-install"
+[[ ! -f "$dev/.devbin-tool" ]] || cp -p "$dev/.devbin-tool" "$prefix/.devbin-tool"

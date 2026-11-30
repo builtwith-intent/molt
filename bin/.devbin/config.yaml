@@ -43,9 +43,10 @@ commands:
 # tree and, from the formula's @@INSTALL@@, into the keg with --prefix libexec
 # --managed-by brew, and bin/devbin use switches ~/.local/bin/molt between the
 # trees (devbin#0326; issue I7892f34, which removed molt install and molt use).
-# The set is lib/install.sh's _molt_runtime_pathspecs, which Molt keeps to
-# mark a dev tree +dirty and to check a published tree, and the manifest is
-# devbin's default, .molt-install, which molt_version_line reads. The prefix is
+# The set is the files: below, and the manifest is devbin's default,
+# .molt-install. devbin writes both into .devbin-tool (its T1), and Molt reads
+# them there, to mark a dev tree +dirty, check a published tree and name its
+# manifest, and holds no copy of either (issue I15c45c6). The prefix is
 # rhadamanth's, the one sleeve that publishes an opt tree: devbin reads it from
 # here, expanding only ~, so it is one per project, not one per sleeve.
 install:
