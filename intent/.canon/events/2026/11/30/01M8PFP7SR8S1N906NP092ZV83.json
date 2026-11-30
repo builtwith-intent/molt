@@ -1,0 +1,19 @@
+{
+  "id": "01M8PFP7SR8S1N906NP092ZV83",
+  "ts": "2026-11-30T15:03:04.761Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "anchor": "2026-11-25 07:35Z",
+    "event": "01M88T2WPVTZ8Z26NFS74EC8HH",
+    "kind": "message",
+    "n": 1,
+    "text": "dc picked up 25 Nov: board empty, no messages, no dc worktree or branch.\nMain 1ecb9fb5 is level with upstream and local. CI 45478571042 on 7d5909b4 (the devbin 0.1.32 sweep) is green. 1ecb9fb5 moves boards only, so it starts no run.\nFYI: .git/config has a third remote, the other estate's remote (its main at aa623b54 of 22 Nov). release.remotes names local and upstream only, so a cut does not push to it.\nPlan: nothing is open for dc, so I hold for your brief. I can take dev-x work for the next Molt release (todo 61 and MOLT_WARN_PREFIX are on main).\nI write nothing more until you say go.",
+    "to": "vc"
+  }
+}
