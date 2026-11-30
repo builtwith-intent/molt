@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - On a Linux sleeve whose AppArmor is not enabled, eg a WSL2 devvm where AppArmor is disabled at boot, `molt resleeve` failed the agents liberator: it put Molt's sandbox profile in place, and `apparmor_parser` could not load it. No profile restricts bwrap where AppArmor is not enabled, so such a sleeve now takes none. Molt reads `/sys/module/apparmor/parameters/enabled`, unprivileged, and `MOLT_APPARMOR_ENABLED_FILE` stands in for it in tests. The agents liberator writes nothing and loads nothing there, and says why in one line. Where an earlier run left Molt's profile, the check names it, and `molt resleeve` puts Ubuntu's file back and loads nothing. `molt doctor`'s sandbox profile check passes with `✓ none needed: AppArmor is not enabled` (issue I88123b6)
+- Molt never updated its copy of Ubuntu's `bwrap-userns-restrict` in `/var/lib/molt/apparmor` after an `apparmor` package update, so a later removal of Molt's sandbox profile put back Ubuntu's older file. The agents liberator now keeps the package's new file as that copy: from the `.dpkg-dist` that dpkg leaves when Molt's profile is kept, which it then removes, or from the file itself when the package's version took Molt's place. It reports `Kept the distro's updated <file> as <copy>`. A file that is still Molt's own render is never taken as Ubuntu's. The profile template's comment now says where the copy is kept (STeb98aaf/f942)
 
 ## [1.4.15] - 2026-11-28
 

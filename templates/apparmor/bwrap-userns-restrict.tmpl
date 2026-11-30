@@ -1,11 +1,13 @@
 # Molt's copy of /etc/apparmor.d/bwrap-userns-restrict (issue 0032).
 #
 # Copied from Ubuntu 26.04's apparmor 5.0.2-0ubuntu1~26.04.1, abi 5.0. Molt
-# installs it on a Linux sleeve that enables an ops or docs agent, keeping the
-# distro's file beside it as bwrap-userns-restrict.molt-orig, and puts that back
-# when the sleeve no longer needs this one. It is a dpkg conffile: when the
-# apparmor package next changes it, dpkg asks; keep this copy, and molt upgrade
-# compares it byte for byte. A new Ubuntu release is a refresh of this file.
+# installs it on a Linux sleeve that enables an ops or docs agent and has
+# AppArmor enabled. It keeps the distro's file as bwrap-userns-restrict.molt-orig
+# in /var/lib/molt/apparmor, and puts that back when the sleeve no longer needs
+# this one. It is a dpkg conffile: when the apparmor package next changes it,
+# dpkg asks; keep this copy. molt upgrade compares it byte for byte, and keeps
+# the package's new file, which dpkg leaves as .dpkg-dist, as the distro's. A
+# new Ubuntu release is a refresh of this file.
 #
 # One change from the distro's: unpriv_bwrap, the profile bwrap's children run
 # under, lets them have sys_admin, which Claude Code's sandbox needs to make its

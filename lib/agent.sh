@@ -525,6 +525,28 @@ molt_agent_sandbox_strays() {
   fi
 }
 
+# The distro's new bwrap-userns-restrict that an apparmor package update left
+# while molt's profile is in place, for molt to keep as the distro's: the
+# .dpkg-dist that dpkg writes beside the profile when molt's is kept, or the
+# profile itself where dpkg put the package's file in its place. That file is
+# not what molt wrote, by its sidecar's output hash, nor the kept copy. Prints
+# nothing where there is none (STeb98aaf/f942).
+molt_agent_sandbox_update() {
+  local target sidecar wrote now
+  target="$(molt_agent_sandbox_target)"
+  sidecar="$(molt_root_file_sidecar "$target")"
+  [[ -f "$sidecar" && -f "$target" ]] || return 0
+  if [[ -f "${target}.dpkg-dist" ]]; then
+    echo "${target}.dpkg-dist"
+    return 0
+  fi
+  wrote="$(sed -n 's/^output //p' "$sidecar")"
+  now="$(molt_hash < "$target")" || now=""
+  if [[ -n "$wrote" && -n "$now" && "$now" != "$wrote" ]] && ! cmp -s "$target" "$(molt_agent_sandbox_orig)"; then
+    echo "$target"
+  fi
+}
+
 # True when this sleeve is Linux, gives an ops or docs agent a home, the roles
 # fenced with the sandbox, and has the distro's bwrap-userns-restrict, in place
 # or kept. A distro that ships none restricts no bwrap. Fails, with status 2

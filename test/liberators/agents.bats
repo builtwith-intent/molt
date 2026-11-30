@@ -1185,16 +1185,18 @@ _sandbox_sleeve() {
     refute_output_contains "$PROFILE"
     [ ! -e "$BATS_TEST_TMPDIR/sudo.log" ]
 
-    # A distro update that rewrote the file reads as stale, and molt's goes
-    # back; the distro's first copy is never overwritten.
+    # An apparmor update that put the distro's new file in molt's place reads
+    # as stale: molt's goes back, and the new file is kept as the distro's
+    # (STeb98aaf/f942).
     echo "the distro's next profile" > "$PROFILE"
     run agents_check
     assert_failure
     assert_output_contains "agents: sandbox profile: $PROFILE is not $PROFILE_SRC"
     run agents_install
     assert_success
+    assert_output_contains "Kept the distro's updated $PROFILE as $ORIG"
     cmp "$PROFILE_SRC" "$PROFILE"
-    [ "$(cat "$ORIG")" = "the distro's profile" ]
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
 
     # A run cut short after the distro's was put back, before the sidecar
     # went, is picked up where it stopped.
@@ -1204,7 +1206,7 @@ _sandbox_sleeve() {
     assert_success
     refute_output_contains "Kept the distro's"
     cmp "$PROFILE_SRC" "$PROFILE"
-    [ "$(cat "$ORIG")" = "the distro's profile" ]
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
 
     # Somebody else's in molt's place is neither replaced nor kept over the
     # distro's.
@@ -1217,7 +1219,7 @@ _sandbox_sleeve() {
     assert_failure
     assert_output_contains "agents: sandbox profile: $PROFILE is neither molt's nor the distro's kept in $ORIG, so molt leaves it"
     [ "$(cat "$PROFILE")" = "somebody's profile" ]
-    [ "$(cat "$ORIG")" = "the distro's profile" ]
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
     cp "$ORIG" "$PROFILE"
     agents_install >/dev/null
 
@@ -1228,6 +1230,36 @@ _sandbox_sleeve() {
     run molt_agent_sandbox_state
     assert_success
     [ "$output" = current ]
+}
+
+@test "an apparmor update that kept molt's sandbox profile, and left the distro's new file as .dpkg-dist, has that file kept as the distro's, and a later restore puts it back; a template molt changed keeps the distro's copy as it is (STeb98aaf/f942)" {
+    _sandbox_sleeve
+    agents_install >/dev/null
+    echo "the distro's next profile" > "$PROFILE.dpkg-dist"
+    run agents_install
+    assert_success
+    assert_output_contains "Kept the distro's updated $PROFILE.dpkg-dist as $ORIG"
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
+    [ ! -e "$PROFILE.dpkg-dist" ]
+    cmp "$PROFILE_SRC" "$PROFILE"
+
+    # A template molt changed reads as stale too, but the file is still what
+    # molt wrote, so the distro's copy stays as it is.
+    local src="$BATS_TEST_TMPDIR/profile.tmpl"
+    cp "$PROFILE_SRC" "$src"
+    echo "# a change" >> "$src"
+    eval "molt_agent_sandbox_source() { echo \"$src\"; }"
+    run agents_install
+    assert_success
+    refute_output_contains "Kept the distro's"
+    cmp "$src" "$PROFILE"
+    [ "$(cat "$ORIG")" = "the distro's next profile" ]
+
+    # A sleeve that no longer takes the profile gets the distro's new file.
+    write_manifest '[[agent]]' 'role = "ops"' 'enabled = false'
+    run agents_install
+    assert_success
+    [ "$(cat "$PROFILE")" = "the distro's next profile" ]
 }
 
 @test "the sandbox profile fails by name: sudo refusing, a profile that does not parse, apparmor_parser failing or absent, bwrap's children still refused, bwrap or unshare absent, a target that cannot be read; a Linux sleeve with no distro profile takes none" {
