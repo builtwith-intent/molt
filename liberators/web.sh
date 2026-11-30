@@ -41,18 +41,29 @@ _web_binary() {
 web_repo() { _web_find_repo; }
 web_repo_git_commands() { echo "pull status log diff fetch"; }
 
-web_check() {
-  local ok=0
+# The link web_install makes, as a "source<TAB>target" line: the binary that
+# _web_binary picks in the repo $1, linked as MOLT_LOCAL_BIN/web. check,
+# install and verify all read it, so a link to another binary is a fault
+# (ST0cce65f/8e26). Fails when the repo has no usable binary.
+_web_links() {
+  local bin
+  bin="$(_web_binary "$1")" || return 1
+  printf '%s\t%s\n' "$bin" "$MOLT_LOCAL_BIN/web"
+}
 
-  if ! _web_find_repo &>/dev/null; then
+web_check() {
+  local ok=0 repo links
+
+  if ! repo="$(_web_find_repo)"; then
     molt_info "web: repo not found"
     return 1
   fi
 
-  if ! molt_link_healthy "$MOLT_LOCAL_BIN/web"; then
-    molt_info "web: $MOLT_LOCAL_BIN/web $(molt_link_fault "$MOLT_LOCAL_BIN/web")"
-    ok=1
+  if ! links="$(_web_links "$repo")"; then
+    molt_info "web: no usable binary in $repo"
+    return 1
   fi
+  molt_report_link_faults molt_info "web: " "$links" || ok=1
 
   return $ok
 }
@@ -76,22 +87,22 @@ web_install() {
   molt_info "Found web binary: $bin"
 
   mkdir -p "$MOLT_LOCAL_BIN"
-  molt_link "$bin" "$MOLT_LOCAL_BIN/web" || return 1
+  molt_link_all "$(_web_links "$repo")" || return 1
 
   molt_info "Liberator complete: web"
 }
 
 web_verify() {
-  local errors=0
+  local errors=0 repo links
 
-  if ! _web_find_repo &>/dev/null; then
+  if ! repo="$(_web_find_repo)"; then
     molt_error "VERIFY FAIL: web repo not found"
     errors=1
-  fi
-
-  if ! molt_link_healthy "$MOLT_LOCAL_BIN/web"; then
-    molt_error "VERIFY FAIL: $MOLT_LOCAL_BIN/web $(molt_link_fault "$MOLT_LOCAL_BIN/web")"
+  elif ! links="$(_web_links "$repo")"; then
+    molt_error "VERIFY FAIL: web: no usable binary in $repo"
     errors=1
+  else
+    molt_report_link_faults molt_error "VERIFY FAIL: " "$links" || errors=1
   fi
 
   if [[ $errors -eq 0 ]]; then

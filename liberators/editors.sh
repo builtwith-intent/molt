@@ -30,6 +30,15 @@ _editors_repo_is_user_repo() {
   molt_same_file "$top" "$user_repo"
 }
 
+# The link editors_install makes from the user repo $1, as a
+# "source<TAB>target" line: the Doom config, where the repo has one. check,
+# install and verify all read it, so a ~/.config/doom that links to the wrong
+# place is a fault (ST0cce65f/8e26).
+_editors_links() {
+  [[ -d "$1/config/doom" ]] || return 0
+  printf '%s\t%s\n' "$1/config/doom" "$HOME/.config/doom"
+}
+
 # --- Emacs.app linkage (macOS) ----------------------------------------------
 # Homebrew's opt/ prefix is version-stable: opt/emacs-plus@31 keeps following
 # the formula as it moves 31.1 -> 31.2 -> ..., so linking /Applications/Emacs.app
@@ -157,9 +166,10 @@ editors_check() {
   fi
 
   # Doom config linked?
-  if ! molt_link_healthy "$HOME/.config/doom"; then
-    molt_info "editors: ~/.config/doom $(molt_link_fault "$HOME/.config/doom")"
-    ok=1
+  local user_repo
+  user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
+  if [[ -n "$user_repo" ]]; then
+    molt_report_link_faults molt_info "editors: " "$(_editors_links "$user_repo")" || ok=1
   fi
 
   # LazyVim installed?
@@ -221,10 +231,7 @@ editors_install() {
   # Link Doom config from user repo
   local user_repo
   user_repo="$(molt_find_user_repo)" || return 1
-
-  if [[ -d "$user_repo/config/doom" ]]; then
-    molt_link "$user_repo/config/doom" "$HOME/.config/doom" || return 1
-  fi
+  molt_link_all "$(_editors_links "$user_repo")" || return 1
 
   # macOS: point /Applications/Emacs.app at the Homebrew keg via opt/
   if [[ "$(molt_platform)" == "macos" ]]; then
@@ -435,9 +442,13 @@ editors_verify() {
     errors=1
   fi
 
-  if ! molt_link_healthy "$HOME/.config/doom"; then
-    molt_error "VERIFY FAIL: ~/.config/doom $(molt_link_fault "$HOME/.config/doom")"
+  local user_repo
+  user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
+  if [[ -z "$user_repo" ]]; then
+    molt_error "VERIFY FAIL: user config repo not found, so ~/.config/doom was not checked"
     errors=1
+  else
+    molt_report_link_faults molt_error "VERIFY FAIL: " "$(_editors_links "$user_repo")" || errors=1
   fi
 
   if ! command -v nvim &>/dev/null; then
