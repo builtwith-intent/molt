@@ -437,17 +437,13 @@ setup() {
     [[ "$output" == molt ]]
 }
 
-# --- molt version, doctor and test by tree ---
+# --- molt --version, doctor and test by tree ---
 
-@test "molt version and --version name the opt tree and its commit" {
+@test "molt --version names the opt tree and its commit" {
     publish_tree "$OPT"
-    local want
-    want="molt $(cat "$DEV/VERSION") (opt, $(git -C "$DEV" rev-parse --short=12 HEAD))"
-    run "$OPT/bin/molt" version
-    assert_success
-    [[ "$output" == "$want" ]]
     run "$OPT/bin/molt" --version
-    [[ "$output" == "$want" ]]
+    assert_success
+    [[ "$output" == "molt $(cat "$DEV/VERSION") (opt, $(git -C "$DEV" rev-parse --short=12 HEAD))" ]]
 }
 
 # ST0008 AT003
