@@ -234,9 +234,11 @@ _agents_sandbox_take() {
 # sidecar first, then loads it and tries bwrap; loads molt's again where it is
 # in place but bwrap's children are still refused, or where files were moved.
 # Where none is wanted and molt's is in place: puts the distro's back and loads
-# it, then removes the sidecar and the orig. Any other profile is left.
+# it, then removes the sidecar and the orig. Any other profile is left. Where
+# AppArmor is not enabled, nothing is loaded, and a sleeve that would take
+# molt's profile says why it takes none (issue I88123b6).
 _agents_sandbox() {
-  local state target orig src why old new moved=0 status=0
+  local state target orig src why old new unloaded="" moved=0 status=0
   target="$(molt_agent_sandbox_target)"
   orig="$(molt_agent_sandbox_orig)"
   src="$(molt_agent_sandbox_source)"
@@ -269,7 +271,11 @@ _agents_sandbox() {
       fi ;;
   esac
   case "$state" in
-    absent | unowned) return 0 ;;
+    absent | unowned)
+      if molt_agent_sandbox_apparmor_off; then
+        molt_info "No sandbox profile needed: AppArmor is not enabled, so no profile restricts bwrap"
+      fi
+      return 0 ;;
     current)
       # The kernel may hold what AppArmor loaded at boot from the moved copy,
       # the distro's profiles in place of molt's.
@@ -293,14 +299,16 @@ _agents_sandbox() {
       fi
       # The sidecar and the orig go only once the distro's is back and loaded,
       # so a run cut short, or a load refused, leaves a profile molt still
-      # answers for.
+      # answers for. With AppArmor not enabled, the kernel holds no profile,
+      # and nothing is loaded.
+      molt_apparmor_enabled || unloaded="; AppArmor is not enabled, so nothing was loaded"
       if ! why="$(molt_sudo_install "$orig" "$target")" \
-          || ! why="$(molt_apparmor_load "$target")" \
+          || { [[ -z "$unloaded" ]] && ! why="$(molt_apparmor_load "$target")"; } \
           || ! why="$(molt_sudo_remove "$(molt_root_file_sidecar "$target")" "$orig")"; then
         molt_error "agents: sandbox profile: $why"
         return 1
       fi
-      molt_info "Restored the distro's $(molt_tilde "$target") from $(molt_tilde "$orig")"
+      molt_info "Restored the distro's $(molt_tilde "$target") from $(molt_tilde "$orig")$unloaded"
       return 0 ;;
     foreign)
       # Only the distro's is replaced: kept first, or kept already by a run cut

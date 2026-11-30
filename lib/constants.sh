@@ -88,6 +88,12 @@ MOLT_LOCAL_BIN="${MOLT_LOCAL_BIN:-$HOME/.local/bin}"
 # desktop session starts from (issue 0056).
 MOLT_ETC_ENVIRONMENT="${MOLT_ETC_ENVIRONMENT:-/etc/environment}"
 
+# --- AppArmor ---
+# The kernel's word on whether AppArmor is enabled, which any user can read: Y
+# when it is. It says N where AppArmor is disabled at boot, as on a WSL2 devvm,
+# and is absent where the kernel has no AppArmor (issue I88123b6).
+MOLT_APPARMOR_ENABLED_FILE="${MOLT_APPARMOR_ENABLED_FILE:-/sys/module/apparmor/parameters/enabled}"
+
 # --- Git host check ---
 # The bounds on each of molt doctor's `ssh -T git@<host>`, in seconds: ssh's
 # own, on its connect and handshake, and the bound on the whole exchange, which

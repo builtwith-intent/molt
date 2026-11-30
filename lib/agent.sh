@@ -527,10 +527,9 @@ molt_agent_sandbox_strays() {
 
 # True when this sleeve is Linux, gives an ops or docs agent a home, the roles
 # fenced with the sandbox, and has the distro's bwrap-userns-restrict, in place
-# or kept, so it takes molt's profile. A distro that ships none restricts no
-# bwrap, and needs none. Fails, with status 2 and printing why, when the
-# [[agent]] entries cannot be read.
-molt_agent_sandbox_wanted() {
+# or kept. A distro that ships none restricts no bwrap. Fails, with status 2
+# and printing why, when the [[agent]] entries cannot be read.
+molt_agent_sandbox_fenced() {
   local agents
   [[ "$(molt_platform)" == linux ]] || return 1
   if ! agents="$(molt_homed_agents)"; then
@@ -539,6 +538,21 @@ molt_agent_sandbox_wanted() {
   fi
   printf '%s\n' "$agents" | awk -F'\t' '$2 == "ops" || $2 == "docs" { found = 1 } END { exit !found }' || return 1
   [[ -e "$(molt_agent_sandbox_target)" || -e "$(molt_agent_sandbox_orig)" ]]
+}
+
+# True when this sleeve takes molt's profile: it is fenced, and its AppArmor is
+# enabled. Where AppArmor is not enabled, as at boot on a WSL2 devvm, no
+# profile restricts bwrap, so the sleeve needs none (issue I88123b6). Fails as
+# molt_agent_sandbox_fenced does.
+molt_agent_sandbox_wanted() {
+  molt_agent_sandbox_fenced || return
+  molt_apparmor_enabled
+}
+
+# True when this sleeve would take molt's profile, but its AppArmor is not
+# enabled (issue I88123b6).
+molt_agent_sandbox_apparmor_off() {
+  ! molt_apparmor_enabled && molt_agent_sandbox_fenced >/dev/null
 }
 
 # The state of this sleeve's sandbox profile, one word: on a sleeve that takes
@@ -621,7 +635,11 @@ molt_agent_sandbox_faults() {
         echo "$target is not molt's, so bwrap's children are denied the sys_admin Claude Code's sandbox needs"
       fi ;;
     leftover)
-      echo "$target is molt's, and this sleeve takes no sandbox profile: it enables no ops or docs agent, or is not Linux"
+      if molt_agent_sandbox_apparmor_off; then
+        echo "$target is molt's, and this sleeve takes no sandbox profile: AppArmor is not enabled, so no profile restricts bwrap"
+      else
+        echo "$target is molt's, and this sleeve takes no sandbox profile: it enables no ops or docs agent, or is not Linux"
+      fi
       [[ -e "$orig" ]] || echo "there is no $(molt_tilde "$orig") to put back" ;;
   esac
 }

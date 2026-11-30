@@ -1503,6 +1503,13 @@ molt_apparmor_state_dir() {
   echo "${MOLT_APPARMOR_STATE_DIR:-/var/lib/molt/apparmor}"
 }
 
+# True when this sleeve's kernel has AppArmor enabled, read unprivileged from
+# MOLT_APPARMOR_ENABLED_FILE. Where it is not, no profile restricts anything,
+# and a load fails (issue I88123b6).
+molt_apparmor_enabled() {
+  [[ -r "$MOLT_APPARMOR_ENABLED_FILE" ]] && [[ "$(< "$MOLT_APPARMOR_ENABLED_FILE")" == Y ]]
+}
+
 # True when this sleeve's AppArmor parses the profile file $1, read with the
 # includes in molt_apparmor_dir, unprivileged and loading nothing. Fails,
 # printing why, with apparmor_parser absent or the parse refused; the parser's
@@ -2527,8 +2534,9 @@ cmd_doctor() {
   fi
 
   # The sandbox profile (issue 0032): on a Linux sleeve with an ops or docs
-  # agent, molt's bwrap-userns-restrict is in place and bwrap's children can
-  # make the sandbox's user namespace; on any other, none of molt's is left.
+  # agent and AppArmor enabled, molt's bwrap-userns-restrict is in place and
+  # bwrap's children can make the sandbox's user namespace; on any other, none
+  # of molt's is left.
   checks=$((checks + 1))
   local sandbox_state sandbox_faults sandbox_fault
   if sandbox_state="$(molt_agent_sandbox_state)"; then
@@ -2542,6 +2550,9 @@ cmd_doctor() {
       unowned) sandbox_fault="none needed; not molt's, left as is" ;;
       *)       sandbox_fault="none needed, and none of molt's here" ;;
     esac
+    if molt_agent_sandbox_apparmor_off; then
+      sandbox_fault="none needed: AppArmor is not enabled"
+    fi
     echo "Checking sandbox profile... ✓ $sandbox_fault"
   else
     echo "Checking sandbox profile... ⚠"

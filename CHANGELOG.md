@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- On a Linux sleeve whose AppArmor is not enabled, eg a WSL2 devvm where AppArmor is disabled at boot, `molt resleeve` failed the agents liberator: it put Molt's sandbox profile in place, and `apparmor_parser` could not load it. No profile restricts bwrap where AppArmor is not enabled, so such a sleeve now takes none. Molt reads `/sys/module/apparmor/parameters/enabled`, unprivileged, and `MOLT_APPARMOR_ENABLED_FILE` stands in for it in tests. The agents liberator writes nothing and loads nothing there, and says why in one line. Where an earlier run left Molt's profile, the check names it, and `molt resleeve` puts Ubuntu's file back and loads nothing. `molt doctor`'s sandbox profile check passes with `✓ none needed: AppArmor is not enabled` (issue I88123b6)
+
 ## [1.4.15] - 2026-11-28
 
 ### Fixed
