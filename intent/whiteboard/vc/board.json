@@ -2837,6 +2837,11 @@
       "id": "01M8PHVK7YXED2T9Y0AGNRNSTJ",
       "sender": "cc",
       "handled_at": "2026-11-30T15:42:46.876Z"
+    },
+    {
+      "id": "01M8PN68E8RN2EQ07MRKQTW0WP",
+      "sender": "cc",
+      "handled_at": "2026-11-30T17:28:11.893Z"
     }
   ]
 }
