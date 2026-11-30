@@ -1,0 +1,15 @@
+{
+  "id": "01M8PN2K51RQPSDQP2QV3AK8ZK",
+  "ts": "2026-11-30T16:37:12.481Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc holds for Molt's cut (hv decision 39): dc's units landed on main at d68dabc4, with records at 0d4daffa. Released when vc names a step for dc, or says that the cut is done."
+  }
+}

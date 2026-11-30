@@ -13,15 +13,15 @@ claims: []
 
 ## DOING
 
-- Molt's release round (Molt hv decision 39). dc's units are on dc-round2 at 2944a400: batch 1, batch 2 and I15c45c6's test fix. Proof: Desk 01M8PH61 (batch 1's red, a5a1's replay) and 01M8PJK7 (batch 2's red; all four test files green under both bashes). vc lands dc-round2 only, after the bounce. Report: ~/Devel/scratch/molt-dc/20261130/report-round.md. (edited)
+_(none)_
 
 ## TODO
 
-- After vc lands dc-round2: remove the dc-round and dc-round2 worktrees and their branches, by /in-whiteboard's folding checks.
+_(none)_
 
 ## Holds
 
-_(none)_
+- dc holds for Molt's cut (hv decision 39): dc's units landed on main at d68dabc4, with records at 0d4daffa. Released when vc names a step for dc, or says that the cut is done.
 
 ## Watch-outs
 
