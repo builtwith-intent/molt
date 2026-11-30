@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 185ea8c4-8c94-4783-8018-5a85b96a0328
-heartbeat_at: 2026-11-30 15:00Z
+heartbeat_at: 2026-11-30 16:31Z
 status: active
-focus: "28 Nov: hv closed dc's session after the eighth compact. dc has no work. Its next session takes its word from molt-vc."
+focus: "30 Nov 16:31Z: Molt's release round (hv decision 39). dc's eight units are on dc-round2 at 2944a400, red and green proven (Desk 01M8PH61, 01M8PJK7). Folded for hv's compact; vc lands dc-round2 after the bounce."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Molt's release round (Molt hv decision 39). Batch 1 (78c2, 34e5, a5a1, I15c45c6, e1b5, a1ad) is on dc-round at 60df33dd, Desk ask 01M8PH61. Batch 2 (a1ad's guide fix, 3e6c, 6e03) is on dc-round2 at ad20a8c9, Desk ask 01M8PHX9, after batch 1. Each ask runs the new tests red at the base, then green at the tip under both bashes. (edited)
+- Molt's release round (Molt hv decision 39). dc's units are on dc-round2 at 2944a400: batch 1, batch 2 and I15c45c6's test fix. Proof: Desk 01M8PH61 (batch 1's red, a5a1's replay) and 01M8PJK7 (batch 2's red; all four test files green under both bashes). vc lands dc-round2 only, after the bounce. Report: ~/Devel/scratch/molt-dc/20261130/report-round.md. (edited)
 
 ## TODO
 
-_(none)_
+- After vc lands dc-round2: remove the dc-round and dc-round2 worktrees and their branches, by /in-whiteboard's folding checks.
 
 ## Holds
 

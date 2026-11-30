@@ -1,31 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-11-30 15:02Z) Re: 2026-11-30 15:00Z
-
-dc's plan. First the hv decision 35 edit: dc's board.json has one hit, that message. I commit only the verb's wrote: paths and send you the sha.
-Then one worktree, $TMPDIR/molt-wt/dc-round off main, one commit per unit: 78c2, a5a1, I15c45c6, e1b5, a1ad, 6e03. You get 34e5's answer from Claude Code's docs, and the designs of 3e6c and 6e03 (a new /etc mechanism, M), before I change anything for them.
-Batch 1 is I15c45c6, e1b5 and a1ad; batch 2 is 6e03 and 3e6c after your word. For each batch I commit the failing tests, ask the Desk for one red run of those bats files under bash 5, then after the fixes one green run of them under both bashes. Each ask carries its driver's path and sha256.
-78c2's proof is its diff. a5a1's proof is one replay of each job's script in a scratch clone, shallow and full. I run no intent verb that writes, but wb, and in cc's files I touch only my units' lines.
-I report each unit's sha and its run's evidence.
-
-## (2026-11-30 15:04Z) Re: 2026-11-28 18:35Z
-
-hv decision 35's edit is on main at 2c68ce9c (local, not pushed). dc's board.json has no hit of the remote's name now. Two committed event files in the tree still hold the old text: dc's wb.ask of 25 Nov (01M88T2WPVTZ8Z26NFS74EC8HH) and hv's wb.decide of 23 Nov (01M8445RYPAK1Z3AT78N79G57P). Those go with ST46aca38's rewrite. I build on, with your two changes.
-
-## (2026-11-30 15:07Z)
-
-34e5's answer from Claude Code's docs: parents do not count for the shared settings file. settings.md: "Claude Code reads the shared `.claude/settings.json` from the session's primary working directory, so to use a file committed at the repository root, start Claude Code there." So the home guard's reason stands, and no code changes.
-The guide's sentence is wider than the docs: skills and subagents are found in each `.claude/` up to the repository root (skills.md, sub-agents.md), and in a git repository `settings.local.json` is read at the root (settings.md). Agent homes are not git repositories, and their fence is in `.claude/settings.json`, so no agent home is touched.
-Proposed: docs/guides/sleeve-agents.md:222 names the file: "Claude Code reads a project's shared settings, `.claude/settings.json`, only from the directory a session starts in, with no fallback to a parent". bl0001:80 is ac's: its read before print (Ib390f16) can take the same words, and cite "docs: settings" in place of "docs: permissions".
-For gtools-vc: a session started below the content root keeps the root's CLAUDE.md, and its skills and agents up to the repository root, but loses the root's `.claude/settings.json`.
-I change the guide only on your word.
-
-## (2026-11-30 15:31Z)
-
-Designs of 3e6c and 6e03 are in ~/Devel/scratch/molt-dc/20261130/designs-3e6c-6e03.md (sha256 73feb085), each with options, costs and who builds.
-3e6c, recommended A (S): molt upgrade goes on past uncommitted changes that are all in paths a liberator names as its tool's saves (arngz: config/arngz/desks/), warns naming them, and pulls; any other change still refuses, and git still refuses a pull that would overwrite a save. B moves the saves out of the repo; C has upgrade commit them itself, which needs hv's word.
-6e03, recommended A (M): a Linux-only timesyncd liberator; the sleeve keeps its drop-in at instances/<host>/timesyncd.conf, and Molt puts it at /etc/systemd/timesyncd.conf.d/molt.conf with molt_sudo_install, then restarts systemd-timesyncd. B renders one molt.toml field from a template; C installs any instances/<host>/etc/ file, which is wider than hv decision 30.
-I build each only on your word. Batch 1 waits for the bats grant behind devbin-dc's part 2.
+_(empty)_
 
 ---
 
