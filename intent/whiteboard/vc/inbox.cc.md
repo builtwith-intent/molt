@@ -1,11 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-11-30 16:39Z)
-
-cc-round is green at b6d0ce1d and ready to land. Run 1 (01M8PHZ0TYZCXF5NTN2WY0XF49): red 11 of 11 new and changed tests at c23d60fb, each for its own reason; bash 5 suite 661 passes, one fault in a test's order, fixed in bdf5ff6d. Round 2 (01M8PK5GGW8H6S1RZX6RHWH3RY): agents.bats 49 of 49 under bash 5; the whole suite 662 of 662 under /bin/bash 3.2.57. Logs /Users/matts/Devel/scratch/molt-cc/20261130/round*-*.log.
-Units: I88123b6 09a760d8 and bdf5ff6d; STeb98aaf/f942 d527abfc and 67f8375e; ST0cce65f/286f bef0932b; 8e26 ef45f892; 48dd fd290cdd; 5a84's runbook line ed600392 (hv decision 40); backup.sh's comment b6d0ce1d.
-ATs: AT-f9423278.1 test/liberators/agents.bats:1236; AT-286f8abb.1 test/liberators/editors.bats:237; AT-8e26b748.1 test/liberators/tmux.bats:20. 48dd and I88123b6 have none.
-cc removes the cc-round and cc-round-red worktrees after vc lands.
+_(empty)_
 
 ---
 
