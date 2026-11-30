@@ -74,11 +74,17 @@ myapp_repo() {
 # {name}_repo_git_commands: the git commands molt git may run in that repo,
 # space-separated. Without it, molt git runs any.
 myapp_repo_git_commands() { echo "pull status log diff fetch"; }
+
+# {name}_saves: the paths in the user repo that this liberator's tool writes
+# as it runs, relative to the repo, one a line. molt upgrade warns of an
+# uncommitted change under them, and does not refuse the upgrade for it.
+myapp_saves() { echo config/myapp/state; }
 ```
 
 - **`_upgrade()`** = config sync (fast, safe, daily): pull repos, `doom sync`
 - **`_maintain()`** = system maintenance (slow, heavier, weekly/monthly): `brew upgrade`, `doom upgrade`
 - Both return non-zero when what they ran failed. `molt upgrade` and `molt maintain` name the hook, run the rest and exit 1, and the resleeve after a failed upgrade hook does not call the sleeve ready. A hook that warns and returns 0 has them report success over the failure.
+- **`_saves()`** names what the liberator's tool saves into the user repo while it runs, as the `arngz` liberator names `config/arngz/desks` for the desks that arngz saves through the linked `~/.config/arngz`. `molt upgrade` refuses a user repo that holds uncommitted changes, unless each change is under a path that an enabled liberator's `_saves` names: then it names them in a warning, since they reach no other machine until they are committed, and pulls. git still refuses a pull that would overwrite one of them.
 
 ## Rules
 

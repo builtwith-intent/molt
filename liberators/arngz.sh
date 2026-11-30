@@ -20,6 +20,12 @@ _arngz_links() {
   fi
 }
 
+# The desks arngz saves into the user repo, through the linked
+# ~/.config/arngz, relative to the repo. molt upgrade warns of an uncommitted
+# change there, and does not refuse the upgrade for it: hv committed desk
+# saves three times in a week so that an upgrade could run (STeb98aaf/3e6c).
+arngz_saves() { echo config/arngz/desks; }
+
 arngz_check() {
   local user_repo
   if [[ "$(molt_platform)" != "macos" ]]; then

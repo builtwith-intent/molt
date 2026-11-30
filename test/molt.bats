@@ -988,6 +988,48 @@ _pull_upgrade() {
     refute_output_contains "Sleeve ready"
 }
 
+# STeb98aaf/3e6c. arngz saves hv's desks into the user repo through the linked
+# ~/.config/arngz, and molt upgrade refused the repo for any uncommitted
+# change, so hv committed desk saves three times in a week before an upgrade
+# could run. zzz names config/zzz as its tool's saves, as arngz names
+# config/arngz/desks.
+@test "molt upgrade warns of uncommitted changes under a liberator's saves and pulls, and still refuses any other change" {
+    # AT-3e6c6ed1.1 (STeb98aaf AC-3e6c6ed1.1).
+    _pull_sleeve
+    printf 'zzz_saves() { echo config/zzz; }\n' >> "$ORIGIN/liberators/zzz.sh"
+    "${G[@]}" -C "$ORIGIN" commit -qam saves
+    git -C "$FW" pull -q
+    mkdir -p "$CFG_ORIGIN/config/zzz"
+    echo one > "$CFG_ORIGIN/config/zzz/desk.yaml"
+    "${G[@]}" -C "$CFG_ORIGIN" add -A
+    "${G[@]}" -C "$CFG_ORIGIN" commit -qm desk
+    git -C "$USER_REPO" pull -q
+    echo saved > "$USER_REPO/config/zzz/desk.yaml"
+    _pull_upgrade
+    assert_success
+    assert_output_contains "User config repo has uncommitted changes that its tools saved, which reach no other machine until you commit them:"
+    assert_output_contains "    config/zzz/desk.yaml"
+    refute_output_contains "Commit or stash before upgrading"
+    assert_output_contains "zzz upgraded"
+    assert_output_contains "Sleeve ready"
+
+    # A change outside the saves is still refused.
+    echo changed > "$USER_REPO/config/.keep"
+    _pull_upgrade
+    assert_failure
+    assert_output_contains "User config repo has uncommitted changes. Commit or stash before upgrading."
+    git -C "$USER_REPO" checkout -q -- config/.keep
+
+    # A pull that would overwrite a save is refused by git, in git's words.
+    echo pushed > "$CFG_ORIGIN/config/zzz/desk.yaml"
+    "${G[@]}" -C "$CFG_ORIGIN" commit -qam "desk from another sleeve"
+    _pull_upgrade
+    assert_failure
+    assert_output_contains "User config pull failed in $USER_REPO:"
+    assert_output_contains "config/zzz/desk.yaml"
+    [ "$(cat "$USER_REPO/config/zzz/desk.yaml")" = saved ]
+}
+
 @test "molt upgrade refuses --self with --no-pull" {
     run_molt upgrade --self --no-pull
     assert_failure
