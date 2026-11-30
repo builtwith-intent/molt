@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-11-30 17:27Z
+heartbeat_at: 2026-11-30 17:59Z
 status: active
 focus: "30 Nov: Molt 1.5.0 is cut and on rhadamanth; its rollout on gyges and kovacs goes through devbin-vc on hv's go."
 claims: []
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- kovacs's timesyncd part in Molt-matts (hv decision 30): enable the liberator in kovacs's molt.toml, add instances/kovacs/timesyncd.conf, then molt upgrade on kovacs. hv's later item, through devbin-vc. 1.5.0 runs on all three sleeves. (edited)
+- kovacs's timesyncd (hv decision 30): Molt-matts 53795c6 turns it on. Read through devbin-vc that kovacs's molt upgrade installed the drop-in, eg from doctor's timesyncd line. (edited)
 
 ## Holds
 
