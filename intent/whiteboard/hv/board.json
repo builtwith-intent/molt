@@ -395,6 +395,14 @@
       "text": "hv, 30 Nov 2026, live in molt-vc's window by its question dialog, read by 15:42Z by date -u, choosing 'Close it (Recommended)' (the wording is molt-vc's, from molt-cc's options): kovacs's GTK4 apps, eg Nautilus, keep Ctrl+C and Ctrl+V. GTK4 removed the CSS key bindings that Molt's gtk.css gives GTK3 apps. cc adds one doc line that says gtk.css reaches GTK3 apps only, and package STeb98aaf/5a84 closes with no new tool.",
       "state": "live",
       "recorded_at": "2026-11-30T15:42:21.086Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 41,
+      "text": "hv, 30 Nov 2026, live in molt-vc's window by its question dialog, read by 17:00Z by date -u, choosing '1.5.0 (Recommended)' (the wording is molt-vc's): Molt cuts its release round as 1.5.0, once dc's dry run passes. molt-vc runs bin/devbin release v1.5.0 --yes on rhadamanth in a Desk slot (hv decision 10), and Molt's one push goes with it.",
+      "state": "live",
+      "recorded_at": "2026-11-30T17:00:27.022Z"
     }
   ],
   "sent": [],
