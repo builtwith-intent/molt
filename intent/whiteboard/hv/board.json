@@ -360,7 +360,8 @@
       "kind": "decision",
       "seq": 36,
       "text": "hv, 29 Nov 2026, in devbin-vc's window, read by 15:16Z by date -u (relayed by devbin-vc, its decision 415), hv's words: '1. a; 2. a; 3. a'. The questions and options are devbin-vc's wording. For Molt: (1) devbin's dev, opt and brew contract keeps its rule that a tool's scripts read the manifest's name and the runtime set from .devbin-tool and hold no copy. Molt fixes its code at its next release, with ST0cce65f (S), on a Molt issue that molt-vc files. No Molt release goes for it now. (2) Molt drops its own molt version verb in that same release, and the contract keeps its rule that a tool carries no version verb. (3) is kovacs-sysadm's, not Molt's: it removes the kovacs probe's two scratch folders.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T17:27:14.717Z",
       "recorded_at": "2026-11-29T15:20:44.113Z"
     },
     {
@@ -368,7 +369,8 @@
       "kind": "decision",
       "seq": 37,
       "text": "hv, 29 Nov 2026, by the question dialog in devbin-vc's window, which devbin-vc read by 15:41Z by date -u (relayed by devbin-vc, its decision 416). hv chose devbin-vc's recommended option of each, and the wording is devbin-vc's. 'Stay local (Recommended)': Molt's record commits db95954c and cd3adc89 stay local until Molt's next real push, so no extra CI cycle runs now. 'Close after records (Recommended)': molt-vc records the answers, leans its board, releases it, and tells devbin-vc that it is ready to close.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T17:27:14.906Z",
       "recorded_at": "2026-11-29T15:42:12.548Z"
     },
     {
@@ -385,7 +387,8 @@
       "kind": "decision",
       "seq": 39,
       "text": "hv, 30 Nov 2026, live in molt-vc's window by its question dialog, read by 14:58Z by date -u, choosing 'Now, dc and cc (Recommended)' (the wording is molt-vc's): Molt's next release round starts now, with one release for all of Molt's open code work: I88123b6, I15c45c6, ST0cce65f's 8 open packages, and STeb98aaf's f942, 6e03, 3e6c and 5a84. hv starts molt-dc and molt-cc. They build in worktrees, split by remit: dc the install and CI items, cc the liberators. One proof run when the Desk's hold lifts, then molt-vc lands, and the cut goes on hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T17:27:15.019Z",
       "recorded_at": "2026-11-30T14:58:33.196Z"
     },
     {
@@ -393,7 +396,8 @@
       "kind": "decision",
       "seq": 40,
       "text": "hv, 30 Nov 2026, live in molt-vc's window by its question dialog, read by 15:42Z by date -u, choosing 'Close it (Recommended)' (the wording is molt-vc's, from molt-cc's options): kovacs's GTK4 apps, eg Nautilus, keep Ctrl+C and Ctrl+V. GTK4 removed the CSS key bindings that Molt's gtk.css gives GTK3 apps. cc adds one doc line that says gtk.css reaches GTK3 apps only, and package STeb98aaf/5a84 closes with no new tool.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T17:27:15.237Z",
       "recorded_at": "2026-11-30T15:42:21.086Z"
     },
     {
@@ -401,7 +405,8 @@
       "kind": "decision",
       "seq": 41,
       "text": "hv, 30 Nov 2026, live in molt-vc's window by its question dialog, read by 17:00Z by date -u, choosing '1.5.0 (Recommended)' (the wording is molt-vc's): Molt cuts its release round as 1.5.0, once dc's dry run passes. molt-vc runs bin/devbin release v1.5.0 --yes on rhadamanth in a Desk slot (hv decision 10), and Molt's one push goes with it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T17:27:15.455Z",
       "recorded_at": "2026-11-30T17:00:27.022Z"
     }
   ],

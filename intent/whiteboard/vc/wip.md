@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-11-30 16:26Z
+heartbeat_at: 2026-11-30 17:27Z
 status: active
-focus: "30 Nov: Molt's release round is on (hv decision 39). molt-dc and molt-cc build in worktrees; the Desk is held since hv's lid close."
+focus: "30 Nov: Molt 1.5.0 is cut and on rhadamanth; its rollout on gyges and kovacs goes through devbin-vc on hv's go."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Molt's release round (hv decision 39): land cc-round and dc-round2 on their green runs, then ask hv for the cut. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- Molt 1.5.0's rollout on gyges and kovacs, through devbin-vc on hv's go. kovacs-sysadm adds kovacs's timesyncd part in Molt-matts (hv decision 30) after the brew upgrade and before molt upgrade.
 
 ## Holds
 
@@ -26,8 +26,6 @@ _(none)_
 ## Watch-outs
 
 - agentic-engineering's courseware quotes resleeve's 'Sleeve ready. Welcome back.' (as a suffix) and doctor's last line 'All checks passed.'. Tell agentic-engineering-vc before either changes; test/molt.bats covers both. (edited)
-- At the cut of the Molt release that drops molt version (I15c45c6), tell agentic-engineering-vc: its Molt ready reckoners, English and French, quote it, and it changes both then. When I88123b6 lands, send agentic-engineering-vc its commit.
-- At this release's rollout on kovacs, molt upgrade reloads molt's sandbox profile once, because f942 changed the template's comment. Say so in the notice to kovacs-sysadm.
 
 ## Decisions
 

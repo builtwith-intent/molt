@@ -1,0 +1,15 @@
+{
+  "id": "01M8PQY6TQX3S3EXE8A1V6FW2E",
+  "ts": "2026-11-30T17:27:14.519Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Molt 1.5.0's rollout on gyges and kovacs, through devbin-vc on hv's go. kovacs-sysadm adds kovacs's timesyncd part in Molt-matts (hv decision 30) after the brew upgrade and before molt upgrade."
+  }
+}
