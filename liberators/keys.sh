@@ -2,9 +2,8 @@
 # keys.sh — Liberator: keyboard remapping
 # Frees you from default key layouts.
 
-# keyd reads its config here; install puts the instance's copy there through
-# sudo. MOLT_KEYD_CONFIG stands in for it in tests.
-KEYD_CONFIG="${MOLT_KEYD_CONFIG:-/etc/keyd/default.conf}"
+# keyd reads its config at MOLT_KEYD_CONFIG, in constants.sh; install puts the
+# instance's copy there through sudo.
 
 keys_check() {
   local ok=0
@@ -26,7 +25,7 @@ keys_check() {
     ok=1
   fi
 
-  if [[ ! -f "$KEYD_CONFIG" ]]; then
+  if [[ ! -f "$MOLT_KEYD_CONFIG" ]]; then
     molt_info "keys: keyd config not present"
     ok=1
   fi
@@ -88,12 +87,12 @@ keys_install() {
   if [[ -f "$instance_keyd" ]]; then
     molt_info "Installing keyd config from $(molt_tilde "$instance_keyd")..."
     local why
-    if ! why="$(molt_sudo_install "$instance_keyd" "$KEYD_CONFIG")"; then
+    if ! why="$(molt_sudo_install "$instance_keyd" "$MOLT_KEYD_CONFIG")"; then
       molt_error "keys: the keyd config was not installed: $why"
       return 1
     fi
     if ! sudo keyd reload; then
-      molt_error "keys: the keyd config is in place at $KEYD_CONFIG, but keyd did not reload it"
+      molt_error "keys: the keyd config is in place at $MOLT_KEYD_CONFIG, but keyd did not reload it"
       return 1
     fi
   else

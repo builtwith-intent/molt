@@ -401,10 +401,11 @@ editors_maintain() {
 # resleeve, while this is only ever caused by the sync immediately above.
 # The remedy is deliberately not automatic: deleting a build dir is destructive
 # and the operator should choose it.
-# MOLT_STRAIGHT_DIR / MOLT_EMACS_VERSION exist so this is testable without a
-# real Emacs tree, and so a test never has to write into the live one.
+# MOLT_STRAIGHT_DIR (in constants.sh) and MOLT_EMACS_VERSION exist so this is
+# testable without a real Emacs tree, and so a test never has to write into the
+# live one.
 _editors_warn_stale_straight_links() {
-  local straight="${MOLT_STRAIGHT_DIR:-$HOME/.config/emacs/.local/straight}"
+  local straight="$MOLT_STRAIGHT_DIR"
   [[ -d "$straight" ]] || return 0
 
   # Only the build dir for the running Emacs matters. Dirs for older versions

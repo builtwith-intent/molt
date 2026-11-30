@@ -1519,35 +1519,34 @@ molt_claude_processes() {
 # Where Claude Code reads its managed settings, which nothing a user or an agent
 # writes can override: managed-settings.json, and the drop-ins beside it in
 # managed-settings.d/. Root-owned; molt writes molt-sysadm.json there through
-# sudo, and its sidecar, and nothing else (ST0006 WP06). MOLT_CLAUDE_MANAGED_DIR
-# stands in for it where set, which the tests do, so no test reaches the host's
-# (issue 0061).
+# sudo, and its sidecar, and nothing else (ST0006 WP06). The platform's dir is
+# in constants.sh, and MOLT_CLAUDE_MANAGED_DIR stands in for it where set, which
+# the tests do, so no test reaches the host's (issue 0061).
 molt_claude_managed_dir() {
   if [[ -n "${MOLT_CLAUDE_MANAGED_DIR:-}" ]]; then
     echo "$MOLT_CLAUDE_MANAGED_DIR"
     return 0
   fi
   case "$(molt_platform)" in
-    macos) echo "/Library/Application Support/ClaudeCode" ;;
-    *)     echo "/etc/claude-code" ;;
+    macos) echo "$MOLT_CLAUDE_MANAGED_DIR_MACOS" ;;
+    *)     echo "$MOLT_CLAUDE_MANAGED_DIR_LINUX" ;;
   esac
 }
 
-# Where AppArmor reads its profiles on a Linux sleeve. Root-owned, and AppArmor
-# loads every file in it at boot, so molt writes bwrap-userns-restrict there
-# through sudo and nothing else: its sidecar and the distro's copy are in
-# molt_apparmor_state_dir (issues 0032, 0099). MOLT_APPARMOR_DIR stands in for
-# it where set, which the tests do, so no test reaches the host's (issue 0061).
+# Where AppArmor reads its profiles on a Linux sleeve, MOLT_APPARMOR_DIR in
+# constants.sh. Root-owned, and AppArmor loads every file in it at boot, so
+# molt writes bwrap-userns-restrict there through sudo and nothing else: its
+# sidecar and the distro's copy are in molt_apparmor_state_dir (issues 0032,
+# 0099).
 molt_apparmor_dir() {
-  echo "${MOLT_APPARMOR_DIR:-/etc/apparmor.d}"
+  echo "$MOLT_APPARMOR_DIR"
 }
 
 # Where molt keeps, root-owned, what it holds of the profiles it writes in
-# molt_apparmor_dir: their sidecars, and the distro's copy of the one it
-# replaced (issue 0099). MOLT_APPARMOR_STATE_DIR stands in for it where set,
-# as MOLT_APPARMOR_DIR does.
+# molt_apparmor_dir, MOLT_APPARMOR_STATE_DIR in constants.sh: their sidecars,
+# and the distro's copy of the one it replaced (issue 0099).
 molt_apparmor_state_dir() {
-  echo "${MOLT_APPARMOR_STATE_DIR:-/var/lib/molt/apparmor}"
+  echo "$MOLT_APPARMOR_STATE_DIR"
 }
 
 # True when this sleeve's kernel has AppArmor enabled, read unprivileged from

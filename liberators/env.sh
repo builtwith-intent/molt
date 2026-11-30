@@ -20,7 +20,7 @@
 _env_lines() {
   if ! declare -f claude_env_pairs &>/dev/null; then
     # shellcheck source=/dev/null
-    if ! source "${MOLT_LIBERATORS_DIR:-$MOLT_ROOT/liberators}/claude.sh"; then
+    if ! source "$MOLT_LIBERATORS_DIR/claude.sh"; then
       printf '!\t%s\n' "CLAUDE_CONFIG_DIR: the claude liberator could not be loaded"
     fi
   fi

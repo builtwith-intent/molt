@@ -93,6 +93,42 @@ MOLT_ETC_ENVIRONMENT="${MOLT_ETC_ENVIRONMENT:-/etc/environment}"
 # when it is. It says N where AppArmor is disabled at boot, as on a WSL2 devvm,
 # and is absent where the kernel has no AppArmor (issue I88123b6).
 MOLT_APPARMOR_ENABLED_FILE="${MOLT_APPARMOR_ENABLED_FILE:-/sys/module/apparmor/parameters/enabled}"
+# Where AppArmor reads its profiles on a Linux sleeve, and where molt keeps,
+# root-owned, what it holds of the profiles it writes there: their sidecars,
+# and the distro's copy of the one it replaced (issues 0032, 0099). molt writes
+# both through sudo. The tests stand their own in, so no test reaches the
+# host's (issue 0061).
+MOLT_APPARMOR_DIR="${MOLT_APPARMOR_DIR:-/etc/apparmor.d}"
+MOLT_APPARMOR_STATE_DIR="${MOLT_APPARMOR_STATE_DIR:-/var/lib/molt/apparmor}"
+
+# --- Claude Code managed settings ---
+# Where Claude Code reads its managed settings on each platform, which nothing a
+# user or an agent writes can override. molt_claude_managed_dir picks one, and
+# MOLT_CLAUDE_MANAGED_DIR stands in for either where it is set, which the tests
+# do (issue 0061).
+MOLT_CLAUDE_MANAGED_DIR_MACOS="/Library/Application Support/ClaudeCode"
+MOLT_CLAUDE_MANAGED_DIR_LINUX="/etc/claude-code"
+
+# --- Keyboard ---
+# Where keyd reads its config, which the keys liberator installs through sudo.
+# The tests stand their own in.
+MOLT_KEYD_CONFIG="${MOLT_KEYD_CONFIG:-/etc/keyd/default.conf}"
+
+# --- GNOME ---
+# The system gsettings schema dir, where the tiling liberator puts its copy of
+# Tactile's schema. The tests stand their own in.
+MOLT_SYSTEM_SCHEMA_DIR="${MOLT_SYSTEM_SCHEMA_DIR:-/usr/share/glib-2.0/schemas}"
+
+# --- Emacs ---
+# straight.el's build tree under Doom, which the editors liberator reads for
+# stale build links. The tests stand their own in, so none reads the live one.
+MOLT_STRAIGHT_DIR="${MOLT_STRAIGHT_DIR:-$HOME/.config/emacs/.local/straight}"
+
+# --- Backup ---
+# SuperDuper's own state, which the backup liberator reads. The tests stand a
+# fixture in for each; nothing in a sleeve should ever set these.
+MOLT_SD_TILES="${MOLT_SD_TILES:-/Library/Application Support/SuperDuper4/tiles.json}"
+MOLT_SD_SCHEDULER_LOG="${MOLT_SD_SCHEDULER_LOG:-/Library/Logs/SuperDuper 4/scheduler.log}"
 
 # --- Git host check ---
 # The bounds on each of molt doctor's `ssh -T git@<host>`, in seconds: ssh's
@@ -106,6 +142,8 @@ MOLT_GIT_HOST_TIMEOUT="${MOLT_GIT_HOST_TIMEOUT:-20}"
 # --- Framework ---
 MOLT_VERSION="$(cat "${MOLT_ROOT}/VERSION" 2>/dev/null || echo "0.1.0")"
 MOLT_NAME="MOLT"
+# The directory of the liberator scripts, beside lib/.
+MOLT_LIBERATORS_DIR="${MOLT_LIBERATORS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../liberators" && pwd)}"
 
 # --- Log prefixes ---
 # The prefix molt_warn writes. molt_log writes it, and doctor reads a passing
