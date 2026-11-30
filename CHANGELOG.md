@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `molt version`. `molt --version` prints the same line, and `molt version` now says so, because devbin's contract gives a tool no version verb (issue I15c45c6).
 
+### Fixed
+
+- On a sleeve whose utilz source is `checkout`, `molt install` pointed Utilz's links back at the checkout after `bin/devbin use opt` in the Utilz checkout, because it linked with `molt_link`, which replaces a link that points elsewhere. devbin's contract makes `bin/devbin use` the one verb that points Utilz's links, so Molt now moves no link that leads elsewhere, and the utilz check warns of Utilz's opt or brew tree, naming `bin/devbin use dev`, as a brew sleeve warns of a dev or opt tree (ST0cce65f/e1b5).
+
 ## [1.4.15] - 2026-11-28
 
 ### Fixed

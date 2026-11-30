@@ -306,6 +306,35 @@ _utilz_refute_field_paste() {
     assert_output_contains "PATH runs $FAKE_PREFIX/bin/utilz"
 }
 
+@test "checkout: after bin/devbin use opt, check warns naming 'bin/devbin use dev' and passes, and install moves no link" {
+    # AT-e1b5cecb.1 (ST0cce65f AC-e1b5cecb.1).
+    # ST0cce65f/e1b5, molt-dc's finding during 87d6, 27 Nov 2026: on a checkout
+    # sleeve, molt install linked with molt_link, which removes a link that
+    # points elsewhere, so after bin/devbin use opt it pointed the set back at
+    # dev. devbin's contract, T5: bin/devbin use is the one verb that points
+    # Utilz's links. The set is as bin/devbin use opt leaves it: each link,
+    # first on PATH, leads into Utilz's opt tree, whose utilz prints its line.
+    _utilz_sleeve 'source = "checkout"'
+    _utilz_checkout
+    local opt="$BATS_TEST_TMPDIR/opt/utilz" line="utilz 2.15.0 (opt, 1234567890ab)" warning
+    mkdir -p "$opt/bin"
+    printf '#!/bin/bash\n[[ "$1" == --version ]] && echo "%s"\n' "$line" > "$opt/bin/utilz"
+    chmod +x "$opt/bin/utilz"
+    ln -s utilz "$opt/bin/cleanz"
+    ln -sfn "$opt/bin/utilz" "$HOME/bin/utilz"
+    ln -sfn "$opt/bin/cleanz" "$HOME/bin/cleanz"
+    warning="Zen [warning]: utilz (checkout): PATH runs $HOME/bin/utilz ($line), Utilz's opt tree, not the checkout as this sleeve declares; 'bin/devbin use dev' in the Utilz checkout switches it back"
+    run utilz_check
+    assert_success
+    assert_output_contains "$warning"
+    refute_output_contains "Zen [error]"
+    run utilz_install
+    assert_success
+    refute_output_contains "Zen [error]"
+    [ "$(readlink "$HOME/bin/utilz")" = "$opt/bin/utilz" ]
+    [ "$(readlink "$HOME/bin/cleanz")" = "$opt/bin/cleanz" ]
+}
+
 @test "a formula Homebrew does not trust is reported, and install trusts exactly that formula" {
     # AT005 (ST0005 AC004). Homebrew 7.0.10 leaves an installed formula from an
     # untrusted tap out of a plain brew upgrade, with a warning and exit 0.

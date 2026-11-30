@@ -67,27 +67,57 @@ _utilz_keg_utilities() {
   done
 }
 
+# Warns, on fd 4, that PATH runs $2, whose version line is $3, from Utilz's
+# tree $4, and not the tree this sleeve declares by its source $1, with the
+# bin/devbin use verb that moves the set back: dev for a checkout, brew for
+# brew. Both sources warn in these words (hv's decision 18).
+_utilz_warn_switch() {
+  local source="$1" on_path="$2" line="$3" tree="$4" declared verb
+  case "$source" in
+    checkout) declared="the checkout" verb=dev ;;
+    *) declared="brew" verb=brew ;;
+  esac
+  molt_warn "utilz ($source): PATH runs $on_path ($line), Utilz's $tree tree, not $declared as this sleeve declares; 'bin/devbin use $verb' in the Utilz checkout switches it back" >&4
+}
+
 # An empty list of utilities is a fault, not a pass: "none runs from elsewhere"
-# over no utilities would vouch for commands it never looked at.
+# over no utilities would vouch for commands it never looked at. When PATH runs
+# a utilz that is not the checkout's, and its version line names Utilz's opt or
+# brew tree, bin/devbin use in the Utilz checkout moved the set there (devbin's
+# T5). That tree is the user's choice, so a checkout sleeve warns of it, as a
+# brew sleeve warns of dev or opt, skips the PATH checks, and neither fails
+# over it nor moves it back (hv's decision 18; ST0cce65f/e1b5). Status 2 when
+# it warned, else 0.
 _utilz_checkout_faults() {
-  local repo utilities missed
+  local repo utilities missed on_path line tree status=0
   if ! repo="$(_utilz_find_repo)"; then
     echo "checkout not found at ${MOLT_UTILZ_HOME}"
     return 0
   fi
-  molt_path_runs_fault utilz "$repo/bin/utilz" "the checkout's $repo/bin/utilz"
-  utilities="$(_utilz_checkout_utilities "$repo")"
-  if [[ -z "$utilities" ]]; then
-    echo "found no utilities in $repo/bin, so none was checked"
-  else
-    missed="$(molt_path_misses "$repo/bin" "$utilities")"
-    if [[ -n "$missed" ]]; then
-      echo "PATH runs these from somewhere other than the checkout, or not at all: $missed"
+  if on_path="$(command -v utilz 2>/dev/null)" && ! molt_same_file "$on_path" "$repo/bin/utilz"; then
+    line="$(molt_cmd_version "$on_path")"
+    tree="$(molt_version_tree "$line")" || tree=""
+    if [[ "$tree" == opt || "$tree" == brew ]]; then
+      _utilz_warn_switch checkout "$on_path" "$line" "$tree"
+      status=2
+    fi
+  fi
+  if [[ $status -ne 2 ]]; then
+    molt_path_runs_fault utilz "$repo/bin/utilz" "the checkout's $repo/bin/utilz"
+    utilities="$(_utilz_checkout_utilities "$repo")"
+    if [[ -z "$utilities" ]]; then
+      echo "found no utilities in $repo/bin, so none was checked"
+    else
+      missed="$(molt_path_misses "$repo/bin" "$utilities")"
+      if [[ -n "$missed" ]]; then
+        echo "PATH runs these from somewhere other than the checkout, or not at all: $missed"
+      fi
     fi
   fi
   if ! command -v bats &>/dev/null; then
     echo "bats-core not installed (utilz test needs it)"
   fi
+  return $status
 }
 
 # Utilz's switch (devbin's dev, opt and brew contract, T5), read from the
@@ -116,7 +146,7 @@ _utilz_switch_faults() {
   case "$tree" in
     brew) ;;
     dev | opt)
-      molt_warn "utilz (brew): PATH runs $on_path ($line), Utilz's $tree tree, not brew as this sleeve declares; 'bin/devbin use brew' in the Utilz checkout switches it back" >&4
+      _utilz_warn_switch brew "$on_path" "$line" "$tree"
       return 2
       ;;
     *)
@@ -197,6 +227,21 @@ utilz_check() {
   molt_info "utilz ($source): $(molt_cmd_version utilz) is what PATH runs"
 }
 
+# Links $2 to the checkout's $1 as molt_link does, but moves no link that leads
+# elsewhere: bin/devbin use in the Utilz checkout is the one verb that points
+# Utilz's links (devbin's T5), so a link it left serving the opt tree stays.
+# molt-dc's finding during ST0cce65f/87d6, 27 Nov 2026: molt_link removes a
+# link that points elsewhere, so molt install pointed the set back at dev after
+# bin/devbin use opt (ST0cce65f/e1b5). The check then names what PATH runs.
+_utilz_link_checkout() {
+  local source="$1" target="$2"
+  if [[ -L "$target" ]] && ! molt_link_points_to "$target" "$source"; then
+    molt_info "utilz: $target leads to $(_molt_realpath "$target"), so it stays as bin/devbin use left it"
+    return 0
+  fi
+  molt_link "$source" "$target"
+}
+
 _utilz_install_checkout() {
   local repo
   if ! repo="$(_utilz_find_repo)"; then
@@ -211,13 +256,13 @@ _utilz_install_checkout() {
   mkdir -p "$MOLT_LOCAL_BIN"
 
   # Link the utilz dispatcher into MOLT_LOCAL_BIN
-  molt_link "$repo/bin/utilz" "$MOLT_LOCAL_BIN/utilz" || return 1
+  _utilz_link_checkout "$repo/bin/utilz" "$MOLT_LOCAL_BIN/utilz" || return 1
 
   # Link all utility symlinks from the Utilz bin/ directory
   local name
   while IFS= read -r name; do
     [[ -n "$name" ]] || continue
-    molt_link "$repo/bin/$name" "$MOLT_LOCAL_BIN/$name" || return 1
+    _utilz_link_checkout "$repo/bin/$name" "$MOLT_LOCAL_BIN/$name" || return 1
   done <<< "$(_utilz_checkout_utilities "$repo")"
 
   # Set UTILZ_HOME in environment if not already handled
