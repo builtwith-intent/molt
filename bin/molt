@@ -73,8 +73,8 @@ Commands:
   git <cmd>    Run a git command across all managed repos
   doctor      System diagnostics and health checks
   test        Run bats test suite (molt test [liberator])
-  version     Show the version, the tree (dev, opt or brew) and its commit
   help        Show this help message
+  --version   Show the version, the tree (dev, opt or brew) and its commit
 
 EOF
 }
@@ -136,13 +136,20 @@ case "${1:-help}" in
   agent)    shift; cmd_agent "$@" ;;
   doctor)   cmd_doctor ;;
   test)     shift; cmd_test "$@" ;;
-  version|--version) molt_version_line ;;
+  --version) molt_version_line ;;
   help)     cmd_help ;;
   # Removed by hv's ruling on devbin#0326 (issue I7892f34): devbin publishes
   # and switches every Homebrew'd tool, Molt included. Named, so a habit or an
   # old doc meets the replacement, not a bare unknown command.
   install|use)
     molt_error "molt $1 is gone: run bin/devbin $1 in Molt's checkout, which publishes and switches molt (issue I7892f34)"
+    exit 1
+    ;;
+  # Removed by devbin's dev, opt and brew contract, which gives a tool no
+  # version verb (T4; Molt hv decision 36, issue I15c45c6). Named for the same
+  # reason: --version prints the same line.
+  version)
+    molt_error "molt version is gone: run molt --version, which prints the same line (issue I15c45c6)"
     exit 1
     ;;
   *)

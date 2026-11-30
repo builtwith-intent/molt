@@ -44,6 +44,6 @@ class Molt < Formula
   end
 
   test do
-    assert_match "(brew, ", shell_output("#{bin}/molt version")
+    assert_match "(brew, ", shell_output("#{bin}/molt --version")
   end
 end

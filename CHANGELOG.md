@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The MIT `LICENSE` file at the repository's root. `README.md` and the Homebrew formula (`license "MIT"`) named the licence, but the repository had no file for it.
 
+### Changed
+
+- Molt reads its manifest's name and its runtime set from the tree's facts file, `.devbin-tool`, which devbin writes, and holds no copy of either (devbin's dev, opt and brew contract, T1 and T3). A dev tree reads `+dirty` for an untracked file only in `liberators/` and `templates/`, where Molt loads every file, and no longer for one in `lib/`, which does not run. A manifest without the `# line:` header is the older form, as one without `# tool:` is, so an opt tree published before devbin wrote `line` fails `molt doctor`, which names `bin/devbin install --force`. A tree with no facts file names its remedy: `bin/devbin upgrade` in dev, `bin/devbin install --force` for opt, and `brew upgrade matthewsinclair/molt/molt` for a keg, where it is a note (issue I15c45c6).
+
+### Removed
+
+- `molt version`. `molt --version` prints the same line, and `molt version` now says so, because devbin's contract gives a tool no version verb (issue I15c45c6).
+
 ## [1.4.15] - 2026-11-28
 
 ### Fixed

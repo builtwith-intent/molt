@@ -6,13 +6,14 @@
 load "test_helper.bash"
 
 # A dev tree in the test directory: the runtime files of this checkout's
-# working tree, new and changed ones included, committed to a fresh repo, so
-# the code under test is what is on disk and not what HEAD holds. DEV names it.
+# working tree, new and changed ones included, and its facts file, which the
+# checkout tracks, committed to a fresh repo, so the code under test is what is
+# on disk and not what HEAD holds. DEV names it.
 make_dev_tree() {
     DEV="$BATS_TEST_TMPDIR/prj/Molt"
     mkdir -p "$DEV"
     (cd "$MOLT_ROOT" && git ls-files --cached --others --exclude-standard \
-        -- bin/molt lib liberators templates VERSION) > "$BATS_TEST_TMPDIR/runtime.list"
+        -- bin/molt lib liberators templates VERSION .devbin-tool) > "$BATS_TEST_TMPDIR/runtime.list"
     local f
     while IFS= read -r f; do
         [[ -f "$MOLT_ROOT/$f" ]] || continue
@@ -97,7 +98,7 @@ setup() {
     version="$(cat "$DEV/VERSION")"
     [[ "$(molt_version_line "$OPT")" == "molt $version (opt, $short)" ]]
     [[ "$(molt_version_line "$DEV")" == "molt $version (dev, $short)" ]]
-    touch "$DEV/lib/stray.sh"
+    echo "# changed" >> "$DEV/lib/molt.sh"
     [[ "$(molt_version_line "$DEV")" == "molt $version (dev, ${short}+dirty)" ]]
 }
 
@@ -109,8 +110,6 @@ setup() {
     publish_tree "$OPT"
     local root out
     for root in "$DEV" "$OPT" "$KEG"; do
-        out="$("$root/bin/molt" version)"
-        [[ "$out" == "molt "*")" && "$out" != *") "* ]] || fail "$root: $out"
         out="$("$root/bin/molt" --version)"
         [[ "$out" == "molt "*")" && "$out" != *") "* ]] || fail "$root --version: $out"
         out="$("$root/bin/molt" doctor 2>&1 | sed -n 2p)" || true
@@ -120,7 +119,7 @@ setup() {
 
 @test "a dev tree git cannot read shows unknown for its commit, and doctor fails saying why" {
     echo junk > "$DEV/.git/index"
-    run "$DEV/bin/molt" version
+    run "$DEV/bin/molt" --version
     [[ "$output" == "molt $(cat "$DEV/VERSION") (dev, unknown)" ]]
     run "$DEV/bin/molt" doctor
     assert_output_contains "Checking tree... ✗ dev, its commit cannot be read: git status failed in $DEV"
@@ -129,7 +128,7 @@ setup() {
 @test "a brew tree's line names brew and its commit, and neither its opt link nor its keg" {
     install_fake_brew
     install_brew_keg 0.3.0
-    run "$KEG/bin/molt" version
+    run "$KEG/bin/molt" --version
     assert_success
     [[ "$output" == "molt $(cat "$DEV/VERSION") (brew, $(git -C "$DEV" rev-parse --short=12 HEAD))" ]]
 }
@@ -138,7 +137,7 @@ setup() {
     publish_tree "$OPT"
     # The manifest form before the contract: bare headers and no tool.
     sed -e '/^# tool:/d' -e 's/^# //' "$OPT/.molt-install" > "$BATS_TEST_TMPDIR/old" && mv "$BATS_TEST_TMPDIR/old" "$OPT/.molt-install"
-    run "$OPT/bin/molt" version
+    run "$OPT/bin/molt" --version
     assert_output_contains "(unknown, unknown)"
     run "$OPT/bin/molt" doctor
     assert_output_contains "Checking tree... ✗ $OPT/.molt-install is an old manifest, from before the dev/opt/brew contract; republish with bin/devbin install --force in the dev tree"
@@ -148,16 +147,96 @@ setup() {
     install_fake_brew
     install_brew_keg 0.3.0
     sed -e '/^# tool:/d' -e 's/^# //' "$KEG/.molt-install" > "$BATS_TEST_TMPDIR/old" && mv "$BATS_TEST_TMPDIR/old" "$KEG/.molt-install"
-    run "$KEG/bin/molt" version
+    run "$KEG/bin/molt" --version
     [[ "$output" == "molt $(cat "$DEV/VERSION") (brew, unknown)" ]]
     run "$KEG/bin/molt" doctor
     assert_output_contains "Checking tree... ✓ brew; note: "
     assert_output_contains "is an old manifest, from before the dev/opt/brew contract; brew upgrade matthewsinclair/molt/molt writes a current one"
     rm "$KEG/.molt-install"
-    run "$KEG/bin/molt" version
+    run "$KEG/bin/molt" --version
     assert_output_contains "(brew, unknown)"
     run "$KEG/bin/molt" doctor
     assert_output_contains "is Homebrew's keg with no manifest; brew upgrade matthewsinclair/molt/molt writes one"
+}
+
+# --- The facts file, .devbin-tool (issue I15c45c6) ---
+
+# T3: a tool's scripts read the manifest's name from the facts file, and hold
+# no copy of it. The manifest here goes by another name, in the file and on
+# disk alike.
+@test "the manifest is found by the name the facts file gives it" {
+    publish_tree "$OPT"
+    sed 's/^manifest: .*/manifest: .renamed-install/' "$OPT/.devbin-tool" > "$BATS_TEST_TMPDIR/facts"
+    mv "$BATS_TEST_TMPDIR/facts" "$OPT/.devbin-tool"
+    mv "$OPT/.molt-install" "$OPT/.renamed-install"
+    run "$OPT/bin/molt" --version
+    assert_success
+    [[ "$output" == "molt $(cat "$DEV/VERSION") (opt, $(git -C "$DEV" rev-parse --short=12 HEAD))" ]]
+    run "$OPT/bin/molt" doctor
+    assert_output_contains "Checking tree... ✓ opt: every file matches its manifest"
+}
+
+# T1: +dirty reads the runtime set from the facts file, and Molt holds no copy
+# of it, so a path the file adds to the set marks a change there.
+@test "a path the facts file adds to the runtime set marks the dev tree +dirty" {
+    mkdir -p "$DEV/extra"
+    echo one > "$DEV/extra/file"
+    echo 'set: :(literal)extra' >> "$DEV/.devbin-tool"
+    git -C "$DEV" add -A
+    git -C "$DEV" -c user.name=t -c user.email=t@t commit -qm extra
+    load_molt_libs
+    source "$MOLT_LIB_DIR/install.sh"
+    local short
+    short="$(git -C "$DEV" rev-parse --short=12 HEAD)"
+    [[ "$(molt_tree_commit "$DEV")" == "$short" ]]
+    echo two > "$DEV/extra/file"
+    [[ "$(molt_tree_commit "$DEV")" == "${short}+dirty" ]]
+}
+
+# T1: an untracked file counts only where Molt loads every file: a liberator
+# liberator_list finds, or a file molt new-user copies from templates/. In
+# lib/, which bin/molt loads by name, it does not run.
+@test "an untracked file is +dirty in liberators/ and templates/, and not in lib/" {
+    load_molt_libs
+    source "$MOLT_LIB_DIR/install.sh"
+    local short
+    short="$(git -C "$DEV" rev-parse --short=12 HEAD)"
+    touch "$DEV/lib/stray.sh"
+    [[ "$(molt_tree_commit "$DEV")" == "$short" ]] || fail "an untracked file in lib/ read as +dirty"
+    touch "$DEV/liberators/stray.sh"
+    [[ "$(molt_tree_commit "$DEV")" == "${short}+dirty" ]] || fail "an untracked liberator did not read as +dirty"
+    rm "$DEV/liberators/stray.sh"
+    mkdir -p "$DEV/templates/molt-user"
+    touch "$DEV/templates/molt-user/stray"
+    [[ "$(molt_tree_commit "$DEV")" == "${short}+dirty" ]] || fail "an untracked template did not read as +dirty"
+}
+
+# T3: a tool's manifest without `line` is the older form, as one without
+# `tool` is: rhadamanth's opt tree of molt 1.0.0 has `# tool:` and no
+# `# line:`.
+@test "an opt manifest with no line header is old, and fails doctor naming bin/devbin install --force" {
+    publish_tree "$OPT"
+    sed '/^# line:/d' "$OPT/.molt-install" > "$BATS_TEST_TMPDIR/old" && mv "$BATS_TEST_TMPDIR/old" "$OPT/.molt-install"
+    run "$OPT/bin/molt" --version
+    assert_output_contains "(unknown, unknown)"
+    run "$OPT/bin/molt" doctor
+    assert_output_contains "Checking tree... ✗ $OPT/.molt-install is an old manifest, from before the dev/opt/brew contract; republish with bin/devbin install --force in the dev tree"
+}
+
+@test "a tree with no facts file fails doctor in dev and opt and is a note in brew, each naming its remedy" {
+    install_fake_brew
+    install_brew_keg 0.3.0
+    publish_tree "$OPT"
+    rm "$DEV/.devbin-tool" "$OPT/.devbin-tool" "$KEG/.devbin-tool"
+    run "$DEV/bin/molt" doctor
+    assert_output_contains "Checking tree... ✗ dev: $DEV/.devbin-tool is missing; bin/devbin upgrade in $DEV writes it"
+    run "$OPT/bin/molt" doctor
+    assert_output_contains "Checking tree... ✗ $OPT/.devbin-tool is missing, so the tree's manifest is not named; republish with bin/devbin install --force in the dev tree"
+    run "$KEG/bin/molt" --version
+    [[ "$output" == "molt $(cat "$DEV/VERSION") (brew, unknown)" ]]
+    run "$KEG/bin/molt" doctor
+    assert_output_contains "Checking tree... ✓ brew; note: "
+    assert_output_contains ".devbin-tool is missing, so the keg's manifest is not named; brew upgrade matthewsinclair/molt/molt writes it"
 }
 
 # doctor needs envsubst on every sleeve, and bats only where molt runs from a
@@ -607,4 +686,15 @@ FAKE
         assert_failure
         assert_output_contains "molt $verb is gone: run bin/devbin $verb in Molt's checkout"
     done
+}
+
+# Issue I15c45c6 (devbin's contract, T4): a tool carries no version verb.
+# molt version is named, with the flag that prints the same line.
+@test "molt version is refused, naming molt --version, which prints the line" {
+    run "$DEV/bin/molt" version
+    assert_failure
+    assert_output_contains "molt version is gone: run molt --version, which prints the same line"
+    run "$DEV/bin/molt" --version
+    assert_success
+    [[ "$output" == "molt $(cat "$DEV/VERSION") (dev, $(git -C "$DEV" rev-parse --short=12 HEAD))" ]]
 }

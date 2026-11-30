@@ -2025,7 +2025,9 @@ cmd_doctor() {
   # The tree molt runs from (ST0008). A dev tree carries test/; opt and brew
   # carry none, and are checked file by file against their manifest instead.
   # An old-form or missing manifest fails opt and is a note in brew (devbin
-  # docs/dev-opt-brew.md T3, as decision 58 amends it).
+  # docs/dev-opt-brew.md T3, as decision 58 amends it). A missing facts file,
+  # .devbin-tool, fails dev and opt, and is a note in brew, each with its
+  # remedy (issue I15c45c6).
   checks=$((checks + 1))
   local tree tree_drift line form_fault commit_fault
   tree="$(molt_tree)"
@@ -2039,7 +2041,10 @@ cmd_doctor() {
         fi
       done
       commit_fault="$(molt_tree_commit_fault "$MOLT_ROOT")"
-      if [[ -n "$commit_fault" ]]; then
+      if [[ -n "$form_fault" ]]; then
+        echo "Checking tree... ✗ dev: $form_fault"
+        not_passed=$((not_passed + 1))
+      elif [[ -n "$commit_fault" ]]; then
         echo "Checking tree... ✗ dev, its commit cannot be read: $commit_fault"
         not_passed=$((not_passed + 1))
       elif [[ "$dirs_ok" -eq 1 ]]; then

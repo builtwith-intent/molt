@@ -30,10 +30,7 @@ load "test_helper.bash"
 
 # --- Version ---
 
-@test "molt version names the version, the dev tree and its commit" {
-    run_molt version
-    assert_success
-    assert_output_contains "molt $(cat "$MOLT_ROOT/VERSION") (dev, "
+@test "molt --version names the version, the dev tree and its commit" {
     run_molt --version
     assert_success
     assert_output_contains "molt $(cat "$MOLT_ROOT/VERSION") (dev, "
