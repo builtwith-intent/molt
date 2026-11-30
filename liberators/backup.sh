@@ -62,7 +62,9 @@ BACKUP_MAX_AGE_DAYS=3
 # runs in; and fails, saying which, when one it needs is empty.
 # They are read through molt_instance_var, in a subshell: sourced into molt's
 # own shell, an unset name in vars.sh ended molt under its nounset, and
-# backup_check, whose stderr molt discards, died without a word.
+# backup_check died without a word, as resleeve then discarded a check's
+# stderr. resleeve now shows a check's error lines that stand after install
+# (ST0cce65f/a1ad).
 _backup_vars() {
   local vars v value missing=()
   if ! vars="$(molt_instance_file vars.sh)"; then
