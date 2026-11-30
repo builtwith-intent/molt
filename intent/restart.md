@@ -4,7 +4,7 @@
 
 - **Molt's release round (hv decision 39):** molt-cc and molt-dc hold, folded for hv's estate compact. The Desk is held from 16:25Z.
   - cc-round, tip b6d0ce1d: its round 2 (01M8PK5GGW8H6S1RZX6RHWH3RY) waits for the bounce: agents.bats under bash 5, then the whole suite under bash 3.2. Its red and bash 5's other 661 passes stand.
-  - dc-round2, tip 2944a400: its batch2-all run (01M8PJK7JM9F6APN14ZBH6XG05) was in flight at the fold, and dc sends its END. Land dc-round2 only: dc-round's tip still has the failing test.
+  - dc-round2, tip 2944a400: green, ready to land (batch2-all 01M8PJK7JM9F6APN14ZBH6XG05, with batch 1's red and replay in 01M8PH61). dc's report, with what I15c45c6's as-built note needs: `~/Devel/scratch/molt-dc/20261130/report-round.md`. Land dc-round2 only: dc-round's tip still has the failing test.
 
 ## TODO
 
