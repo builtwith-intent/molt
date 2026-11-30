@@ -1435,13 +1435,11 @@ _sandbox_sleeve() {
     cmp "$PROFILE_SRC" "$PROFILE"
 }
 
-@test "a Linux ops sleeve whose AppArmor is not enabled, with the distro's sandbox profile in place, takes none: check passes, and install writes nothing, loads nothing, and says why (issue I88123b6)" {
+@test "a Linux ops sleeve whose AppArmor is not enabled, with the distro's sandbox profile in place, takes none: install writes nothing, loads nothing, and says why, and check passes (issue I88123b6)" {
     _sandbox_sleeve
     echo N > "$MOLT_APPARMOR_ENABLED_FILE"
     run molt_agent_sandbox_wanted
     assert_failure
-    run agents_check
-    assert_success
     run agents_install
     assert_success
     assert_output_contains "No sandbox profile needed: AppArmor is not enabled, so no profile restricts bwrap"
@@ -1450,6 +1448,9 @@ _sandbox_sleeve() {
     [ ! -e "$ORIG" ]
     [ ! -e "$BATS_TEST_TMPDIR/sudo.log" ]
     [ ! -e "$BATS_TEST_TMPDIR/apparmor.log" ]
+    # The ops home is rendered now, so nothing else stands in the check's way.
+    run agents_check
+    assert_success
 
     # A kernel with no AppArmor built in has no such file, and is the same.
     rm -f "$MOLT_APPARMOR_ENABLED_FILE"
