@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Molt 1.5.0's rollout on gyges and kovacs, through devbin-vc on hv's go. kovacs-sysadm adds kovacs's timesyncd part in Molt-matts (hv decision 30) after the brew upgrade and before molt upgrade.
+- kovacs's timesyncd part in Molt-matts (hv decision 30): enable the liberator in kovacs's molt.toml, add instances/kovacs/timesyncd.conf, then molt upgrade on kovacs. hv's later item, through devbin-vc. 1.5.0 runs on all three sleeves. (edited)
 
 ## Holds
 
