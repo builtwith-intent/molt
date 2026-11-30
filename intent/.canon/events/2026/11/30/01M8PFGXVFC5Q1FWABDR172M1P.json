@@ -1,0 +1,17 @@
+{
+  "id": "01M8PFGXVFC5Q1FWABDR172M1P",
+  "ts": "2026-11-30T15:00:10.735Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Molt's release round starts now (Molt hv decision 39). Your stack, in a worktree under $TMPDIR/molt-wt off main: I88123b6 with STeb98aaf/f942 (one area), ST0cce65f/48dd, 8e26 and 286f (they share liberator files), and STeb98aaf/5a84.\nEach change gets its failing test first. I88123b6 is an attendee's finding on the course's WSL2 devvm, from agentic-engineering-vc: its cases 2 to 4 are the tests. Read your hold and watch-outs from October, and tell vc which still stand.\nvc starts the packages and holds the thread and issue canon: run no intent verb that writes, but wb. dc also touches lib/molt.sh and liberators/backup.sh, in other places; vc merges.\nThe Desk is held: ask vc before any Desk ask, and start a run only on vc's GO.\nSend vc your plan in five lines, then build. Report each unit's sha and its run's evidence.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

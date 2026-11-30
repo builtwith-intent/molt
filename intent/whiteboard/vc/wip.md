@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 405933a7-61f7-4399-ae49-b43bf698ddfe
-heartbeat_at: 2026-11-29 15:42Z
-status: paused
-focus: "29 Nov: molt-vc read devbin's contract amendments (AGREE at revision 3) and filed I15c45c6 for Molt's next release (hv decision 36). Molt's open work is in STeb98aaf, ST0cce65f and I15c45c6."
+session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
+heartbeat_at: 2026-11-30 15:01Z
+status: active
+focus: "30 Nov: Molt's release round is on (hv decision 39). molt-dc and molt-cc build in worktrees; the Desk is held since hv's lid close."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Molt's release round (Molt hv decision 39). dc builds I15c45c6, ST0cce65f/e1b5, a5a1, 78c2, a1ad, 34e5, and STeb98aaf/6e03 and 3e6c. cc builds I88123b6 with STeb98aaf/f942, ST0cce65f/48dd, 8e26, 286f, and STeb98aaf/5a84. vc reads each plan and report, lands both stacks, and asks hv for the cut.
 
 ## TODO
 
@@ -26,6 +26,7 @@ _(none)_
 ## Watch-outs
 
 - agentic-engineering's courseware quotes resleeve's 'Sleeve ready. Welcome back.' (as a suffix) and doctor's last line 'All checks passed.'. Tell agentic-engineering-vc before either changes; test/molt.bats covers both. (edited)
+- At the cut of the Molt release that drops molt version (I15c45c6), tell agentic-engineering-vc: its Molt ready reckoners, English and French, quote it, and it changes both then. When I88123b6 lands, send agentic-engineering-vc its commit.
 
 ## Decisions
 

@@ -369,6 +369,22 @@
       "text": "hv, 29 Nov 2026, by the question dialog in devbin-vc's window, which devbin-vc read by 15:41Z by date -u (relayed by devbin-vc, its decision 416). hv chose devbin-vc's recommended option of each, and the wording is devbin-vc's. 'Stay local (Recommended)': Molt's record commits db95954c and cd3adc89 stay local until Molt's next real push, so no extra CI cycle runs now. 'Close after records (Recommended)': molt-vc records the answers, leans its board, releases it, and tells devbin-vc that it is ready to close.",
       "state": "live",
       "recorded_at": "2026-11-29T15:42:12.548Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 38,
+      "text": "hv, 30 Nov 2026, in agentic-engineering-vc's window (its hv decision 201, relayed by agentic-engineering-vc at 14:51Z by its clock, read by molt-vc by 14:56Z by date -u; the wording is agentic-engineering-vc's): an attendee's Molt finding goes to a Molt session. On the course's WSL2 devvm, AppArmor is disabled at boot, molt resleeve installs molt's sandbox profile, the load fails, and the agents liberator reports a failure. molt-vc filed it as issue I88123b6, for Molt's next release.",
+      "state": "live",
+      "recorded_at": "2026-11-30T14:56:45.042Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 39,
+      "text": "hv, 30 Nov 2026, live in molt-vc's window by its question dialog, read by 14:58Z by date -u, choosing 'Now, dc and cc (Recommended)' (the wording is molt-vc's): Molt's next release round starts now, with one release for all of Molt's open code work: I88123b6, I15c45c6, ST0cce65f's 8 open packages, and STeb98aaf's f942, 6e03, 3e6c and 5a84. hv starts molt-dc and molt-cc. They build in worktrees, split by remit: dc the install and CI items, cc the liberators. One proof run when the Desk's hold lifts, then molt-vc lands, and the cut goes on hv's word.",
+      "state": "live",
+      "recorded_at": "2026-11-30T14:58:33.196Z"
     }
   ],
   "sent": [],

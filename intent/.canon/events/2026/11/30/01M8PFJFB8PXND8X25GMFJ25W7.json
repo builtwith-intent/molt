@@ -1,0 +1,15 @@
+{
+  "id": "01M8PFJFB8PXND8X25GMFJ25W7",
+  "ts": "2026-11-30T15:01:01.416Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "At the cut of the Molt release that drops molt version (I15c45c6), tell agentic-engineering-vc: its Molt ready reckoners, English and French, quote it, and it changes both then. When I88123b6 lands, send agentic-engineering-vc its commit."
+  }
+}
