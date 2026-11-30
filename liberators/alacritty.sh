@@ -66,9 +66,7 @@ alacritty_check() {
   # On Linux/GNOME, check Alacritty is in the dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_info "" alacritty || ok=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"Alacritty.desktop"* ]]; then
+    if molt_dock_lacks Alacritty.desktop; then
       molt_info "alacritty: not in GNOME dock favorites"
       ok=1
     fi
@@ -98,18 +96,7 @@ alacritty_install() {
   # On Linux/GNOME, add Alacritty to dock favorites if not already there
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "" alacritty || return 1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"Alacritty.desktop"* ]]; then
-      # Append Alacritty.desktop to the favorites list
-      local new_favorites
-      new_favorites="${favorites/]/, \'Alacritty.desktop\']}"
-      if ! molt_gsettings set org.gnome.shell favorite-apps "$new_favorites"; then
-        molt_error "alacritty: gsettings could not add Alacritty to the GNOME dock favorites"
-        return 1
-      fi
-      molt_info "Added Alacritty to GNOME dock favorites"
-    fi
+    molt_dock_pin Alacritty.desktop Alacritty alacritty || return 1
   fi
 
   molt_info "Liberator complete: alacritty"
@@ -135,9 +122,7 @@ alacritty_verify() {
   # On Linux/GNOME, verify Alacritty is in dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "VERIFY FAIL: " alacritty || errors=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"Alacritty.desktop"* ]]; then
+    if molt_dock_lacks Alacritty.desktop; then
       molt_error "VERIFY FAIL: Alacritty not in GNOME dock favorites"
       errors=1
     fi

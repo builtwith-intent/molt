@@ -185,9 +185,7 @@ editors_check() {
   # On Linux/GNOME, check Emacs is in dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_info "" editors || ok=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"emacs.desktop"* ]]; then
+    if molt_dock_lacks emacs.desktop; then
       molt_info "editors: Emacs not in GNOME dock favorites"
       ok=1
     fi
@@ -257,14 +255,7 @@ editors_install() {
   # On Linux/GNOME, add Emacs to dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "" editors || return 1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"emacs.desktop"* ]]; then
-      local new_favorites
-      new_favorites="${favorites/]/, \'emacs.desktop\']}"
-      molt_gsettings set org.gnome.shell favorite-apps "$new_favorites"
-      molt_info "Added Emacs to GNOME dock favorites"
-    fi
+    molt_dock_pin emacs.desktop Emacs editors || return 1
   fi
 
   molt_info "Liberator complete: editors"

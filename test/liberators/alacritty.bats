@@ -111,20 +111,23 @@ _alac_template() {
 @test "alacritty_install fails when gsettings cannot add the dock favourite" {
     _alac_env
     molt_platform() { echo "linux"; }
-    # get answers with a favourites list; set fails.
-    cat > "$BATS_TEST_TMPDIR/bin/gsettings" <<'EOF'
-#!/bin/sh
-case "$1" in list-*) echo x; exit 0 ;; esac
-[ "$1" = get ] && { echo "['org.gnome.Nautilus.desktop']"; exit 0; }
-exit 1
-EOF
-    chmod +x "$BATS_TEST_TMPDIR/bin/gsettings"
-    gsettings_from_path
+    install_fake_dock "['org.gnome.Nautilus.desktop']"
+    : > "$GS_STORE/refuse"
 
     run alacritty_install
     assert_failure
-    assert_output_contains "gsettings could not add Alacritty"
+    assert_output_contains "alacritty: could not add Alacritty to the GNOME dock favorites"
     refute_output_contains "Liberator complete"
+}
+
+@test "alacritty_install puts Alacritty.desktop alone on an empty dock, as a list gsettings can read (ST0cce65f/286f)" {
+    _alac_env
+    molt_platform() { echo "linux"; }
+    install_fake_dock "@as []"
+
+    run alacritty_install
+    assert_success
+    [ "$(fake_dock)" = "['Alacritty.desktop']" ]
 }
 
 # --- Linked form ---

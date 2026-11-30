@@ -1341,6 +1341,53 @@ molt_gsettings_unreachable() {
   molt_report_faults "$1" "$2" "$3" "$MOLT_GSETTINGS_FAULT"
 }
 
+# --- GNOME dock ---
+
+# GNOME's dock favourites as gsettings prints them, eg ['a.desktop'], or
+# @as [] for an empty dock. Prints nothing, and fails, where gsettings cannot
+# answer, which is no GNOME.
+molt_dock_favourites() {
+  molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null
+}
+
+# The one writer of GNOME's dock favourites, for every liberator: sets them to
+# $1, a GVariant string array such as ['a.desktop', 'b.desktop']. Fails when
+# gsettings refuses the set, with its words on stderr (ST0cce65f/286f).
+molt_dock_favourites_set() {
+  molt_gsettings set org.gnome.shell favorite-apps "$1"
+}
+
+# True when GNOME's dock answers with favourites that lack the app $1, eg
+# code.desktop. False where the app is pinned, or where gsettings cannot
+# answer.
+molt_dock_lacks() {
+  local favorites
+  favorites="$(molt_dock_favourites)" || favorites=""
+  [[ -n "$favorites" && "$favorites" != *"'$1'"* ]]
+}
+
+# Pins the app $1 (eg code.desktop), called $2 (eg VS Code), after the dock's
+# favourites, for the liberator $3, where molt_dock_lacks it. An empty dock,
+# which gsettings prints as @as [], takes the app with no ", " ahead of it.
+# Fails, naming the app through molt_error, when the set is refused.
+molt_dock_pin() {
+  local app="$1" name="$2" label="$3" favorites entry
+  molt_dock_lacks "$app" || return 0
+  favorites="$(molt_dock_favourites)" || favorites=""
+  # A variable, because bash 3.2 keeps the backslashes of \' in a
+  # substitution's replacement (issue 0085).
+  entry="'$app'"
+  case "$favorites" in
+    "@as []" | "[]") favorites="[$entry]" ;;
+    *) favorites="${favorites/]/, $entry]}" ;;
+  esac
+  if ! molt_dock_favourites_set "$favorites"; then
+    molt_error "$label: could not add $name to the GNOME dock favorites"
+    return 1
+  fi
+  molt_info "Added $name to GNOME dock favorites"
+}
+
 # --- Claude Code ---
 
 # Where Claude Code keeps its state on this machine: CLAUDE_CONFIG_DIR when it

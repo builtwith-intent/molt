@@ -52,9 +52,7 @@ vscode_check() {
   # On Linux/GNOME, check VSCode is in dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_info "" vscode || ok=1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"code.desktop"* ]]; then
+    if molt_dock_lacks code.desktop; then
       molt_info "vscode: not in GNOME dock favorites"
       ok=1
     fi
@@ -106,23 +104,7 @@ vscode_install() {
   # On Linux/GNOME, add to dock favorites
   if [[ "$(molt_platform)" == "linux" ]]; then
     molt_gsettings_unreachable molt_error "" vscode || return 1
-    local favorites
-    favorites="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
-    if [[ -n "$favorites" ]] && [[ "$favorites" != *"code.desktop"* ]]; then
-      local entry="'code.desktop'" new_favorites
-      # gsettings prints an empty list as "@as []", which takes the entry with
-      # no ", " ahead of it. The entry is a variable because bash 3.2 keeps the
-      # backslashes of \' in a substitution's replacement (issue 0085).
-      case "$favorites" in
-        "@as []" | "[]") new_favorites="[$entry]" ;;
-        *) new_favorites="${favorites/]/, $entry]}" ;;
-      esac
-      if ! molt_gsettings set org.gnome.shell favorite-apps "$new_favorites"; then
-        molt_error "vscode: could not add VS Code to the GNOME dock favorites"
-        return 1
-      fi
-      molt_info "Added VS Code to GNOME dock favorites"
-    fi
+    molt_dock_pin code.desktop "VS Code" vscode || return 1
   fi
 
   molt_info "Liberator complete: vscode"

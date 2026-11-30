@@ -176,6 +176,38 @@ gsettings_from_path() {
     unset _MOLT_GSETTINGS_STATUS
 }
 
+# A gsettings first on PATH that reaches dconf and keeps GNOME's dock
+# favourites in $GS_STORE/org.gnome.shell/favorite-apps, starting with the
+# list $1, eg "@as []" for an empty dock. A set fails, saying so on stderr,
+# while $GS_STORE/refuse is there. fake_dock prints the list it holds.
+install_fake_dock() {
+    export GS_STORE="$BATS_TEST_TMPDIR/gs"
+    mkdir -p "$BATS_TEST_TMPDIR/bin" "$GS_STORE/org.gnome.shell"
+    cat > "$BATS_TEST_TMPDIR/bin/gsettings" <<'FAKE'
+#!/bin/sh
+d="$GS_STORE/$2"
+case "$1" in
+  list-schemas) echo org.gnome.shell ;;
+  list-keys) echo favorite-apps ;;
+  set)
+    if [ -e "$GS_STORE/refuse" ]; then echo "set refused" >&2; exit 1; fi
+    printf '%s\n' "$4" > "$d/$3" ;;
+  get) cat "$d/$3" ;;
+esac
+FAKE
+    chmod +x "$BATS_TEST_TMPDIR/bin/gsettings"
+    printf '%s\n' "$1" > "$GS_STORE/org.gnome.shell/favorite-apps"
+    case ":$PATH:" in
+        *":$BATS_TEST_TMPDIR/bin:"*) ;;
+        *) export PATH="$BATS_TEST_TMPDIR/bin:$PATH" ;;
+    esac
+    gsettings_from_path
+}
+
+fake_dock() {
+    cat "$GS_STORE/org.gnome.shell/favorite-apps"
+}
+
 # Load a specific liberator for function-level testing
 # Usage: load_liberator zsh
 load_liberator() {

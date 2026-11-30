@@ -214,3 +214,39 @@ _doom_config_repo() {
     [ "$(git -C "$stack" rev-parse HEAD)" = "$head" ]
     [ "$(cat "$HOME/doom.calls")" = "doom sync" ]
 }
+
+# A Linux sleeve where editors_install reaches its dock pin: emacs and nvim on
+# PATH, Doom installed, LazyVim's config in place, and test_helper's fake dock,
+# which holds $1.
+_editors_dock_env() {
+    load_liberator editors
+    molt_platform() { echo linux; }
+    local root="$BATS_TEST_TMPDIR"
+    export HOME="$root/home"
+    mkdir -p "$root/bin" "$root/repo/config" "$HOME/.config/emacs/bin" "$HOME/.config/emacs/.local" "$HOME/.config/nvim"
+    printf '#!/bin/sh\nexit 0\n' > "$root/bin/emacs"
+    printf '#!/bin/sh\nexit 0\n' > "$root/bin/nvim"
+    printf '#!/bin/sh\nexit 0\n' > "$HOME/.config/emacs/bin/doom"
+    chmod +x "$root/bin/emacs" "$root/bin/nvim" "$HOME/.config/emacs/bin/doom"
+    : > "$HOME/.config/nvim/init.lua"
+    install_fake_dock "$1"
+    MOLT_USER_REPO_SEARCH_PATHS=("$root/repo")
+}
+
+@test "editors install puts emacs.desktop alone on an empty dock, as a list gsettings can read (ST0cce65f/286f)" {
+    # AT-286f8abb.1 (ST0cce65f AC-286f8abb.1).
+    _editors_dock_env "@as []"
+    run editors_install
+    assert_success
+    [ "$(fake_dock)" = "['emacs.desktop']" ]
+}
+
+@test "editors install fails, saying so, when the dock cannot be set (ST0cce65f/286f)" {
+    _editors_dock_env "['firefox.desktop']"
+    : > "$GS_STORE/refuse"
+    run editors_install
+    assert_failure
+    assert_output_contains "editors: could not add Emacs to the GNOME dock favorites"
+    refute_output_contains "Added Emacs"
+    refute_output_contains "Liberator complete"
+}

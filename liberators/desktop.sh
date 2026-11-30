@@ -229,7 +229,7 @@ desktop_check() {
     else
       local want have
       want="$(_desktop_favorites_wanted "$fav_file")"
-      have="$(molt_gsettings get org.gnome.shell favorite-apps 2>/dev/null || echo "")"
+      have="$(molt_dock_favourites)" || have=""
       if [[ "$want" != "$have" ]]; then
         molt_info "desktop: dock favourites differ from ${fav_file#"$HOME/"}"
         ok=1
@@ -291,7 +291,7 @@ desktop_install() {
     else
       local want
       want="$(_desktop_favorites_wanted "$fav_file")"
-      if molt_gsettings set org.gnome.shell favorite-apps "$want" 2>/dev/null; then
+      if molt_dock_favourites_set "$want" 2>/dev/null; then
         molt_info "Dock favourites set from ${fav_file#"$HOME/"}"
       else
         molt_warn "desktop: could not set dock favourites (gsettings refused '${want}')"
