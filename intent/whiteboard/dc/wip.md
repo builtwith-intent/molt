@@ -13,11 +13,12 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Molt's release round (Molt hv decision 39), in $TMPDIR/molt-wt/dc-round off main: batch 1 is 78c2, a5a1, I15c45c6, e1b5 and a1ad. One driver and one Desk ask: the new tests red at the base, then green at the tip under both bashes; a5a1 has one replay of each fixed job.
 
 ## TODO
 
-_(none)_
+- 34e5: send vc the answer from Claude Code's docs before any doc or code change.
+- 3e6c and 6e03: send vc each design; batch 2 builds them only after vc's word.
 
 ## Holds
 

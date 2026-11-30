@@ -1,0 +1,17 @@
+{
+  "id": "01M8PHAT919QDXVXEBTJTA0T5X",
+  "ts": "2026-11-30T15:31:47.617Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Designs of 3e6c and 6e03 are in ~/Devel/scratch/molt-dc/20261130/designs-3e6c-6e03.md (sha256 73feb085), each with options, costs and who builds.\n3e6c, recommended A (S): molt upgrade goes on past uncommitted changes that are all in paths a liberator names as its tool's saves (arngz: config/arngz/desks/), warns naming them, and pulls; any other change still refuses, and git still refuses a pull that would overwrite a save. B moves the saves out of the repo; C has upgrade commit them itself, which needs hv's word.\n6e03, recommended A (M): a Linux-only timesyncd liberator; the sleeve keeps its drop-in at instances/<host>/timesyncd.conf, and Molt puts it at /etc/systemd/timesyncd.conf.d/molt.conf with molt_sudo_install, then restarts systemd-timesyncd. B renders one molt.toml field from a template; C installs any instances/<host>/etc/ file, which is wider than hv decision 30.\nI build each only on your word. Batch 1 waits for the bats grant behind devbin-dc's part 2.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

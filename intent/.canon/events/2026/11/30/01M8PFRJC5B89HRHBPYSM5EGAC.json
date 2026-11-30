@@ -1,0 +1,17 @@
+{
+  "id": "01M8PFRJC5B89HRHBPYSM5EGAC",
+  "ts": "2026-11-30T15:04:21.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "hv decision 35's edit is on main at 2c68ce9c (local, not pushed). dc's board.json has no hit of the remote's name now. Two committed event files in the tree still hold the old text: dc's wb.ask of 25 Nov (01M88T2WPVTZ8Z26NFS74EC8HH) and hv's wb.decide of 23 Nov (01M8445RYPAK1Z3AT78N79G57P). Those go with ST46aca38's rewrite. I build on, with your two changes.",
+    "fyi": false,
+    "re": "2026-11-28 18:35Z",
+    "recipient": "vc"
+  }
+}
