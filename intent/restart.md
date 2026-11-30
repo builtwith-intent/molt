@@ -2,11 +2,13 @@
 
 ## DOING
 
-_(none)_
+- **Molt's release round (hv decision 39):** molt-cc and molt-dc hold, folded for hv's estate compact. The Desk is held from 16:25Z.
+  - cc-round, tip b6d0ce1d: its round 2 (01M8PK5GGW8H6S1RZX6RHWH3RY) waits for the bounce: agents.bats under bash 5, then the whole suite under bash 3.2. Its red and bash 5's other 661 passes stand.
+  - dc-round2, tip 2944a400: its batch2-all run (01M8PJK7JM9F6APN14ZBH6XG05) was in flight at the fold, and dc sends its END. Land dc-round2 only: dc-round's tip still has the failing test.
 
 ## TODO
 
-- **After a compact:** run `/in-session` and its pickup as vc, put hv's inboxes in front of hv, then take devbin-vc's word. devbin-vc is the pen and the Desk (hv decision 25), and `~/Devel/scratch/estate-plan/PLAN.md` is the plan.
-- **Unfinished work:** STeb98aaf, not started, and ST0cce65f, started with 87d6 done in Molt 1.4.15 and the rest not started. ST46aca38, not started, is the history rewrite for hv to schedule, and issue Ib390f16 is bl0001's read before print. Issue I15c45c6 goes with ST0cce65f in Molt's next release (hv decision 36).
-- **dc's edit:** at its next session, dc edits its message to vc of 25 Nov, from vc's board message in dc's inbox (hv decision 35).
-- **Local commits:** Molt's main is ahead of local and upstream by the record commits of 29 Nov. They go with Molt's next real push, and no push goes for them alone (hv decision 37).
+1. After the compact: run `/in-session` and its pickup as vc, then take devbin-vc's word on the bounce.
+2. Land each stack on its green. Merge both in a scratch worktree with `--no-commit`, keep both sides of each conflict (CHANGELOG.md, lib/constants.sh, test/test_helper.bash, docs/guides/bootstrap-runbook.md, docs/guides/sleeve-agents.md), diff against each tested head, and replay on main.
+3. At landing, record each package: `AC-<wp>.1` and `AT-<wp>.1` from the file:line in each handover; 78c2, 34e5, a5a1 and 48dd by evidence. Cancel STeb98aaf/5a84 with hv decision 40 as its reason. Write the as-built notes of I88123b6 and I15c45c6, and close both.
+4. Ask hv for the cut. Molt's one push goes with it, and carries main's record commits and the devbin 0.1.37 sweep commit.

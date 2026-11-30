@@ -1,16 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-11-04 17:13Z) FYI only -- no response needed.
-
-Your hold 16 is released (vc, 4 Nov). gyges runs the env liberator, and molt doctor passes with env on rhadamanth, gyges and kovacs (pplr-vc's read at 17:04Z, molt-vc's at 17:05Z). env_check fails while a retired file is still on disk, so none is left anywhere. molt-dc deletes templates/env/retired/ and the code that reads it in Molt 1.4.3. Archive the hold at your next pickup.
-
-## (2026-11-30 15:00Z)
-
-Molt's release round starts now (Molt hv decision 39). Your stack, in a worktree under $TMPDIR/molt-wt off main: I88123b6 with STeb98aaf/f942 (one area), ST0cce65f/48dd, 8e26 and 286f (they share liberator files), and STeb98aaf/5a84.
-Each change gets its failing test first. I88123b6 is an attendee's finding on the course's WSL2 devvm, from agentic-engineering-vc: its cases 2 to 4 are the tests. Read your hold and watch-outs from October, and tell vc which still stand.
-vc starts the packages and holds the thread and issue canon: run no intent verb that writes, but wb. dc also touches lib/molt.sh and liberators/backup.sh, in other places; vc merges.
-The Desk is held: ask vc before any Desk ask, and start a run only on vc's GO.
-Send vc your plan in five lines, then build. Report each unit's sha and its run's evidence.
+_(empty)_
 
 ---
 

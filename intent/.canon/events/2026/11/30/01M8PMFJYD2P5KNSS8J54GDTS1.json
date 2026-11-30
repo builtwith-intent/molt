@@ -1,0 +1,16 @@
+{
+  "id": "01M8PMFJYD2P5KNSS8J54GDTS1",
+  "ts": "2026-11-30T16:26:49.677Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 24,
+    "text": "Molt's release round (hv decision 39): land cc-round and dc-round2 on their green runs, then ask hv for the cut."
+  }
+}
