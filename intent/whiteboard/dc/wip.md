@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 185ea8c4-8c94-4783-8018-5a85b96a0328
-heartbeat_at: 2026-11-30 16:31Z
+heartbeat_at: 2026-11-30 17:27Z
 status: active
-focus: "30 Nov 16:31Z: Molt's release round (hv decision 39). dc's eight units are on dc-round2 at 2944a400, red and green proven (Desk 01M8PH61, 01M8PJK7). Folded for hv's compact; vc lands dc-round2 after the bounce."
+focus: "30 Nov 17:27Z: Molt 1.5.0 is tagged at 61df3ff8 (hv decision 41), and dc's round is done: its units are on main at d68dabc4. dc holds for vc's word."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- dc holds for Molt's cut (hv decision 39): dc's units landed on main at d68dabc4, with records at 0d4daffa. Released when vc names a step for dc, or says that the cut is done.
+_(none)_
 
 ## Watch-outs
 
