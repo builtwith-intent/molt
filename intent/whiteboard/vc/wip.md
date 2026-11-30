@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-11-30 17:59Z
+heartbeat_at: 2026-11-30 18:05Z
 status: active
-focus: "30 Nov: Molt 1.5.0 is cut and on rhadamanth; its rollout on gyges and kovacs goes through devbin-vc on hv's go."
+focus: "30 Nov: Molt 1.5.0 runs on all three sleeves. The team holds for devbin-vc's bounce after hv's compact. Open: one read of kovacs's timesyncd drop-in."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- kovacs's timesyncd (hv decision 30): Molt-matts 53795c6 turns it on. Read through devbin-vc that kovacs's molt upgrade installed the drop-in, eg from doctor's timesyncd line. (edited)
+_(none)_
 
 ## Holds
 
