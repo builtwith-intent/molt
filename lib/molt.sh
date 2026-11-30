@@ -2748,21 +2748,32 @@ molt_resleeve() {
       continue
     fi
     ran=$((ran + 1))
-    if ! liberator_check "$lib" 2>/dev/null; then
-      if $dry_run; then
+    # A check's error lines go to stderr (issue 0016). A dry run shows them, as
+    # it changes nothing they say. A real run holds them back while install
+    # runs, then checks again, so they show if they still stand, and it says
+    # installed only when that check passes. backup's install, which verifies
+    # and configures nothing, returns 0, and resleeve printed "installed" over
+    # error lines that only molt doctor showed (ST0cce65f/a1ad). The install's
+    # own status still says whether the liberator failed.
+    if $dry_run; then
+      if liberator_check "$lib"; then
+        echo "  $lib: ✓ ok"
+      else
         echo "  $lib: WOULD INSTALL"
         would_install=$((would_install + 1))
+      fi
+    elif liberator_check "$lib" 2>/dev/null; then
+      echo "  $lib: ✓ ok"
+    elif liberator_run "$lib" install; then
+      if liberator_check "$lib" >/dev/null; then
+        echo "  $lib: ✓ installed"
       else
-        if liberator_run "$lib" install; then
-          echo "  $lib: ✓ installed"
-        else
-          molt_error "Liberator failed: $lib — continuing with remaining liberators"
-          failed=$((failed + 1))
-          failed_names="${failed_names:+$failed_names, }$lib"
-        fi
+        echo "  $lib: ⚠ install ran, but its check still fails, as the lines above say"
       fi
     else
-      echo "  $lib: ✓ ok"
+      molt_error "Liberator failed: $lib — continuing with remaining liberators"
+      failed=$((failed + 1))
+      failed_names="${failed_names:+$failed_names, }$lib"
     fi
   done 3<<< "$liberators"
 

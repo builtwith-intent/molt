@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - On a sleeve whose utilz source is `checkout`, `molt install` pointed Utilz's links back at the checkout after `bin/devbin use opt` in the Utilz checkout, because it linked with `molt_link`, which replaces a link that points elsewhere. devbin's contract makes `bin/devbin use` the one verb that points Utilz's links, so Molt now moves no link that leads elsewhere, and the utilz check warns of Utilz's opt or brew tree, naming `bin/devbin use dev`, as a brew sleeve warns of a dev or opt tree (ST0cce65f/e1b5).
+- `molt resleeve` dropped each liberator check's error lines, so only `molt doctor` showed them, and an install that returned 0 printed "installed" over them, as the backup liberator's does. A dry run now shows a check's error lines. A real run checks again after an install, shows the lines that still stand, and says installed only when that check passes; otherwise it says that the install ran and the check still fails (ST0cce65f/a1ad).
 
 ## [1.4.15] - 2026-11-28
 

@@ -717,6 +717,37 @@ EOF
     refute_output_contains "Sleeve ready"
 }
 
+# ST0cce65f/a1ad. resleeve dropped a check's stderr, so a check's error lines
+# never showed there, and an install that returned 0 printed "installed" over
+# them, as backup's does: it verifies, and configures nothing. Only doctor
+# showed them. aaa's install puts right what its check names; bbb's, as
+# backup's, leaves its check failing.
+@test "molt resleeve shows a check's error lines that stand, and says installed only when the check then passes" {
+    # AT-a1ad2173.1 (ST0cce65f AC-a1ad2173.1).
+    local libs="$BATS_TEST_TMPDIR/liberators" home="$BATS_TEST_TMPDIR/home"
+    mkdir -p "$libs" "$home" "$BATS_TEST_TMPDIR/cfg/Molt-$(whoami)/config"
+    printf '%s\n' \
+        'aaa_check() { [[ -e "$HOME/aaa" ]] || { molt_error "aaa: not in place"; return 1; }; }' \
+        'aaa_install() { touch "$HOME/aaa"; }' > "$libs/aaa.sh"
+    printf '%s\n' \
+        'bbb_check() { molt_error "bbb: no recent copy"; return 1; }' \
+        'bbb_install() { molt_info "bbb: nothing to install"; }' > "$libs/bbb.sh"
+    run env -u MOLT_PRJ_DIR HOME="$home" MOLT_CFG_DIR="$BATS_TEST_TMPDIR/cfg" \
+        MOLT_LIBERATORS_DIR="$libs" molt resleeve --dry-run
+    assert_output_contains "Zen [error]: aaa: not in place"
+    assert_output_contains "aaa: WOULD INSTALL"
+    assert_output_contains "Zen [error]: bbb: no recent copy"
+    assert_output_contains "bbb: WOULD INSTALL"
+    run env -u MOLT_PRJ_DIR HOME="$home" MOLT_CFG_DIR="$BATS_TEST_TMPDIR/cfg" \
+        MOLT_LIBERATORS_DIR="$libs" molt resleeve
+    assert_success
+    assert_output_contains "aaa: ✓ installed"
+    refute_output_contains "aaa: not in place"
+    assert_output_contains "Zen [error]: bbb: no recent copy"
+    assert_output_contains "bbb: ⚠ install ran, but its check still fails, as the lines above say"
+    refute_output_contains "bbb: ✓ installed"
+}
+
 # resleeve looked only at its first argument, and only for --dry-run, so any
 # other argument ran a real resleeve: molt-vc's `molt resleeve --help` did on
 # rhadamanth (issue 0070). An argument it does not take, flag or word, is now
