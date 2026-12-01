@@ -1,10 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-01 09:50Z)
-
-BUILD Ic25b945 (hv decision, 09:50Z: fix it now). File: Molt-matts config/claude/skills/estate-fold/scripts/compact-cycle.zsh. Fault: line 19's `hc wait` returns while /compact runs, so /in-session queues in the prompt.
-Fix: before the Enter, start `$hc wait $t --output 'Compacted' --timeout 900` in the background; press Enter; wait for that job; then send /in-session. A timeout or a non-zero rc prints the rc and sends nothing. hc's help says --output is "for programs, not agents": check that it works on a Claude Code terminal first. If it does not, say so and propose another end signal.
-Proof: one run as its user would, on one idle Claude window that hv or devbin-vc names; no suite. Commit in Molt-matts by path, no push. Report the diff, the run's lines, and the sha. Then close Ic25b945 is vc's.
+_(empty)_
 
 ---
 
