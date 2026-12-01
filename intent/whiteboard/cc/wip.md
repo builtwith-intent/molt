@@ -3,8 +3,8 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-11-30 18:04Z
-status: active
+heartbeat_at: 2026-12-01 03:43Z
+status: paused
 focus: "30 Nov: Molt v1.5.0 is out at 61df3ff8 with cc's round. cc holds, with no work, for its next word from molt-vc."
 claims: []
 ---
