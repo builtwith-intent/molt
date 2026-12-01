@@ -1,0 +1,15 @@
+{
+  "id": "01M8SB5T4TS76KE6JWA6ZGXXQW",
+  "ts": "2026-12-01T17:41:55.484Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I80234a7bd0c11635"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "molt git appends the detected remote after an explicit one"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ic5a6d21bcadc08d7",
+  "origin": "01M8SB53C4BFFDRW67FHNP8NB5",
+  "realised": true,
+  "slug": "bin-molt-help-for-agent-roles-does-not-say-a-dis",
+  "title": "bin/molt help for agent roles does not say a disabled role is marked",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "bin/molt:63, the help line for 'agent roles', says 'one a line'. cmd_agent roles (lib/agent.sh:855) adds ' (disabled)' to a disabled role, and the README (line 79) says so. Fix the help text, eg 'one a line, a disabled one marked'. packaging/homebrew/molt.rb:2 has a comment that names molt install, which bin/devbin install replaced; the formula render replaces that header, so it is cosmetic. Found by cc in fold 29's doc read, not fixed."
+}

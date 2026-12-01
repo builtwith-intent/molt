@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I72129b3216a5991a",
+  "origin": "01M8SB537E4TJ0SSCFW9VNQ5H4",
+  "realised": true,
+  "slug": "molt-link-does-not-use-molt-backup-path-so-a-sam",
+  "title": "molt_link does not use _molt_backup_path, so a same-second backup can overwrite an earlier one",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "molt_link (lib/molt.sh:325) builds its own backup name, ${target}.molt-backup.<second>, and does not call _molt_backup_path (lib/molt.sh:560). That helper adds a suffix when the name is taken. Two backups of one path in the same second: mv puts the second over the first, with no message. This is a second writer of one concern (Highlander). Fix: backup=\"$(_molt_backup_path \"$target\")\". Found by cc in fold 29's doc read, not fixed."
+}

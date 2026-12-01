@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 13:25Z
-status: paused
-focus: "1 Dec: fold order 28 (quick). cc has no work in flight; it holds for hv's move until vc bounces it."
+heartbeat_at: 2026-12-01 17:42Z
+status: active
+focus: "1 Dec: fold 29 (full) done. cc has no work in flight; it holds for vc's bounce."
 claims: []
 ---
 

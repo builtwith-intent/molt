@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I80234a7bd0c11635",
+  "origin": "01M8SB5T4TS76KE6JWA6ZGXXQW",
+  "realised": true,
+  "slug": "molt-git-appends-the-detected-remote-after-an-ex",
+  "title": "molt git appends the detected remote after an explicit one",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "cmd_git (lib/molt.sh:3575) adds the detected remote after all the user's arguments for pull, fetch and push: git -C \"$repo_path\" \"$@\" \"$remote\". So 'molt git push origin main' runs 'git push origin main origin', and git reads the second origin as a refspec: the command fails or pushes the wrong ref. Fix: add the remote only when no non-option argument follows the subcommand. No doc says an explicit remote works; the usage shows only bare 'molt git pull'. Found by cc in fold 29's doc read, not fixed."
+}

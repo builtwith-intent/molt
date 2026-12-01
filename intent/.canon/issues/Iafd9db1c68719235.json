@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iafd9db1c68719235",
+  "origin": "01M8SB539Q01SK83ZXQGKD3Z9Z",
+  "realised": true,
+  "slug": "ssh-install-ignores-a-failed-ssh-keygen-and-repo",
+  "title": "ssh_install ignores a failed ssh-keygen and reports a new key",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "In liberators/ssh.sh:177, ssh_install does not check the exit of ssh-keygen. When keygen fails, it still says 'New SSH key generated' and goes on. Resleeve's re-check then says the check still fails, so the fault shows, but not where it happened (No Silent Errors). Fix: if ! ssh-keygen ...; then molt_error 'ssh: ssh-keygen failed'; return 1; fi. Found by cc in fold 29's doc read, not fixed."
+}

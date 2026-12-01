@@ -1,0 +1,15 @@
+{
+  "id": "01M8SB539Q01SK83ZXQGKD3Z9Z",
+  "ts": "2026-12-01T17:41:32.089Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iafd9db1c68719235"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "ssh_install ignores a failed ssh-keygen and reports a new key"
+  }
+}
