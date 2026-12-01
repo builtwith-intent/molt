@@ -1,0 +1,15 @@
+{
+  "id": "01M8S5B0WFV9CSP7Y9XEVGE8XP",
+  "ts": "2026-12-01T15:59:54.767Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, in devbin-vc's window, read by 15:59:37Z by devbin-vc's date -u, relayed by devbin-vc (the wording is vc's, through devbin-vc): after each release, Molt pushes to local and upstream only, then tells zeop-sc that the release is out, with the tag and sha. zeop-sc pushes to the third remote, the other estate's, because zeop-sc owns that side. Molt does not push to that remote. It replaces decision 46. Molt main 779062a5 went to that remote from vc on 1 Dec, and vc told zeop-sc, so zeop-sc can check the remote against it. The remote's name stays unwritten."
+  }
+}
