@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - On macOS, Molt no longer publishes PATH to launchd. Each GUI app runs with its own PATH, launchd's default unless the app sets one, so a PATH in launchd reached no app. `com.molt.env.plist` carries no PATH, Molt reads no login shell for one, and the `env` check no longer compares PATH with what launchd holds. On Linux, `environment.d/molt.conf` still carries the login PATH, which must start with `~/.local/bin`, because the systemd user manager hands it to GUI apps (Molt hv decision 42; STeb98aaf/ccdb).
 
+### Fixed
+
+- On a sleeve that declares its Claude Code config dir, a `~/.claude` that holds only empty directories, with no `~/.claude.json`, no longer counts as Claude Code's state. The Claude desktop app makes `~/.claude/state`, empty, at each launch, even when launchd holds `CLAUDE_CONFIG_DIR`. Before, the `claude` check failed with "~/.claude is present while the config dir is ...", and install refused because the config dir was not empty. Now the check passes, and install removes the empty directories with `find -delete`, never `rm -r`. A `~/.claude` that holds any file or link is still state, and both fail as before (STeb98aaf/0776).
+
 ## [1.5.0] - 2026-11-30
 
 ### Added

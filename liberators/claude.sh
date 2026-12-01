@@ -347,8 +347,34 @@ _claude_contents() {
   '
 }
 
+# Succeeds when ~/.claude is a directory that holds only empty directories, or
+# nothing, and there is no ~/.claude.json. The Claude desktop app makes
+# ~/.claude/state, empty, at each launch, whatever CLAUDE_CONFIG_DIR says
+# (STeb98aaf/0776). That is not Claude Code's state. A ~/.claude that holds any
+# file or link, or that find cannot read to its end, is state.
+_claude_home_hollow() {
+  local found
+  [[ -d "$HOME/.claude" && ! -L "$HOME/.claude" ]] || return 1
+  [[ ! -e "$HOME/.claude.json" && ! -L "$HOME/.claude.json" ]] || return 1
+  found="$(find "$HOME/.claude" -mindepth 1 ! -type d 2>/dev/null)" || return 1
+  [[ -z "$found" ]]
+}
+
+# Removes the empty directories of a hollow ~/.claude, ~/.claude itself last.
+# It never uses rm -r: a file that lands in them meanwhile stays, and the next
+# check names it.
+_claude_clear_hollow() {
+  _claude_home_hollow || return 0
+  if ! find "$HOME/.claude" -depth -type d -empty -delete; then
+    molt_error "claude: could not remove the empty directories in ~/.claude"
+    return 1
+  fi
+  molt_info "claude: removed ~/.claude, which held only empty directories"
+}
+
 # Where Claude Code's state is, for the declared config dir $1, as one word,
-# and for "blocked" a tab and the reason:
+# and for "blocked" a tab and the reason. A hollow ~/.claude (_claude_home_hollow)
+# counts as nothing:
 #   moved    nothing at ~/.claude or ~/.claude.json, and $1 is a directory
 #   none     nothing at either and no $1: Claude Code has not run here
 #   home     ~/.claude is a directory or ~/.claude.json a file, and $1 is
@@ -383,7 +409,7 @@ _claude_state() {
     printf 'blocked\t%s is not a directory molt can move into\n' "$(molt_tilde "$dir")"
     return
   fi
-  if [[ -n "$(_claude_home_items)" ]]; then
+  if [[ -n "$(_claude_home_items)" ]] && ! _claude_home_hollow; then
     if [[ -n "$(_claude_contents "$dir")" ]]; then
       echo both
     else
@@ -814,6 +840,7 @@ _claude_relocate() {
       return 1 ;;
   esac
   _claude_publish "$dir" || return 1
+  _claude_clear_hollow || return 1
   return $repointed
 }
 
