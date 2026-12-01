@@ -1267,6 +1267,70 @@ JSON
     done
 }
 
+# rhadamanth, 1 Dec: the Claude desktop app makes ~/.claude/state, empty, at
+# each launch, though launchd holds CLAUDE_CONFIG_DIR.
+# AT-0776010e.1 (STeb98aaf AC-0776010e.1).
+@test "a ~/.claude of empty directories beside a full config dir is not state: check passes, and install removes them, ~/.claude last" {
+    setup_moved
+    run claude_install
+    assert_success
+    export CLAUDE_CONFIG_DIR="$CONFIG"
+    mkdir -p "$HOME/.claude/state"
+    run claude_check
+    assert_success
+    refute_output_contains "present while the config dir"
+    run claude_verify
+    assert_success
+    run claude_install
+    assert_success
+    refute_output_contains "molt never merges the two"
+    assert_output_contains "claude: removed ~/.claude, which held only empty directories"
+    [ ! -e "$HOME/.claude" ]
+    [ "$(cat "$CONFIG/projects/session.jsonl")" = "transcript" ]
+    [ "$(jq -r .userID "$CONFIG/.claude.json")" = "u" ]
+    mkdir -p "$HOME/.claude/state/deeper" "$HOME/.claude/other"
+    run claude_install
+    assert_success
+    [ ! -e "$HOME/.claude" ]
+    run claude_check
+    assert_success
+}
+
+# AT-0776010e.1 (STeb98aaf AC-0776010e.1).
+@test "a ~/.claude that holds one file or one link, or sits beside ~/.claude.json, is still state: check and install fail, and nothing is removed" {
+    setup_moved
+    run claude_install
+    assert_success
+    export CLAUDE_CONFIG_DIR="$CONFIG"
+    mkdir -p "$HOME/.claude/state"
+    echo "kept" > "$HOME/.claude/state/note"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude is present while the config dir is ~/.config/claude"
+    run claude_install
+    assert_failure
+    assert_output_contains "molt never merges the two"
+    [ "$(cat "$HOME/.claude/state/note")" = "kept" ]
+
+    rm "$HOME/.claude/state/note"
+    ln -s "$CONFIG" "$HOME/.claude/state/link"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude is present while the config dir is ~/.config/claude"
+    run claude_install
+    assert_failure
+    [ -L "$HOME/.claude/state/link" ]
+
+    rm "$HOME/.claude/state/link"
+    echo '{}' > "$HOME/.claude.json"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude and ~/.claude.json are present while the config dir is ~/.config/claude"
+    run claude_install
+    assert_failure
+    [ -d "$HOME/.claude/state" ]
+}
+
 # The sign that a launch path missed the variable.
 @test "check reports ~/.claude or ~/.claude.json present while the config dir is elsewhere, whether a directory, a file or a link" {
     # AT017 (ST0006 AC004).
@@ -1274,7 +1338,10 @@ JSON
     run claude_install
     assert_success
     export CLAUDE_CONFIG_DIR="$CONFIG"
+    # A ~/.claude of empty directories only is not state (STeb98aaf/0776), so
+    # the sign here is a file in it.
     mkdir "$HOME/.claude"
+    echo '{}' > "$HOME/.claude/settings.json"
     run claude_check
     assert_failure
     assert_output_contains "claude: ~/.claude is present while the config dir is ~/.config/claude: a launch path missed CLAUDE_CONFIG_DIR"
@@ -1282,6 +1349,7 @@ JSON
     run claude_check
     assert_failure
     assert_output_contains "claude: ~/.claude and ~/.claude.json are present while the config dir is ~/.config/claude"
+    rm "$HOME/.claude/settings.json"
     rmdir "$HOME/.claude"
     run claude_check
     assert_failure
