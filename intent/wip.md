@@ -1,11 +1,13 @@
 ---
-verblock: "1 Dec 2026:v1.28: Matthew Sinclair - 9a18 is landed and closed"
+verblock: "1 Dec 2026:v1.29: Matthew Sinclair - 0776 builds, then the 1.5.1 cut"
 ---
 
 # Work In Progress
 
 ## DOING
 
+- **STeb98aaf/0776 (hv decision 44):** an empty ~/.claude, which the Claude desktop app makes, is not a fault, and install removes it. cc builds it, runs one driver on the Desk, and vc lands it.
+- **Molt 1.5.1 (hv decision 44):** after 0776 lands, vc pushes Molt and cuts v1.5.1 on rhadamanth through the Desk. It carries ccdb, 9a18 and 0776.
 - **STeb98aaf/de4b (hv decision 43):** rhadamanth-sysadm resyncs farcaster and pihole over ssh, then upgrades them. It reports to vc, and vc reports to devbin-vc.
 - **STeb98aaf/cce5 (hv decision 43):** rustup on rhadamanth and gyges, at the evening close, when devbin-vc says the Desk is quiet for the day.
 

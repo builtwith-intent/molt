@@ -1,0 +1,15 @@
+{
+  "id": "01M8R7NYQYV77HT0KBJ8EX1F1N",
+  "ts": "2026-12-01T07:21:35.742Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 07:21Z by date -u, hv's words on the claude upgrade failure on rhadamanth: 'This is not acceptable something needs fixing.' Then, choosing among vc's options (the wording is vc's): cut 1.5.1 after 0776. cc builds STeb98aaf/0776, so an empty ~/.claude is not a fault. When it lands, vc pushes Molt to local and upstream and runs bin/devbin release v1.5.1 --yes on rhadamanth, with the Desk's slot and START and END through devbin-vc. 1.5.1 carries ccdb, 9a18 and 0776."
+  }
+}

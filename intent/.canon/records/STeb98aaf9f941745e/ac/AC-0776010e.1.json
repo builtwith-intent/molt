@@ -1,0 +1,8 @@
+{
+  "id": "AC-0776010e.1",
+  "text": "When ~/.claude holds only empty directories (the Claude desktop app makes ~/.claude/state at each launch) and ~/.claude.json is absent, the claude check does not fail on it and install removes those empty directories, so molt upgrade passes. A ~/.claude that holds any file or link still fails as before.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

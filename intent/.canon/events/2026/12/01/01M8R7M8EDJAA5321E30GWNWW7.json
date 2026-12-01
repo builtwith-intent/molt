@@ -1,0 +1,15 @@
+{
+  "id": "01M8R7M8EDJAA5321E30GWNWW7",
+  "ts": "2026-12-01T07:20:40.144Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "STeb98aaf9f941745e/0776010e"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "claude liberator: a ~/.claude that holds only empty directories is not a fault; install removes it"
+  }
+}
