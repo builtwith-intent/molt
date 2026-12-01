@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1JC8R9933GNZGB907VT6Q",
+  "ts": "2026-12-01T05:34:47.065Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wp.cancel",
+  "subject": {
+    "type": "wp",
+    "id": "STeb98aaf9f941745e/064cf9d7"
+  },
+  "payload": {
+    "from": "not-started",
+    "reason": "Superseded: issue Ib390f16 holds the same bl0001 re-read of the check bullets before print, with its fixes.",
+    "to": "cancelled"
+  }
+}

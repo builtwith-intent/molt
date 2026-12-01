@@ -3,7 +3,8 @@
   "origin": "01M8E4FGEKAXX9SY2MBQZPS6QY",
   "title": "bl0001: re-read the check bullets against Claude Code's docs before print",
   "scope": "XS",
-  "status": "not-started",
+  "status": "cancelled",
+  "status_reason": "Superseded: issue Ib390f16 holds the same bl0001 re-read of the check bullets before print, with its fixes.",
   "objective": "Before hv sends bl0001 to print, re-read each of its `check:` bullets against Claude Code's docs, and fix any that no longer hold. The brief's GUI PATH advice already matches the code.\n\nStart: when hv says bl0001 goes to print. Owner: ac, or the seat hv names.\n\nSource: ac's board, its hold on bl0001; issue 0084.",
   "body": "",
   "preamble": ""
