@@ -1,0 +1,15 @@
+{
+  "id": "01M8R390JXX49Y88EKMAB76KK9",
+  "ts": "2026-12-01T06:04:37.341Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, in devbin-vc's window, read by 06:04Z by devbin-vc's date -u, relayed by devbin-vc (hv's words): 'B on rustup, GO on de4b, and yes, build the skill'. STeb98aaf/cce5 (option B, vc's wording): rustup goes on rhadamanth and gyges at the evening close, once devbin-vc says the Desk is quiet for the day. STeb98aaf/de4b: GO, run by the sysadm when farcaster and pihole can be reached. The skill is devbin-vc's estate-fold, with its source in Molt-matts config/claude/skills/estate-fold/."
+  }
+}

@@ -416,6 +416,14 @@
       "text": "hv, 1 Dec 2026, live in molt-vc's window, read 05:18Z by date -u, choosing among vc's options (the wording is vc's): Molt stops publishing PATH to launchd. com.molt.env.plist carries no PATH, and the env check stops comparing PATH; the other variables stay. cc builds it (S, STeb98aaf/ccdb) for the next Molt release.",
       "state": "live",
       "recorded_at": "2026-12-01T05:18:46.191Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 43,
+      "text": "hv, 1 Dec 2026, in devbin-vc's window, read by 06:04Z by devbin-vc's date -u, relayed by devbin-vc (hv's words): 'B on rustup, GO on de4b, and yes, build the skill'. STeb98aaf/cce5 (option B, vc's wording): rustup goes on rhadamanth and gyges at the evening close, once devbin-vc says the Desk is quiet for the day. STeb98aaf/de4b: GO, run by the sysadm when farcaster and pihole can be reached. The skill is devbin-vc's estate-fold, with its source in Molt-matts config/claude/skills/estate-fold/.",
+      "state": "live",
+      "recorded_at": "2026-12-01T06:04:37.341Z"
     }
   ],
   "sent": [],
