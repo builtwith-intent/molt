@@ -1,0 +1,15 @@
+{
+  "id": "01M8S6324ERCFFHQ87M20GCCDR",
+  "ts": "2026-12-01T16:13:02.478Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, in devbin-vc's window, read by 16:12:51Z by devbin-vc's date -u, relayed by devbin-vc (hv's words '2: a'; the options' wording is rhadamanth-sysadm's): A, keep the Pis as they are. farcaster and pihole get no GitHub key and no outbound ssh, as their molt.toml says. Each Pi refreshes by the route rhadamanth-sysadm runs: feed Molt-matts main over ssh from rhadamanth, run git pull in Molt, then run molt upgrade --no-pull. It replaces the deploy-key half of decision 48."
+  }
+}
