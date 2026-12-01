@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 05:35Z
+heartbeat_at: 2026-12-01 06:02Z
 status: active
-focus: "1 Dec: cc holds STeb98aaf/ccdb, built at 5395adff and unproven, until the Desk lifts its hold and vc sends GO."
+focus: "1 Dec: cc has no work in flight. STeb98aaf/ccdb landed at 4da1a9a8; cc holds for vc's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- STeb98aaf/ccdb (S, hv decision 42): no PATH to launchd on macOS. Proven at 5395adff on cc-ccdb (ask 01M8R2Y3N11ZG2FCYDB1SQTC8E: red 4 at d891fdb9, green under bash 5 and 3.2). Waiting for vc to read and land it. (edited)
+_(none)_
 
 ## TODO
 

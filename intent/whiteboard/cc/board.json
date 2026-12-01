@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "500f0ca6-f1ed-4e41-87b5-48df0a2f705b",
-    "heartbeat_at": "2026-12-01T05:35:59.073Z",
+    "heartbeat_at": "2026-12-01T06:02:15.660Z",
     "status": "active",
-    "focus": "1 Dec: cc holds STeb98aaf/ccdb, built at 5395adff and unproven, until the Desk lifts its hold and vc sends GO.",
+    "focus": "1 Dec: cc has no work in flight. STeb98aaf/ccdb landed at 4da1a9a8; cc holds for vc's word.",
     "claims": [],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
@@ -557,7 +557,8 @@
       "kind": "doing",
       "seq": 18,
       "text": "STeb98aaf/ccdb (S, hv decision 42): no PATH to launchd on macOS. Proven at 5395adff on cc-ccdb (ask 01M8R2Y3N11ZG2FCYDB1SQTC8E: red 4 at d891fdb9, green under bash 5 and 3.2). Waiting for vc to read and land it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T06:02:15.592Z",
       "recorded_at": "2026-12-01T05:34:33.417Z",
       "edited_at": "2026-12-01T06:01:17.729Z"
     }
