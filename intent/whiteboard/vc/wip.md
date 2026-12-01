@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-12-01 14:46Z
+heartbeat_at: 2026-12-01 17:40Z
 status: active
-focus: "1 Dec: de4b closed; the Pis' deploy key, cce5 and the pushes wait for hv through devbin-vc."
+focus: "1 Dec: fold 29 (full); vc waits for cc's and dc's FOLDED, then holds for the bounce."
 claims: []
 ---
 

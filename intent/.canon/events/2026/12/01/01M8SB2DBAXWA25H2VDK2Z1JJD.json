@@ -1,0 +1,15 @@
+{
+  "id": "01M8SB2DBAXWA25H2VDK2Z1JJD",
+  "ts": "2026-12-01T17:40:04.074Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 17:39Z by date -u, choosing among vc's options for fold 29 (the wording is vc's): STeb98aaf/0962 (the proofs that closed issues owed), ad4d (hv's Karabiner check) and f60d (jormungandr's config move) are closed as no longer wanted. STeb98aaf/4b1b (kovacs's stale GLib keyfile) and b91c (the config-dir move's backups) are done now: vc asks devbin-vc for the sysadms' GOs after fold 29's bounce."
+  }
+}

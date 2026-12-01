@@ -3,7 +3,8 @@
   "origin": "01M8E4FHAQ3RQ7ZZ0N5M8XQ9TX",
   "title": "jormungandr: move its config repos into ~/Devel/cfg (parked by hv)",
   "scope": "XS",
-  "status": "not-started",
+  "status": "cancelled",
+  "status_reason": "hv, 1 Dec 2026, live in molt-vc's window, fold 29: no longer wanted",
   "objective": "Move jormungandr's config repos into `~/Devel/cfg`. hv parked this.\n\nStart: on hv's word, with Flynn.\n\nSource: wip.md of October.",
   "body": "",
   "preamble": ""

@@ -414,7 +414,8 @@
       "kind": "decision",
       "seq": 42,
       "text": "hv, 1 Dec 2026, live in molt-vc's window, read 05:18Z by date -u, choosing among vc's options (the wording is vc's): Molt stops publishing PATH to launchd. com.molt.env.plist carries no PATH, and the env check stops comparing PATH; the other variables stay. cc builds it (S, STeb98aaf/ccdb) for the next Molt release.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:15.836Z",
       "recorded_at": "2026-12-01T05:18:46.191Z"
     },
     {
@@ -422,7 +423,8 @@
       "kind": "decision",
       "seq": 43,
       "text": "hv, 1 Dec 2026, in devbin-vc's window, read by 06:04Z by devbin-vc's date -u, relayed by devbin-vc (hv's words): 'B on rustup, GO on de4b, and yes, build the skill'. STeb98aaf/cce5 (option B, vc's wording): rustup goes on rhadamanth and gyges at the evening close, once devbin-vc says the Desk is quiet for the day. STeb98aaf/de4b: GO, run by the sysadm when farcaster and pihole can be reached. The skill is devbin-vc's estate-fold, with its source in Molt-matts config/claude/skills/estate-fold/.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:15.950Z",
       "recorded_at": "2026-12-01T06:04:37.341Z"
     },
     {
@@ -430,7 +432,8 @@
       "kind": "decision",
       "seq": 44,
       "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 07:21Z by date -u, hv's words on the claude upgrade failure on rhadamanth: 'This is not acceptable something needs fixing.' Then, choosing among vc's options (the wording is vc's): cut 1.5.1 after 0776. cc builds STeb98aaf/0776, so an empty ~/.claude is not a fault. When it lands, vc pushes Molt to local and upstream and runs bin/devbin release v1.5.1 --yes on rhadamanth, with the Desk's slot and START and END through devbin-vc. 1.5.1 carries ccdb, 9a18 and 0776.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:16.074Z",
       "recorded_at": "2026-12-01T07:21:35.742Z",
       "edited_at": "2026-12-01T07:21:44.716Z"
     },
@@ -439,7 +442,8 @@
       "kind": "decision",
       "seq": 45,
       "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 09:50Z by date -u, hv's words: 'Ok, proceeed, but definitely fix that estate-fold problem.' Issue Ic25b945 is fixed now, not later: compact-cycle.zsh waits for the compact's own end line before it sends /in-session. dc builds it in Molt-matts.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:16.193Z",
       "recorded_at": "2026-12-01T09:50:21.226Z"
     },
     {
@@ -447,7 +451,8 @@
       "kind": "decision",
       "seq": 46,
       "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 12:39Z by date -u, choosing among vc's options (the wording is vc's): 'Yes, it is my rule.' Molt's main goes to the other estate's remote as well as to local and upstream. zeop-sc renamed that remote on hv's word and pushed main to it at 12:33Z (bea2fab..d34d60e4). Its name stays unwritten on Molt's boards.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:16.302Z",
       "recorded_at": "2026-12-01T12:39:50.979Z"
     },
     {
@@ -455,7 +460,8 @@
       "kind": "decision",
       "seq": 47,
       "text": "hv, 1 Dec 2026, in devbin-vc's window, read by 14:40:22Z by devbin-vc's date -u, relayed by devbin-vc (hv's words 'A and A'; the second A is de4b, the options' wording is rhadamanth-sysadm's): STeb98aaf/de4b goes by the sysadm's local route. On farcaster and pihole, reset Molt to v1.5.1, push Molt-matts main over ssh from rhadamanth into each Pi's clone with no GitHub push, then run plain molt upgrade. The intent step is skipped, because the Pis have no brew, intent or claude. Turning dev-tools on stays a later Molt-matts edit on hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:16.424Z",
       "recorded_at": "2026-12-01T14:40:38.167Z"
     },
     {
@@ -463,7 +469,8 @@
       "kind": "decision",
       "seq": 48,
       "text": "hv, 1 Dec 2026, live in molt-vc's window, choosing all four of vc's options (the wording is vc's), hv's words 'Ok, do it.': (1) Pi deploy keys: rhadamanth-sysadm makes a key on farcaster and pihole, vc adds each to Molt-matts as a read-only deploy key with gh on rhadamanth, then each Pi runs a plain molt upgrade. (2) vc pushes Molt's main to local, upstream and the other estate's remote. (3) dc pushes Molt-matts ef5d68d. (4) STeb98aaf/cce5 runs now, not at the evening close: rustup on rhadamanth and gyges, with a Desk slot through devbin-vc. It replaces decision 43's timing for cce5.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:40:16.526Z",
       "recorded_at": "2026-12-01T15:47:24.787Z"
     },
     {
@@ -490,6 +497,14 @@
       "state": "live",
       "recorded_at": "2026-12-01T17:18:57.461Z",
       "edited_at": "2026-12-01T17:19:03.571Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 51,
+      "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 17:39Z by date -u, choosing among vc's options for fold 29 (the wording is vc's): STeb98aaf/0962 (the proofs that closed issues owed), ad4d (hv's Karabiner check) and f60d (jormungandr's config move) are closed as no longer wanted. STeb98aaf/4b1b (kovacs's stale GLib keyfile) and b91c (the config-dir move's backups) are done now: vc asks devbin-vc for the sysadms' GOs after fold 29's bounce.",
+      "state": "live",
+      "recorded_at": "2026-12-01T17:40:04.074Z"
     }
   ],
   "sent": [],
