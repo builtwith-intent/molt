@@ -1,0 +1,10 @@
+{
+  "id": "AT-ccdb4cac.1",
+  "kind": "test",
+  "file": "test/liberators/env.bats:114",
+  "covers": [
+    "AC-ccdb4cac.1"
+  ],
+  "status": "to-write",
+  "note": "cc's env.bats tests at cc-ccdb 5395adff; red at d891fdb9, then green under bash 5 and 3.2 on one Desk slot"
+}

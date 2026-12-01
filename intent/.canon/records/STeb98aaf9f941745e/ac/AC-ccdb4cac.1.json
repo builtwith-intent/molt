@@ -1,0 +1,8 @@
+{
+  "id": "AC-ccdb4cac.1",
+  "text": "On macOS, Molt publishes no PATH to launchd: com.molt.env.plist carries no PATH, and the env check does not compare PATH. The other variables stay. Linux is unchanged (hv decision 42).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
