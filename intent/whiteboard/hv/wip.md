@@ -38,6 +38,7 @@ _(none)_
 - hv, 23 Nov 2026, in devbin-vc's window at 17:54Z (relayed by devbin-vc, its decision 286; the wording is devbin-vc's): Molt is P0 at the Desk alongside Intent and devbin, so Molt's asks are granted with no relay needed. (edited)
 - hv, 25 Nov 2026, live in molt-vc's window, read 14:55Z by date -u, and in molt-dc's window, read by 14:56Z by date -u (relayed by molt-dc), hv's words both times: 'devbin-vc is the pen and the desk. And we're working from the unified plan. Please sync in and follow instructions.' molt-vc takes its word from devbin-vc and the unified plan (~/Devel/scratch/estate-plan/PLAN.md), and Molt's seats take theirs from molt-vc. (edited)
 - hv, 27 Nov 2026, in kovacs-sysadm's window at 16:17Z, hv's words 'Ok, go with the recs', relayed by kovacs-sysadm through devbin-vc and read by molt-vc by 19:13Z by date -u (the options' wording is kovacs-sysadm's): kovacs's resync-on-wake is a Molt change, a systemd-timesyncd drop-in (eg PollIntervalMaxSec=64) that each sleeve declares in Molt-matts. claude and herdr-core stay in ~/.local/bin on kovacs, outside brew.
+- hv, 1 Dec 2026, live in molt-vc's window, read 05:18Z by date -u, choosing among vc's options (the wording is vc's): Molt stops publishing PATH to launchd. com.molt.env.plist carries no PATH, and the env check stops comparing PATH; the other variables stay. cc builds it (S, STeb98aaf/ccdb) for the next Molt release.
 
 ---
 

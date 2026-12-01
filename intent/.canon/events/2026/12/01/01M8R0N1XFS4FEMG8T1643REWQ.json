@@ -1,0 +1,15 @@
+{
+  "id": "01M8R0N1XFS4FEMG8T1643REWQ",
+  "ts": "2026-12-01T05:18:46.191Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, live in molt-vc's window, read 05:18Z by date -u, choosing among vc's options (the wording is vc's): Molt stops publishing PATH to launchd. com.molt.env.plist carries no PATH, and the env check stops comparing PATH; the other variables stay. cc builds it (S, STeb98aaf/ccdb) for the next Molt release."
+  }
+}
