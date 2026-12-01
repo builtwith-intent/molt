@@ -183,7 +183,7 @@ bin/devbin install --force    # replace the opt install with this commit
 bin/devbin use opt
 ```
 
-The prefix is `install.prefix` in `bin/.devbin/config.yaml`, `~/Devel/opt/molt`, or `--prefix <dir>`. devbin copies the places the config's `install:` block names, `bin/molt`, `lib/`, `liberators/`, `templates/` and `VERSION`, and writes a checksum manifest, `.molt-install`, that `molt doctor` checks the install against. An opt install is never pulled: `molt upgrade` there names `bin/devbin install --force` and the checkout's commit when it is ahead. `molt test` runs only in the checkout.
+The prefix is `install.prefix` in `bin/.devbin/config.yaml`, `~/Devel/opt/molt`, or `--prefix <dir>`. devbin copies the places the config's `install:` block names, `bin/molt`, `lib/`, `liberators/`, `templates/` and `VERSION`, and writes a checksum manifest, `.molt-install`, that `molt doctor` checks the install against. Beside it, the facts file `.devbin-tool` names that manifest on its `manifest:` line and the copied places on its `set:` lines; Molt reads both from it. An opt install is never pulled: `molt upgrade` there names `bin/devbin install --force` and the checkout's commit when it is ahead. `molt test` runs only in the checkout.
 
 ### Bootstrap script
 
