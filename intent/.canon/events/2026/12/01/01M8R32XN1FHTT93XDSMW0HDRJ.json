@@ -1,0 +1,16 @@
+{
+  "id": "01M8R32XN1FHTT93XDSMW0HDRJ",
+  "ts": "2026-12-01T06:01:17.729Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 18,
+    "text": "STeb98aaf/ccdb (S, hv decision 42): no PATH to launchd on macOS. Proven at 5395adff on cc-ccdb (ask 01M8R2Y3N11ZG2FCYDB1SQTC8E: red 4 at d891fdb9, green under bash 5 and 3.2). Waiting for vc to read and land it."
+  }
+}
