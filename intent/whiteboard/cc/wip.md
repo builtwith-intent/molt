@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 06:36Z
+heartbeat_at: 2026-12-01 07:36Z
 status: active
-focus: "1 Dec: cc has no work in flight. STeb98aaf/9a18 landed at d1c4ebfa; cc holds for vc's word."
+focus: "1 Dec: cc's STeb98aaf/0776 is proven at 56dcaa9f; it waits for vc to land it."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- STeb98aaf/0776 (S, hv 1 Dec): a ~/.claude of empty directories is not state. Proven at 56dcaa9f on cc-0776 (ask 01M8R7V3Q4RYXHTFBYMH3Z92TB: red 1 at 39165b5d, green under bash 5 and 3.2). Waiting for vc to land it.
 
 ## TODO
 

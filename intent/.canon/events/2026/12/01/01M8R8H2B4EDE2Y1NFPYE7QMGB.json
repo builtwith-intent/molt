@@ -1,0 +1,15 @@
+{
+  "id": "01M8R8H2B4EDE2Y1NFPYE7QMGB",
+  "ts": "2026-12-01T07:36:24.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "STeb98aaf/0776 (S, hv 1 Dec): a ~/.claude of empty directories is not state. Proven at 56dcaa9f on cc-0776 (ask 01M8R7V3Q4RYXHTFBYMH3Z92TB: red 1 at 39165b5d, green under bash 5 and 3.2). Waiting for vc to land it."
+  }
+}
