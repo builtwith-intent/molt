@@ -190,12 +190,16 @@ molt_env_login_path() {
   printf '%s\n' "$line"
 }
 
-# PATH for GUI apps, as a "gui" pair: the login shell's, which must put
-# MOLT_LOCAL_BIN first, ahead of every Homebrew bin, so an app finds each
+# PATH for GUI apps on Linux, as a "gui" pair: the login shell's, which must
+# put MOLT_LOCAL_BIN first, ahead of every Homebrew bin, so an app finds each
 # tool's use dev|opt link as a shell does (hv, 24 Oct). Refused when it cannot
 # be read, or does not start there. Never in env.sh: a shell builds its own.
+# On macOS it gives no pair: each app runs with its own PATH, launchd's default
+# unless the app sets one, so a PATH in launchd reaches none of them (issue
+# 0072, ask 2), and Molt publishes none there (hv decision 42, 1 Dec).
 molt_env_path_pair() {
   local path fault
+  [[ "$(molt_platform)" != macos ]] || return 0
   if ! path="$(molt_env_login_path)"; then
     printf '!\t%s\n' "PATH was not published: $path"
     return 0
@@ -421,18 +425,11 @@ _molt_env_session_value() {
 # any, and 2 when it could not read the session at all, so env_check can tell a
 # session that does not hold a pair yet from one it cannot see (issue 0078).
 #
-# On macOS a GUI app runs with its own PATH, launchd's default unless the app
-# sets one, so the PATH the agent publishes reaches none of them, whatever
-# launchd holds (issue 0072, ask 2). A PATH launchd holds otherwise is still
-# reported, and says so plainly, with no remedy: a bootstrap would change
-# nothing for the apps. The remedy follows only the pairs it would bring.
-#
 # A "command" pair is left out: its value changes between runs of molt, and
 # the tool its command asks checks what the session holds, as ccusage doctor
 # does for CLAUDE_SECURESTORAGE_CONFIG_DIR (issue 0088).
 molt_env_report_session() {
-  local log="$1" prefix="$2" pairs="$3" uid out vars holder who remedy name scope value got found effect ok=0 remedy_due=0
-  local apps_own="" apps_own_why=""
+  local log="$1" prefix="$2" pairs="$3" uid out vars holder who remedy name scope value got found effect ok=0
   uid="$(id -u)"
   case "$(molt_platform)" in
     macos)
@@ -443,8 +440,6 @@ molt_env_report_session() {
       vars="$(_molt_env_launchd_vars <<< "$out")"
       holder="launchd" who="GUI apps"
       remedy="$(molt_tilde "$(molt_env_gui_file)") takes effect at the next login, or now with: launchctl bootout gui/$uid/com.molt.env; launchctl bootstrap gui/$uid $(molt_tilde "$(molt_env_gui_file)")"
-      apps_own="PATH"
-      apps_own_why="on macOS each app runs with its own PATH, launchd's default unless the app sets one, so a bootstrap changes nothing for them"
       ;;
     linux)
       if ! out="$(systemctl --user show-environment 2>&1)"; then
@@ -467,14 +462,9 @@ molt_env_report_session() {
       continue
     fi
     ok=1
-    if [[ "$name" == "$apps_own" ]]; then
-      "$log" "${prefix}$found, and $who do not get the $name Molt's agent publishes either way: $apps_own_why"
-      continue
-    fi
     "$log" "${prefix}$found, $effect"
-    remedy_due=1
   done <<< "$pairs"
-  if [[ $remedy_due -ne 0 ]]; then
+  if [[ $ok -ne 0 ]]; then
     "$log" "${prefix}$remedy"
   fi
   return $ok

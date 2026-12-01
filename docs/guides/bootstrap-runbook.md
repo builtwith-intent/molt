@@ -82,7 +82,7 @@ curl -sS https://starship.rs/install.sh | sh
 ### Write zshenv and zprofile [agnostic]
 
 - `~/.zshenv` links to `config/zsh/zshenv`, which sources `~/.config/molt/env.sh`, the file the `env` liberator writes.
-- `~/.zprofile` links to `config/zsh/zprofile`, which builds the login PATH with `~/.local/bin` first. The `env` liberator requires that before it publishes the PATH for GUI apps.
+- `~/.zprofile` links to `config/zsh/zprofile`, which builds the login PATH with `~/.local/bin` first. On Linux, the `env` liberator requires that before it publishes the PATH for GUI apps.
 
 ---
 

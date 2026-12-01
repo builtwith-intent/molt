@@ -9,7 +9,8 @@
 #   where ccusage is installed, CLAUDE_SECURESTORAGE_CONFIG_DIR, read from
 #   `ccusage dir` at each shell start and login (issue 0088);
 # - each <TOOL>_INSTALL_PREFIX this sleeve's vars.sh exports;
-# - PATH for GUI apps, as a login shell builds it.
+# - on Linux, PATH for GUI apps, as a login shell builds it. On macOS each app
+#   runs with its own PATH, so Molt publishes none there (hv decision 42).
 #
 # Each pair stands alone (vc, 24 Oct): every pair that passes is published, a
 # refused one is left out, and the run fails naming each refused one, so one
