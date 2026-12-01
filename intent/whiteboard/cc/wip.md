@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 03:43Z
-status: paused
-focus: "30 Nov: Molt v1.5.0 is out at 61df3ff8 with cc's round. cc holds, with no work, for its next word from molt-vc."
+heartbeat_at: 2026-12-01 05:34Z
+status: active
+focus: "1 Dec: cc holds STeb98aaf/ccdb, built at 5395adff and unproven, until the Desk lifts its hold and vc sends GO."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- STeb98aaf/ccdb (S, hv decision 42): no PATH to launchd on macOS. Built at 5395adff on cc-ccdb, worktree and red tree in $TMPDIR/molt-wt; driver scratch/molt-cc/20261201/ccdb.zsh. Unproven: held until the Desk lifts its hold and vc sends GO.
 
 ## TODO
 
@@ -25,8 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-- macOS pgrep leaves out its own ancestors unless given -a; procps' pgrep leaves out only itself, and its -a means full command lines, so pass -a on macOS only. Name processes with ps -o pid=,args=, not pgrep -l. (edited)
-- In a git worktree, Intent's post-merge, post-checkout and post-rewrite hooks run intent sync in the worktree's own store, which can predate main and roll intent/ views back. Restore them there with git checkout, and never commit them from a worktree. (edited)
+_(none)_
 
 ## Decisions
 

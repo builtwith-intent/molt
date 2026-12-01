@@ -1,0 +1,15 @@
+{
+  "id": "01M8R1HYY9JSRW8M1QJK8KNB8T",
+  "ts": "2026-12-01T05:34:33.418Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "STeb98aaf/ccdb (S, hv decision 42): no PATH to launchd on macOS. Built at 5395adff on cc-ccdb, worktree and red tree in $TMPDIR/molt-wt; driver scratch/molt-cc/20261201/ccdb.zsh. Unproven: held until the Desk lifts its hold and vc sends GO."
+  }
+}
