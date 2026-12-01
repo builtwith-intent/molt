@@ -1,0 +1,15 @@
+{
+  "id": "01M8SB666TGC4EJRD1Q3WAY4TH",
+  "ts": "2026-12-01T17:42:07.835Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3589a9706aed3f64"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Test setup gives each test no MOLT_TIMESYNCD_DIR of its own"
+  }
+}

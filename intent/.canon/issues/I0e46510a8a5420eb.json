@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0e46510a8a5420eb",
+  "origin": "01M8SB6G60R8TV10E0KGSRYDP6",
+  "realised": true,
+  "slug": "bootstrap-takes-a-wrong-case-framework-checkout",
+  "title": "Bootstrap takes a wrong-case framework checkout as Molt",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "`bin/bootstrap.sh:146` says the framework checkout is exact-case `Molt` (issue 0049), and getting-started.md says the bootstrap clones into `$MOLT_PRJ_DIR/Molt`. But `find_existing_repo` (`bin/bootstrap.sh:121-141`) falls back to `find -maxdepth 1 -iname`.\n\nOn Linux, an existing lowercase `$MOLT_PRJ_DIR/molt` is therefore taken as the framework: the bootstrap pulls it and links `~/.local/bin/molt` to it. A wrong-case path then works on the bootstrap and fails later, where the exact-case rule is enforced.\n\nFix: for the framework, accept only exact-case `Molt`, or refuse a wrong-case match and name it. The user repo goes through the same search; decide whether its case-insensitive match is still wanted. Size XS. Found in dc's fold 29 doc audit, 1 Dec 2026; not run.\n"
+}

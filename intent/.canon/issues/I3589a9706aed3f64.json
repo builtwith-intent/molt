@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I3589a9706aed3f64",
+  "origin": "01M8SB666TGC4EJRD1Q3WAY4TH",
+  "realised": true,
+  "slug": "test-setup-gives-each-test-no-molt-timesyncd-dir",
+  "title": "Test setup gives each test no MOLT_TIMESYNCD_DIR of its own",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "`molt_test_setup` in `test/test_helper.bash` gives each test its own `MOLT_APPARMOR_DIR`, `MOLT_APPARMOR_STATE_DIR`, `MOLT_APPARMOR_ENABLED_FILE` and `MOLT_CLAUDE_MANAGED_DIR`, but not `MOLT_TIMESYNCD_DIR`. The comment at `test/test_helper.bash:48-54` says setup gives each test its own for all of them (STeb98aaf/6e03).\n\n`MOLT_TIMESYNCD_DIR` stays at the run-wide value from line 59. Only `test/liberators/timesyncd.bats` sets its own, in `_timesyncd_sleeve`. Any other test that reaches the timesyncd liberator shares one drop-in directory with every test in the run.\n\nFix: add `export MOLT_TIMESYNCD_DIR=\"$BATS_TEST_TMPDIR/timesyncd.conf.d\"` to `molt_test_setup`, beside the others. Size XS. Found by dc in fold 29's doc audit, 1 Dec 2026.\n"
+}
