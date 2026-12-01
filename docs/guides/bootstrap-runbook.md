@@ -274,6 +274,11 @@ Claude Code configuration. [Sleeve Agents](sleeve-agents.md) describes how the l
 
 - `Molt-{user}/config/claude/keybindings.json`, `CLAUDE.md`, `AGENTS.md` and `house-rules.md`, each linked into Claude Code's config dir (`~/.claude` until the sleeve moves its state)
 
+### Claude skills [agnostic]
+
+- Each directory under `Molt-{user}/config/claude/skills/`, linked whole to `skills/<name>` in Claude Code's config dir. A config repo with no `skills/` directory links no skill.
+- A skill whose name starts with `in-` is not linked: Intent installs and manages those, in the same `skills/` directory. The liberator names each one it leaves out, links the rest, and fails until the skill is renamed.
+
 ### Claude status line [agnostic]
 
 - Layout: `Molt-{user}/config/ccstatusline/settings.json`, linked to `~/.config/ccstatusline/settings.json`.
@@ -306,6 +311,7 @@ Claude Code configuration. [Sleeve Agents](sleeve-agents.md) describes how the l
 | claude/CLAUDE.md              | <config dir>/CLAUDE.md                            | linked   |
 | claude/AGENTS.md              | <config dir>/AGENTS.md                            | linked   |
 | claude/house-rules.md         | <config dir>/house-rules.md                       | linked   |
+| claude/skills/<name>/         | <config dir>/skills/<name>, except an `in-` name  | linked   |
 | claude/statusline.json        | <config dir>/settings.json, its `statusLine` key  | written  |
 | claude/attribution.json       | <config dir>/settings.json, its `attribution` key | written  |
 | ccstatusline/settings.json    | ~/.config/ccstatusline/settings.json              | linked   |

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The `claude` liberator links each skill in the user repo into Claude Code's config dir. Each directory under `config/claude/skills/` is linked whole to `skills/<name>` there, and `check`, `install` and `verify` read these links as they read `CLAUDE.md`'s. A skill whose name starts with `in-` is not linked, because Intent installs and manages those in the same directory: the liberator names it, links the other skills, and fails until the skill is renamed. A user repo with no `skills/` directory links no skill (Molt hv decision 43; STeb98aaf/9a18).
+
 ### Changed
 
 - On macOS, Molt no longer publishes PATH to launchd. Each GUI app runs with its own PATH, launchd's default unless the app sets one, so a PATH in launchd reached no app. `com.molt.env.plist` carries no PATH, Molt reads no login shell for one, and the `env` check no longer compares PATH with what launchd holds. On Linux, `environment.d/molt.conf` still carries the login PATH, which must start with `~/.local/bin`, because the systemd user manager hands it to GUI apps (Molt hv decision 42; STeb98aaf/ccdb).

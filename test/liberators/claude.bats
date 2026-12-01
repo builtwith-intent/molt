@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# claude.bats — claude liberator (keybindings, rules, ccstatusline layout, the
+# claude.bats — claude liberator (keybindings, rules, skills, ccstatusline layout, the
 # pinned ccstatusline, statusLine, attribution; and, on a sleeve that declares
 # MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its publication
 # and the home guard: ST0006)
@@ -86,6 +86,62 @@ gui_file() {
     assert_success
     run claude_verify
     assert_success
+}
+
+# Puts a skill named $1 in the user repo, as a directory with its SKILL.md.
+add_skill() {
+    mkdir -p "$TEST_USER_REPO/config/claude/skills/$1"
+    printf -- '---\nname: %s\n---\n' "$1" > "$TEST_USER_REPO/config/claude/skills/$1/SKILL.md"
+}
+
+# AT-9a187598.1 (STeb98aaf AC-9a187598.1).
+@test "claude_install links each skill under config/claude/skills/ into the config dir's skills/, and check and verify read those links" {
+    setup_claude
+    run claude_install
+    assert_success
+    [ ! -e "$HOME/.claude/skills" ]
+
+    add_skill alpha
+    add_skill beta
+    echo "not a skill" > "$TEST_USER_REPO/config/claude/skills/README.md"
+    run claude_install
+    assert_success
+    assert_symlink_exists "$HOME/.claude/skills/alpha" "$TEST_USER_REPO/config/claude/skills/alpha"
+    assert_symlink_exists "$HOME/.claude/skills/beta" "$TEST_USER_REPO/config/claude/skills/beta"
+    [ ! -e "$HOME/.claude/skills/README.md" ]
+    [ ! -L "$HOME/.claude/skills/README.md" ]
+    run claude_check
+    assert_success
+    run claude_verify
+    assert_success
+
+    rm "$HOME/.claude/skills/beta"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude/skills/beta"
+    run claude_verify
+    assert_failure
+    assert_output_contains "VERIFY FAIL: ~/.claude/skills/beta"
+}
+
+# AT-9a187598.1 (STeb98aaf AC-9a187598.1).
+@test "a skill whose name starts with in- is Intent's: install links the rest and fails naming it, and check and verify name it" {
+    setup_claude
+    add_skill alpha
+    add_skill in-session
+    local why="$TEST_USER_REPO/config/claude/skills/in-session is not linked: a skill whose name starts with in- is Intent's, and Intent manages it; rename the skill"
+    run claude_install
+    assert_failure
+    assert_output_contains "claude: $why"
+    assert_symlink_exists "$HOME/.claude/skills/alpha" "$TEST_USER_REPO/config/claude/skills/alpha"
+    [ ! -e "$HOME/.claude/skills/in-session" ]
+    [ ! -L "$HOME/.claude/skills/in-session" ]
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: $why"
+    run claude_verify
+    assert_failure
+    assert_output_contains "VERIFY FAIL: $why"
 }
 
 # rhadamanth, 15 Oct: another tool replaced the statusLine, and molt could not put it back.
