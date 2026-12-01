@@ -1,12 +1,11 @@
 ---
-verblock: "1 Dec 2026:v1.30: Matthew Sinclair - 0776 is landed; the 1.5.1 cut is next"
+verblock: "1 Dec 2026:v1.31: Matthew Sinclair - Molt 1.5.1 is released"
 ---
 
 # Work In Progress
 
 ## DOING
 
-- **Molt 1.5.1 (hv decision 44):** 0776 is landed. vc pushes Molt and cuts v1.5.1 on rhadamanth through the Desk. It carries ccdb, 9a18 and 0776.
 - **STeb98aaf/de4b (hv decision 43):** rhadamanth-sysadm resyncs farcaster and pihole over ssh, then upgrades them. It reports to vc, and vc reports to devbin-vc.
 - **STeb98aaf/cce5 (hv decision 43):** rustup on rhadamanth and gyges, at the evening close, when devbin-vc says the Desk is quiet for the day.
 
