@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- On macOS, Molt no longer publishes PATH to launchd. Each GUI app runs with its own PATH, launchd's default unless the app sets one, so a PATH in launchd reached no app. `com.molt.env.plist` carries no PATH, Molt reads no login shell for one, and the `env` check no longer compares PATH with what launchd holds. On Linux, `environment.d/molt.conf` still carries the login PATH, which must start with `~/.local/bin`, because the systemd user manager hands it to GUI apps (Molt hv decision 42; STeb98aaf/ccdb).
+
 ## [1.5.0] - 2026-11-30
 
 ### Added
