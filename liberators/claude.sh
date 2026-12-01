@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # claude.sh — Liberator: Claude Code configuration
-# Frees you from re-teaching every sleeve the same keybindings, rules and status
+# Frees you from re-teaching every sleeve the same keybindings, rules, skills and status
 # line, and, on a sleeve that declares MOLT_CLAUDE_CONFIG_DIR, from Claude Code
 # keeping its state in $HOME (ST0006).
 
@@ -20,6 +20,14 @@ _claude_links() {
       printf '%s\t%s\n' "$user_repo/config/claude/$name" "$dir/$name"
     fi
   done
+  # The user's own skills, each a directory under config/claude/skills/, linked
+  # whole into the config dir's skills/ (hv decision 43). A refused one is left
+  # out, and _claude_report_refused_skills names it.
+  while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
+    _claude_skill_refused "$name" && continue
+    printf '%s\t%s\n' "$user_repo/config/claude/skills/$name" "$dir/skills/$name"
+  done <<< "$(_claude_skills "$user_repo")"
   # The layout of the status line, which ccstatusline draws.
   if [[ -f "$user_repo/config/ccstatusline/settings.json" ]]; then
     printf '%s\t%s\n' "$user_repo/config/ccstatusline/settings.json" "$HOME/.config/ccstatusline/settings.json"
@@ -30,6 +38,35 @@ _claude_links() {
   if [[ -n "$(_claude_ccstatusline_manifest "$user_repo")" ]] && command -v npm &>/dev/null; then
     printf '%s\t%s\n' "$(_claude_ccstatusline_dir)/node_modules/.bin/ccstatusline" "$MOLT_LOCAL_BIN/ccstatusline"
   fi
+}
+
+# The name of each skill the user repo $1 has: each directory under its
+# config/claude/skills/, one a line. A repo with no skills/ has none.
+_claude_skills() {
+  local path
+  for path in "$1/config/claude/skills"/*; do
+    [[ -d "$path" ]] || continue
+    echo "${path##*/}"
+  done
+}
+
+# Succeeds when the skill named $1 is not Molt's to link: Intent installs and
+# manages every skill whose name starts with in-, in the same skills/ dir.
+_claude_skill_refused() {
+  [[ "$1" == in-* ]]
+}
+
+# Reports, through $1 after the prefix $2, each skill in the user repo $3 that
+# _claude_links leaves out. Returns non-zero when it reported one.
+_claude_report_refused_skills() {
+  local log="$1" prefix="$2" user_repo="$3" name ok=0
+  while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
+    _claude_skill_refused "$name" || continue
+    "$log" "${prefix}$(molt_tilde "$user_repo/config/claude/skills/$name") is not linked: a skill whose name starts with in- is Intent's, and Intent manages it; rename the skill"
+    ok=1
+  done <<< "$(_claude_skills "$user_repo")"
+  return $ok
 }
 
 # --- The user settings.json ---
@@ -837,6 +874,7 @@ _claude_report_config_faults() {
     _claude_report_ccstatusline_fault "$log" "$prefix" "$manifest" || ok=1
   fi
   molt_report_link_faults "$log" "$prefix" "$(_claude_links "$user_repo")" || ok=1
+  _claude_report_refused_skills "$log" "$prefix" "$user_repo" || ok=1
   statusline="$(_claude_statusline "$user_repo")"
   if [[ -n "$statusline" ]]; then
     _claude_report_settings_fault "$log" "$prefix" statusLine "$statusline" "$_CLAUDE_STATUSLINE_GET" || ok=1
@@ -993,6 +1031,8 @@ claude_install() {
   if [[ -n "$dir" ]]; then
     _claude_settings_merge "home-launch hook" "$(molt_claude_hook_entry)" "$MOLT_CLAUDE_HOOK_GET" "$MOLT_CLAUDE_HOOK_SET" || return 1
   fi
+  # Last: a refused skill leaves out only itself, and the run fails naming it.
+  _claude_report_refused_skills molt_error "claude: " "$user_repo" || return 1
   molt_info "Liberator complete: claude"
 }
 
