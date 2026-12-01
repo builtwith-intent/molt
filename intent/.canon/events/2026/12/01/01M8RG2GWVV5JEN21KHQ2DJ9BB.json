@@ -1,0 +1,15 @@
+{
+  "id": "01M8RG2GWVV5JEN21KHQ2DJ9BB",
+  "ts": "2026-12-01T09:48:16.157Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic25b9450de48ba8c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "estate-fold's compact-cycle.zsh sends /in-session before the compact ends"
+  }
+}

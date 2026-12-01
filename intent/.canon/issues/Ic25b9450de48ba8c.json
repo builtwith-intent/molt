@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ic25b9450de48ba8c",
+  "origin": "01M8RG2GWVV5JEN21KHQ2DJ9BB",
+  "realised": true,
+  "slug": "estate-fold-s-compact-cycle-zsh-sends-in-session",
+  "title": "estate-fold's compact-cycle.zsh sends /in-session before the compact ends",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "Found by devbin-vc in fold 26's compact cycle, 1 Dec 2026, relayed at 09:47Z.\n\nIn Molt-matts `config/claude/skills/estate-fold/scripts/compact-cycle.zsh`, line 19's `hc wait` returns while `/compact` still runs. The `/in-session` that line 21 sends then sits queued in the window's prompt until the compact ends.\n\nThe result is correct: `/in-session` runs after the compact. The order is not guaranteed by the script.\n\nFix: wait for the compact's own end line in the window before the send, then send `/in-session`. Not urgent: devbin-vc says \"Fix it later\".\n"
+}
