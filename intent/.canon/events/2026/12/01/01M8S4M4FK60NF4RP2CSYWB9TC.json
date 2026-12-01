@@ -1,0 +1,15 @@
+{
+  "id": "01M8S4M4FK60NF4RP2CSYWB9TC",
+  "ts": "2026-12-01T15:47:24.787Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, live in molt-vc's window, choosing all four of vc's options (the wording is vc's), hv's words 'Ok, do it.': (1) Pi deploy keys: rhadamanth-sysadm makes a key on farcaster and pihole, vc adds each to Molt-matts as a read-only deploy key with gh on rhadamanth, then each Pi runs a plain molt upgrade. (2) vc pushes Molt's main to local, upstream and the other estate's remote. (3) dc pushes Molt-matts ef5d68d. (4) STeb98aaf/cce5 runs now, not at the evening close: rustup on rhadamanth and gyges, with a Desk slot through devbin-vc. It replaces decision 43's timing for cce5."
+  }
+}
