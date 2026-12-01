@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 06:34Z
+heartbeat_at: 2026-12-01 06:36Z
 status: active
-focus: "1 Dec: cc's STeb98aaf/9a18 is proven at e5bf53ec; it waits for vc to land it."
+focus: "1 Dec: cc has no work in flight. STeb98aaf/9a18 landed at d1c4ebfa; cc holds for vc's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- STeb98aaf/9a18 (S, hv decision 43): claude liberator links each user skill, refuses in- names. Proven at e5bf53ec on cc-9a18 (ask 01M8R3QE0RHY63QTGBQFT4H3RE: red 2 at fb1748db, green under bash 5 and 3.2). Waiting for vc to land it.
+_(none)_
 
 ## TODO
 
