@@ -1,0 +1,10 @@
+{
+  "id": "AT-0776010e.1",
+  "kind": "test",
+  "file": "test/liberators/claude.bats:1272",
+  "covers": [
+    "AC-0776010e.1"
+  ],
+  "status": "green",
+  "note": "Desk ask 01M8R7V3Q4RYXHTFBYMH3Z92TB: red 1 of 63 at 39165b5d (the field replay); green 63 of 63 under bash 5 and 3.2 at 56dcaa9f; landed at d31a9641"
+}

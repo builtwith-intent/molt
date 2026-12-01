@@ -3,8 +3,8 @@
   "origin": "01M8R7M8EDJAA5321E30GWNWW7",
   "title": "claude liberator: a ~/.claude that holds only empty directories is not a fault; install removes it",
   "scope": "S",
-  "status": "wip",
-  "objective": "",
-  "body": "",
+  "status": "done",
+  "objective": "Stop molt upgrade failing when the Claude desktop app leaves an empty ~/.claude beside the declared config dir (hv decision 44).",
+  "body": "As built (1 Dec 2026): the Claude desktop app makes `~/.claude/state`, an empty directory, at each launch, even with CLAUDE_CONFIG_DIR set in launchd. The claude liberator took that for unmoved state, so its check and install failed on rhadamanth. Now a `~/.claude` that holds only empty directories, with no `~/.claude.json`, counts as no state: the check passes, and install removes those directories with `find -depth -type d -empty -delete`, `~/.claude` last. A `~/.claude` that holds any file or link fails as before. AT017's fixture now puts one file in `~/.claude`, the sign a real missed launch leaves. cc built it at cc-0776 56dcaa9f, with tests in `test/liberators/claude.bats` (AT-0776010e.1), a sleeve-agents.md row and a CHANGELOG entry. vc landed it on main at d31a9641. It ships in Molt 1.5.1.\n",
   "preamble": ""
 }
