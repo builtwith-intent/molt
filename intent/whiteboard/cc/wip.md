@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 07:37Z
+heartbeat_at: 2026-12-01 07:57Z
 status: active
-focus: "1 Dec: cc has no work in flight. STeb98aaf/0776 landed at d31a9641; cc holds for vc's word, and makes no commit in Molt during the 1.5.1 freeze."
+focus: "1 Dec: cc has no work in flight after Molt v1.5.1; it holds for vc's word."
 claims: []
 ---
 
