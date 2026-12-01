@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 07:57Z
+heartbeat_at: 2026-12-01 11:54Z
 status: active
-focus: "1 Dec: cc has no work in flight after Molt v1.5.1; it holds for vc's word."
+focus: "1 Dec: fold order 27 (quick). cc has no work in flight; it holds for the bounce."
 claims: []
 ---
 
