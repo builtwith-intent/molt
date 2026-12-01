@@ -1,0 +1,8 @@
+{
+  "id": "AC-9a187598.1",
+  "text": "The claude liberator links each directory under the user repo's config/claude/skills/ to <config dir>/skills/<name>, and check, install and verify read that link like the others. It refuses a skill whose name starts with in-, because Intent manages those, and names it. (hv decision 43)",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
