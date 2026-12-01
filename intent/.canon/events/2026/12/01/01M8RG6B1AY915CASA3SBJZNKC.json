@@ -1,0 +1,15 @@
+{
+  "id": "01M8RG6B1AY915CASA3SBJZNKC",
+  "ts": "2026-12-01T09:50:21.226Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 09:50Z by date -u, hv's words: 'Ok, proceeed, but definitely fix that estate-fold problem.' Issue Ic25b945 is fixed now, not later: compact-cycle.zsh waits for the compact's own end line before it sends /in-session. dc builds it in Molt-matts."
+  }
+}
