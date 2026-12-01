@@ -36,6 +36,7 @@
 | keys           | `liberators/keys.sh`           | keyd build from source, config from instance (Linux)                                            |
 | desktop        | `liberators/desktop.sh`        | GNOME settings, GTK config, dock favourites (Linux)                                             |
 | tiling         | `liberators/tiling.sh`         | Tactile GNOME extension grid tiling (Linux)                                                     |
+| timesyncd      | `liberators/timesyncd.sh`      | systemd-timesyncd drop-in from the sleeve's repo, written through sudo (Linux)                  |
 | vscode         | `liberators/vscode.sh`         | VS Code settings linking, CLI setup, dock pin                                                   |
 | dev-tools      | `liberators/dev-tools.sh`      | CLI tools (jq, tree, rg, fzf, curl)                                                             |
 | mise           | `liberators/mise.sh`           | mise runtime manager, off on every sleeve                                                       |

@@ -151,7 +151,7 @@ The framework discovers liberator scripts in `liberators/`, loads them on demand
 | vscode         | VS Code settings linking, CLI setup, dock pin                 | linux, macos |
 | dev-tools      | CLI tools (jq, tree, rg, fzf, curl)                           | linux, macos |
 | mise           | mise runtime manager, off in the templates                    | linux, macos |
-| ssh            | SSH key detection, config rendering + fragments               | linux, macos |
+| ssh            | SSH key detection or generation, config rendering + fragments | linux, macos |
 | utilz          | Utilz, from a checkout or Homebrew, per sleeve                | linux, macos |
 | brew           | Homebrew maintenance, and what a sleeve's `Brewfile` lists    | linux, macos |
 | intent         | Intent from Homebrew, what PATH and gate run                  | linux, macos |
