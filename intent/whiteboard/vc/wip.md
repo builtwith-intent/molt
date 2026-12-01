@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-12-01 13:25Z
-status: paused
-focus: "1 Dec: quiesced for hv's move; waits for devbin-vc's bounce. de4b waits on rhadamanth-sysadm; cce5 and the pushes wait for hv."
+heartbeat_at: 2026-12-01 14:20Z
+status: active
+focus: "1 Dec: bounced after hv's move; vc waits on rhadamanth-sysadm for de4b; cce5 and the pushes wait for hv through devbin-vc."
 claims: []
 ---
 
