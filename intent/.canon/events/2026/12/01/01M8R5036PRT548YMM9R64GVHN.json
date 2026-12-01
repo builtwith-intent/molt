@@ -1,0 +1,15 @@
+{
+  "id": "01M8R5036PRT548YMM9R64GVHN",
+  "ts": "2026-12-01T06:34:42.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "STeb98aaf/9a18 (S, hv decision 43): claude liberator links each user skill, refuses in- names. Proven at e5bf53ec on cc-9a18 (ask 01M8R3QE0RHY63QTGBQFT4H3RE: red 2 at fb1748db, green under bash 5 and 3.2). Waiting for vc to land it."
+  }
+}
