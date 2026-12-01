@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "500f0ca6-f1ed-4e41-87b5-48df0a2f705b",
-    "heartbeat_at": "2026-12-01T11:54:58.194Z",
+    "heartbeat_at": "2026-12-01T13:01:28.670Z",
     "status": "active",
-    "focus": "1 Dec: fold order 27 (quick). cc has no work in flight; it holds for the bounce.",
+    "focus": "1 Dec: fold order 28 (quick). cc has no work in flight; it holds for hv's move until vc bounces it.",
     "claims": [],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
