@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-12-01 05:36Z
+heartbeat_at: 2026-12-01 06:01Z
 status: active
-focus: "1 Dec: cc builds STeb98aaf/ccdb now on hv's word (hv decision 42): no PATH to launchd on macOS."
+focus: "1 Dec: ccdb landed at 4da1a9a8 and closed; vc waits for devbin-vc's word."
 claims: []
 ---
 

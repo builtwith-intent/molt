@@ -5,6 +5,6 @@
   "covers": [
     "AC-ccdb4cac.1"
   ],
-  "status": "to-write",
-  "note": "cc's env.bats tests at cc-ccdb 5395adff; red at d891fdb9, then green under bash 5 and 3.2 on one Desk slot"
+  "status": "green",
+  "note": "cc's env.bats tests at cc-ccdb 5395adff; red at d891fdb9, then green under bash 5 and 3.2 on one Desk slot. Desk ask 01M8R2Y3N11ZG2FCYDB1SQTC8E: red 4 of 27 at d891fdb9 (tests 1, 14, 16, 22); green 27 of 27 under bash 5 and 3.2 at 5395adff; landed at 4da1a9a8"
 }

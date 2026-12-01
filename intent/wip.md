@@ -1,12 +1,12 @@
 ---
-verblock: "1 Dec 2026:v1.25: Matthew Sinclair - ccdb is built and waits for its Desk run"
+verblock: "1 Dec 2026:v1.26: Matthew Sinclair - ccdb is landed and closed"
 ---
 
 # Work In Progress
 
 ## DOING
 
-- **STeb98aaf/ccdb (hv decision 42):** on macOS, Molt stops publishing PATH to launchd. cc built it at cc-ccdb 5395adff. It waits for the Desk to lift its hold and for vc's GO. Then: vc adds AC-ccdb4cac.1, cc runs its driver, and vc lands it.
+- Nothing in flight. Molt waits for devbin-vc's word.
 
 ## TODO
 
