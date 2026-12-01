@@ -90,7 +90,7 @@ molt upgrade --no-resleeve # upgrade without resleeve
 
 From brew, `molt upgrade` runs `brew update`, asks `brew outdated` whether the formula has a new release, and runs `brew upgrade matthewsinclair/molt/molt` when it has, then carries on in the new install. A failed update or upgrade is named in the verdict. `--dry-run` skips `brew update` and says so. `brew upgrade matthewsinclair/molt/molt` on its own does the same for Molt alone.
 
-`upgrade` requires a clean working tree in your config repo (no uncommitted changes).
+A full `molt upgrade` without `--no-pull`, and `molt upgrade --self`, refuse to run when your config repo has uncommitted changes. On a dev tree they check the framework repo in the same way. A change that an enabled liberator's tool saved gets only a warning, and so does an untracked file. A targeted upgrade, eg `molt upgrade zsh,git`, checks no repo.
 
 ### Self-update
 
@@ -196,7 +196,7 @@ MOLT_PRJ_DIR=$HOME/Projects \
 
 It clones the framework into `$MOLT_PRJ_DIR/Molt` and your config repo into `$MOLT_CFG_DIR/Molt-$(whoami)`, links `molt` into `~/.local/bin`, shows a dry-run, and asks at the terminal before applying.
 
-It clones the framework from `MOLT_REPO` (default `matthewsinclair/molt`) and your config repo from `$MOLT_USER_GH/molt-$(whoami)`, where `MOLT_USER_GH` defaults to your login name. Set `MOLT_USER_GH` when your GitHub handle differs from it. In a dev tree, `molt upgrade` pulls the checkout and requires a clean working tree in both repos.
+It clones the framework from `MOLT_REPO` (default `matthewsinclair/molt`) and your config repo from `$MOLT_USER_GH/molt-$(whoami)`, where `MOLT_USER_GH` defaults to your login name. Set `MOLT_USER_GH` when your GitHub handle differs from it. In a dev tree, `molt upgrade` pulls the checkout, and refuses when either repo has uncommitted changes to tracked files.
 
 ## Next steps
 

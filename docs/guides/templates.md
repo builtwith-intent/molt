@@ -85,7 +85,7 @@ When `molt_render` writes a file, it also creates a `.molt-rendered` marker file
 
 - The source template path
 - The timestamp of rendering
-- A `digest` line: the SHA-256 of the template concatenated with the instance `vars.sh` and any extra inputs the liberator passes, such as `ssh`'s fragments
+- A `digest` line: the SHA-256 of the template concatenated with the instance `vars.sh` and any extra inputs the liberator passes, such as `ssh`'s fragments (sorted by path, each with its file name as well as its content)
 - An `output` line: the SHA-256 of the file as molt wrote it
 
 The marker lets `molt doctor` and liberator `_check` functions distinguish rendered files from manually-created ones, and the digest lets them tell whether the rendered file still matches what it was rendered from. The output hash lets the next render tell a hand edit from molt's own work: a file still as molt wrote it is replaced without a backup, and any other is backed up first. An existing symlink at the target is removed, never backed up.
