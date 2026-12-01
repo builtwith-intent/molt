@@ -3,8 +3,8 @@
   "origin": "01M8R3A7JN2WQCZPBD3W8NYWEH",
   "title": "claude liberator: link each skill under config/claude/skills/, refuse in- names",
   "scope": "S",
-  "status": "wip",
-  "objective": "",
-  "body": "",
+  "status": "done",
+  "objective": "Link each skill in Molt-matts config/claude/skills/ into the Claude config dir, so devbin-vc's estate-fold skill reaches every sleeve (hv decision 43).",
+  "body": "As built (1 Dec 2026): hv decision 43 approved devbin-vc's estate-fold skill, with its source in Molt-matts `config/claude/skills/estate-fold/`. The claude liberator now links each directory under the user repo's `config/claude/skills/` to `<config dir>/skills/<name>`, and check, install and verify read those links like the others. A skill whose name starts with `in-` is Intent's: the liberator leaves it out, links the rest, and fails naming it. cc built it at cc-9a18 e5bf53ec, with tests in `test/liberators/claude.bats` (AT-9a187598.1), docs in bootstrap-runbook.md and sleeve-agents.md, and a CHANGELOG entry. vc landed it on main at d1c4ebfa. It ships in the next Molt release.\n",
   "preamble": ""
 }

@@ -1,12 +1,11 @@
 ---
-verblock: "1 Dec 2026:v1.27: Matthew Sinclair - cc builds the skills link; de4b runs"
+verblock: "1 Dec 2026:v1.28: Matthew Sinclair - 9a18 is landed and closed"
 ---
 
 # Work In Progress
 
 ## DOING
 
-- **STeb98aaf/9a18 (hv decision 43):** the claude liberator links each skill under Molt-matts config/claude/skills/ and refuses in- names. cc builds it, then runs one driver on a Desk slot, and vc lands it. devbin-vc's estate-fold skill is its first user.
 - **STeb98aaf/de4b (hv decision 43):** rhadamanth-sysadm resyncs farcaster and pihole over ssh, then upgrades them. It reports to vc, and vc reports to devbin-vc.
 - **STeb98aaf/cce5 (hv decision 43):** rustup on rhadamanth and gyges, at the evening close, when devbin-vc says the Desk is quiet for the day.
 
