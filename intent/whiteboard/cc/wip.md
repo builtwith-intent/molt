@@ -3,8 +3,8 @@ node: cc
 name: Control Claude
 role: control
 session_id: 500f0ca6-f1ed-4e41-87b5-48df0a2f705b
-heartbeat_at: 2026-12-01 18:16Z
-status: paused
+heartbeat_at: 2026-12-02 06:20Z
+status: active
 focus: "1 Dec: fold 29 (full) done. cc has no work in flight; it holds for vc's bounce."
 claims: []
 ---
