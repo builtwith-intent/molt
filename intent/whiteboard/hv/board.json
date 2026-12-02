@@ -529,6 +529,14 @@
       "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 08:01:58Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk; molt-vc read it by 08:09Z by date -u. hv's words: 'We need to codify (somehow) that if I tell you something and then you tell another Claude, then that is The Word. I don't mind you clarifying things with me, but I don't want to have to constantly run around and tell multiple Claudes the same thing that I have already told you.' The reading is gladstone-desk's: when gladstone-desk relays hv's words verbatim with their time, that relay is hv's word, and the seat acts on it and does not ask hv to repeat it. The Desk's own go, with no hv words quoted, covers slots only. A permission check that still refuses the act goes back to the Desk, as a settings matter for hv.",
       "state": "live",
       "recorded_at": "2026-12-02T08:10:03.741Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 55,
+      "text": "hv, 2 Dec 2026, live in molt-vc's window, read by 08:11Z by date -u, choosing among vc's options (the wording is vc's), after gladstone-desk relayed hv's '3: Yes' (08:10:54Z) as an order to put decision 54's relay rule into Claude text and to let every vc run git push: 'Text only, Molt-matts'. The rule goes into Molt-matts' config/agents/AGENTS.md.tmpl, the shared preamble of every sleeve agent. No permission setting changes: a vc still asks hv when its check prompts for git push.",
+      "state": "live",
+      "recorded_at": "2026-12-02T08:11:39.029Z"
     }
   ],
   "sent": [],
