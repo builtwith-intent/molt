@@ -1,0 +1,15 @@
+{
+  "id": "01M8V38MSHNSXEFZGG3DY8P9AP",
+  "ts": "2026-12-02T10:02:08.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 10:01:43Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 10:02Z by date -u. hv's words: 'Option B paths: yes'. Decision 56 now also covers intent/.canon/ and intent/st/, the records that Intent's own verbs write (the wording is gladstone-desk's). molt-vc may push a commit that touches only intent/whiteboard/, intent/.canon/ and intent/st/, after a clean scan for client names. Code, config and other paths, intent/issues/ and intent/wip.md among them, still need hv's word."
+  }
+}
