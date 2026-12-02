@@ -60,7 +60,7 @@ Commands:
   status      Show current sleeve state and liberator status
   list        List liberators with enabled/disabled/installed status
   agent list  List this sleeve's agents: name, role, enabled, state, home
-  agent roles List the roles this sleeve declares, one a line
+  agent roles List the roles this sleeve declares, one a line, a disabled one marked
   agent start <role> [-- <claude args>]
                         Start the agent in its home, as
                         claude start --name <its name>
