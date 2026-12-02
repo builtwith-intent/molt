@@ -537,6 +537,14 @@
       "text": "hv, 2 Dec 2026, live in molt-vc's window, read by 08:11Z by date -u, choosing among vc's options (the wording is vc's), after gladstone-desk relayed hv's '3: Yes' (08:10:54Z) as an order to put decision 54's relay rule into Claude text and to let every vc run git push: 'Text only, Molt-matts'. The rule goes into Molt-matts' config/agents/AGENTS.md.tmpl, the shared preamble of every sleeve agent. No permission setting changes: a vc still asks hv when its check prompts for git push.",
       "state": "live",
       "recorded_at": "2026-12-02T08:11:39.029Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 56,
+      "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 09:08:57Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 09:09Z by date -u. hv's words: '2: B'. The option's wording is gladstone-desk's: 'Extend decision 381 to every vc. Each vc may push commits that touch only its own board and those events (intent/whiteboard/ and the canon events the whiteboard verbs write), after a clean scan for client names, with no word from you. A commit that touches any other path still needs your word. A project's stricter rule still stands, eg Gtools decision 73.' For Molt: molt-vc may push a commit that touches only intent/whiteboard/ and the canon events the wb verbs write, after a clean scan for client names. Every other push still needs hv's word. A refused permission check goes to the Desk.",
+      "state": "live",
+      "recorded_at": "2026-12-02T09:09:34.782Z"
     }
   ],
   "sent": [],
