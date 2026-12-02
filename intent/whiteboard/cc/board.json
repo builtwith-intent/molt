@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "500f0ca6-f1ed-4e41-87b5-48df0a2f705b",
-    "heartbeat_at": "2026-12-02T11:59:30.264Z",
+    "heartbeat_at": "2026-12-02T20:36:02.727Z",
     "status": "active",
-    "focus": "2 Dec: fold 33 bounced. cc has no work in flight; it holds idle for vc's word.",
+    "focus": "2 Dec: fold 35 (quick). cc has no work in flight; it holds until the bounce.",
     "claims": [],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
