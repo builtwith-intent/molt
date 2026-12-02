@@ -1,0 +1,15 @@
+{
+  "id": "01M8VZME0M8GBDKXE7PQAS66A2",
+  "ts": "2026-12-02T18:17:54.964Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 18:17:00Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 18:17Z by date -u. hv's words, choosing among options worded by vc and the Desk: 'Fix 6, cut, rewrite (Rec.)', 'Accept all (Recommended)' and 'Push and widen B (Rec.)'. cc and dc fix issues I80234a7, I72129b3, Iafd9db1, Ic5a6d21, I3589a97 and I0e46510 in worktrees. One booked test run follows, after the devbin 0.1.39 cut. The 1.5.3 cut, then the ST46aca38 history rewrite and force-push, each need hv's GO at the time, through the Desk. STeb98aaf/013f waits until hv is next at gyges. Each vc may push any seat's board-only commits after a clean client-name scan, with no new word from hv (this widens decisions 56 and 57)."
+  }
+}

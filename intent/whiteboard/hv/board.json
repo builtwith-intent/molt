@@ -561,6 +561,15 @@
       "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 11:50:19Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 11:59Z by date -u. hv's words: '1: A go now', '2: Yes, remove them'. The options' wording is vc's. STeb98aaf/4b1b: kovacs-sysadm found no keyfile on kovacs, so nothing was removed. STeb98aaf/b91c: rhadamanth-sysadm removed ~/.config/claude.molt-backup.20261023095216 and the 3 named files, and kept settings.json.molt-backup.20261125214057, backups/ and memory-backups/. gyges had none on the list. On hv's word in each sysadm's window: kovacs removed its 6 other Molt backups; gyges moved 16 older Molt backups to ~/.Trash. Both packages are done.",
       "state": "live",
       "recorded_at": "2026-12-02T11:59:32.410Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 59,
+      "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 18:17:00Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 18:17Z by date -u. hv's words, choosing among options worded by vc and the Desk: 'Fix 6, cut, rewrite (Rec.)', 'Accept all (Recommended)' and 'Push and widen B (Rec.)'. cc and dc fix issues I80234a7, I72129b3, Iafd9db1, Ic5a6d21, I3589a97 and I0e46510 in worktrees. One booked test run follows, after the devbin 0.1.39 cut. The 1.5.3 cut, then the ST46aca38 history rewrite and force-push, each need hv's GO at the time, through the Desk. STeb98aaf/013f waits until hv is next at gyges. Each vc may push any seat's board-only commits after a clean client-name scan, with no new word from hv (this widens decisions 56 and 57).",
+      "state": "live",
+      "recorded_at": "2026-12-02T18:17:54.964Z",
+      "edited_at": "2026-12-02T18:18:05.207Z"
     }
   ],
   "sent": [],
