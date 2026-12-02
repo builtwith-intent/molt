@@ -697,6 +697,26 @@ EOF
     refute_output_contains "Linked:"
 }
 
+# molt_link made its own backup name from the second, so a second backup of one
+# path in the same second went over the first with no message. It now asks
+# _molt_backup_path, which adds a suffix when the name is taken (issue
+# I72129b3). The stub date holds the clock on one second.
+@test "molt_link keeps both backups of one path made in the same second (issue I72129b3)" {
+    load_molt_libs
+    local d="$BATS_TEST_TMPDIR/samesecond"
+    mkdir -p "$d"
+    : > "$d/source"
+    date() { echo 20260101000000; }
+    echo first > "$d/target"
+    molt_link "$d/source" "$d/target"
+    rm "$d/target"
+    echo second > "$d/target"
+    molt_link "$d/source" "$d/target"
+    unset -f date
+    [ "$(cat "$d"/target.molt-backup.* | sort | tr '\n' ' ')" = "first second " ] \
+        || fail "the backups hold: $(cat "$d"/target.molt-backup.*)"
+}
+
 # Under bash 4.1 and later, ((failed++)) from 0 returned 1 and set -e ended
 # resleeve at the first failure, unreported. bash 3.2, CI's, carried on.
 # The failure line says how many of how many ran, and names them.

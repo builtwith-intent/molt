@@ -79,6 +79,22 @@ EOF
         || fail "the key's comment was: $(cat "$SSH_ROOT/keygen-comment")"
 }
 
+# ssh_install did not check ssh-keygen's exit, so a failed keygen still said
+# "New SSH key generated" and went on (issue Iafd9db1).
+@test "ssh_install fails, and says so, when ssh-keygen fails (issue Iafd9db1)" {
+    _ssh_env
+    rm "$HOME/.ssh/id_ed25519" "$SSH_ROOT/repo/instances/$(test_hostname)/ssh/config.d/gyges.conf"
+    mkdir -p "$SSH_ROOT/bin"
+    printf '#!/bin/sh\nexit 1\n' > "$SSH_ROOT/bin/ssh-keygen"
+    chmod +x "$SSH_ROOT/bin/ssh-keygen"
+    export PATH="$SSH_ROOT/bin:$PATH"
+
+    run ssh_install
+    assert_failure
+    assert_output_contains "ssh: ssh-keygen failed"
+    refute_output_contains "New SSH key generated"
+}
+
 # A repo with no ssh config is allowed, and ssh_check passes it, so the install
 # passes it too rather than failing on molt_install_config's "Config not found".
 @test "ssh_install passes a user repo with no ssh config and no config.d fragments, as ssh_check does" {
