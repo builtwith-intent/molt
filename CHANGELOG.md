@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `molt git pull`, `fetch` and `push` add the detected remote only when the command names no remote or refspec. Before, `molt git push origin main` ran `git push origin main origin`, and git refused the second `origin` as a refspec. A bare `molt git push` still pushes to the detected remote (issue I80234a7).
 - `molt_link` names its backup with `_molt_backup_path`, which adds a suffix when the name is taken. Before, a second backup of one path in the same second went over the first, with no message (issue I72129b3).
 - The `ssh` liberator's install fails, and says so, when `ssh-keygen` fails. Before, it said "New SSH key generated" and went on (issue Iafd9db1).
+- The bootstrap refuses a framework checkout or a user repo whose name is not exact-case, and names the path it found. Before, it took a lowercase `molt` as the framework on Linux, where a wrong-case path then failed later (issue I0e46510).
+- `molt help` says that `molt agent roles` marks a disabled role (issue Ic5a6d21).
 
 ## [1.5.2] - 2026-12-02
 
