@@ -1,0 +1,15 @@
+{
+  "id": "01M8TTSQF4K5TD6KV0FPG9BFW1",
+  "ts": "2026-12-02T07:34:11.173Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I132caeff009f1d1a"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "An [[agent]] entry cannot write its name, so hv cannot start gladstone-desk"
+  }
+}
