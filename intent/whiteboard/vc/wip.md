@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-12-02 18:18Z
+heartbeat_at: 2026-12-02 19:46Z
 status: active
-focus: "2 Dec: hv decision 59. cc and dc fix 6 issues; run after devbin's cut; 1.5.3 cut and ST46aca38 rewrite each on hv's GO."
+focus: "2 Dec: 1.5.3 fixes on main at f544c154, green; the cut waits for hv's GO."
 claims: []
 ---
 
