@@ -201,7 +201,7 @@ TOML
     refute_output_contains "role"
 }
 
-@test "molt_agent_manifest_faults names an entry with no role, a role declared twice, a written name and a harness other than claude" {
+@test "molt_agent_manifest_faults names an entry with no role, a role declared twice and a harness other than claude" {
     # AT042 (ST0006 AC005).
     _use_test_repo
     cat >> "$BATS_TEST_TMPDIR/molt-testuser/molt.toml" <<'TOML'
@@ -211,7 +211,6 @@ rol = "sysadm"
 
 [[agent]]
 role = "ops"
-name = "kovacs-ops"
 
 [[agent]]
 role = "ops"
@@ -221,7 +220,6 @@ TOML
     assert_success
     assert_output_contains "an [[agent]] entry has no role"
     assert_output_contains "role ops is declared by more than one [[agent]] entry"
-    assert_output_contains "the ops entry writes a name; an agent is named <hostname>-<role>"
     assert_output_contains "the ops entry names harness codex; claude is the only one"
     # The first ops entry stands; the second gives no second agent of that name.
     local host
@@ -229,4 +227,65 @@ TOML
     run molt_agents
     assert_success
     [ "$output" = "$(printf '%s\t%s\t%s\t%s' "$host-ops" ops true claude)" ]
+}
+
+@test "an [[agent]] entry may write its name, ending in -<role>, and molt agent reaches it by that name or by its role" {
+    _use_test_repo
+    cat >> "$BATS_TEST_TMPDIR/molt-testuser/molt.toml" <<'TOML'
+
+[[agent]]
+role = "sysadm"
+
+[[agent]]
+role = "desk"
+name = "gladstone-desk"
+TOML
+    local host agents
+    host="$(test_hostname)"
+    run molt_agent_manifest_faults
+    assert_success
+    [ -z "$output" ]
+    agents="$(molt_agents)"
+    [ "$agents" = "$(printf '%s\t%s\t%s\t%s\n' "$host-sysadm" sysadm true claude gladstone-desk desk true claude)" ]
+    run molt_agent_named gladstone-desk "$agents"
+    assert_success
+    [ "$output" = "$(printf '%s\t%s\t%s\t%s' gladstone-desk desk true claude)" ]
+    run molt_agent_named desk "$agents"
+    assert_success
+    [ "$output" = "$(printf '%s\t%s\t%s\t%s' gladstone-desk desk true claude)" ]
+}
+
+@test "molt_agent_manifest_faults names a written name that breaks the rule, and a name two entries give, and neither gives an agent" {
+    _use_test_repo
+    cat >> "$BATS_TEST_TMPDIR/molt-testuser/molt.toml" <<'TOML'
+
+[[agent]]
+role = "desk"
+name = "x-b-desk"
+
+[[agent]]
+role = "b-desk"
+name = "x-b-desk"
+
+[[agent]]
+role = "ops"
+name = "Gladstone-ops"
+
+[[agent]]
+role = "docs"
+name = "gladstone"
+
+[[agent]]
+role = "sysadm"
+name = "sysadm"
+TOML
+    run molt_agent_manifest_faults
+    assert_success
+    assert_output_contains "the b-desk entry gives the name x-b-desk, which the desk entry gives too"
+    assert_output_contains "the ops entry writes the name \"Gladstone-ops\"; a name is lowercase letters, digits and hyphens, starts with a letter and ends in -ops"
+    assert_output_contains "the docs entry writes the name \"gladstone\"; a name is lowercase letters, digits and hyphens, starts with a letter and ends in -docs"
+    assert_output_contains "the sysadm entry writes the name \"sysadm\"; a name is lowercase letters, digits and hyphens, starts with a letter and ends in -sysadm"
+    run molt_agents
+    assert_success
+    [ "$output" = "$(printf '%s\t%s\t%s\t%s' x-b-desk desk true claude)" ]
 }

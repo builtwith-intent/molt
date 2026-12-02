@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- An `[[agent]]` entry may write its own `name`, eg `gladstone-desk`. The name has only lowercase letters, digits and hyphens, starts with a letter, and ends in `-<role>`, so the role still shows in it. An entry with no `name` keeps `<hostname>-<role>`, so no sleeve changes. `molt agent` reaches the agent by its name or by its role. A written name that breaks the rule, and a name that two entries give, are faults, and neither entry gives an agent. A written name is no longer a fault. The guide adds the `desk` role, which holds the Desk
+
 ## [1.5.1] - 2026-12-01
 
 ### Added

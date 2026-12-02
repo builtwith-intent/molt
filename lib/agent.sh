@@ -4,38 +4,62 @@
 # and `roles|start|home` (ST0007).
 #
 # A sleeve agent is a local agent, Claude Code for now, that does
-# machine-oriented work on one host as the user. Its name is derived, never
-# written: <hostname>-<role>, so the convention cannot be mistyped. Its home is
+# machine-oriented work on one host as the user. Its name is <hostname>-<role>,
+# or the name its entry writes, which ends in -<role> (eg gladstone-desk), so
+# the role always shows in the name. Its home is
 # its config and its working directory at once, rendered from the user repo's
 # config/agents/roles/<role>/ by the agents liberator.
 
 # --- The manifest ---
 
-# The [[agent]] entries in this sleeve's molt.toml, one
-# "name<TAB>role<TAB>enabled<TAB>harness" line each, in manifest order. enabled
-# defaults to true and harness to claude. An entry with no role, or one whose
-# role an earlier entry declared, is left out: molt_agent_manifest_faults names
-# it. Prints nothing when the sleeve has no manifest.
+# Reads the [[agent]] entries on stdin, as _molt_table_entries prints them, for
+# the host $1, and prints a line for each, in manifest order: "agent<TAB>name<TAB>
+# role<TAB>enabled<TAB>harness" for an entry that gives an agent, and
+# "fault<TAB><why>" for each thing wrong with an entry. enabled defaults to true
+# and harness to claude. The name is the one the entry writes, or else
+# <hostname>-<role>. An entry gives no agent when it has no role, declares a
+# role an earlier entry declared, writes a name that breaks the rule, or gives
+# a name an earlier entry gave. A written name is lowercase letters, digits and
+# hyphens, starts with a letter, and ends in -<role>, so the role still shows.
+_molt_agent_entries() {
+  awk -F'\t' -v host="$1" '
+    $2 == "role" { cur = ++n; role[n] = $1; enabled[n] = "true"; harness[n] = "claude"; next }
+    $2 == "name" { name[cur] = $3; written[cur] = 1 }
+    $2 == "enabled" { enabled[cur] = $3 }
+    $2 == "harness" { harness[cur] = $3 }
+    END {
+      for (i = 1; i <= n; i++) {
+        r = role[i]
+        if (r == "") { print "fault\tan [[agent]] entry has no role"; continue }
+        if (harness[i] != "claude") print "fault\tthe " r " entry names harness " harness[i] "; claude is the only one"
+        if (enabled[i] != "true" && enabled[i] != "false") print "fault\tthe " r " entry has enabled = " enabled[i] ", not true or false"
+        if (r in roles) { print "fault\trole " r " is declared by more than one [[agent]] entry"; continue }
+        roles[r] = 1
+        nm = host "-" r
+        if (written[i]) {
+          nm = name[i]
+          if (nm !~ /^[a-z][a-z0-9-]*$/ || length(nm) <= length(r) + 1 || substr(nm, length(nm) - length(r)) != "-" r) {
+            print "fault\tthe " r " entry writes the name \"" nm "\"; a name is lowercase letters, digits and hyphens, starts with a letter and ends in -" r
+            continue
+          }
+        }
+        if (nm in names) { print "fault\tthe " r " entry gives the name " nm ", which the " names[nm] " entry gives too"; continue }
+        names[nm] = r
+        print "agent\t" nm "\t" r "\t" enabled[i] "\t" harness[i]
+      }
+    }'
+}
+
+# The [[agent]] entries in this sleeve's molt.toml that give an agent, one
+# "name<TAB>role<TAB>enabled<TAB>harness" line each, in manifest order, as
+# _molt_agent_entries reads them; molt_agent_manifest_faults names the rest.
+# Prints nothing when the sleeve has no manifest.
 molt_agents() {
   local manifest host
   host="$(molt_hostname)" || return 1
   manifest="$(molt_find_manifest 2>/dev/null)" || return 0
-  _molt_table_entries agent role "$manifest" | awk -F'\t' -v host="$host" '
-    $2 == "role" {
-      skip = ($1 == "" || ($1 in seen))
-      if (!skip) { seen[$1] = 1; order[++n] = $1; enabled[$1] = "true"; harness[$1] = "claude" }
-      next
-    }
-    skip { next }
-    $2 == "enabled" { enabled[$1] = $3 }
-    $2 == "harness" { harness[$1] = $3 }
-    END {
-      for (i = 1; i <= n; i++) {
-        r = order[i]
-        print host "-" r "\t" r "\t" enabled[r] "\t" harness[r]
-      }
-    }
-  '
+  _molt_table_entries agent role "$manifest" | _molt_agent_entries "$host" |
+    awk -F'\t' '$1 == "agent" { print $2 "\t" $3 "\t" $4 "\t" $5 }'
 }
 
 # The agents this sleeve gives a home, one "name<TAB>role" line each: those
@@ -58,25 +82,17 @@ molt_agent_named() {
     END { if (byname != "") print byname; else if (byrole != "") print byrole; exit (byname == "" && byrole == "") }'
 }
 
-# Names, a line each, what is wrong with this sleeve's [[agent]] entries: an
-# entry with no role; a role two entries declare, which would give two agents
-# one name; a name written in, which is derived and never written; a harness
-# other than claude; and enabled other than true or false.
+# Names, a line each, what is wrong with this sleeve's [[agent]] entries, as
+# _molt_agent_entries finds it: an entry with no role; a role two entries
+# declare; a written name that breaks the rule; a name two entries give; a
+# harness other than claude; and enabled other than true or false. A host with
+# no name derives no name, so only the written names are compared then.
 molt_agent_manifest_faults() {
-  local manifest
+  local manifest host
   manifest="$(molt_find_manifest 2>/dev/null)" || return 0
-  _molt_table_entries agent role "$manifest" | awk -F'\t' '
-    $2 == "role" {
-      if ($1 == "") print "an [[agent]] entry has no role"
-      else if ($1 in seen) print "role " $1 " is declared by more than one [[agent]] entry"
-      seen[$1] = 1
-      next
-    }
-    $1 == "" { next }
-    $2 == "name" { print "the " $1 " entry writes a name; an agent is named <hostname>-<role>" }
-    $2 == "harness" && $3 != "claude" { print "the " $1 " entry names harness " $3 "; claude is the only one" }
-    $2 == "enabled" && $3 != "true" && $3 != "false" { print "the " $1 " entry has enabled = " $3 ", not true or false" }
-  '
+  host="$(molt_hostname 2>/dev/null)" || host=""
+  _molt_table_entries agent role "$manifest" | _molt_agent_entries "$host" |
+    awk -F'\t' '$1 == "fault" { print $2 }'
 }
 
 # --- The agents root ---
@@ -787,7 +803,7 @@ _agent_usage() {
   echo "       molt agent start <role> [-- <claude args>]"
   echo "       molt agent home <role>"
   echo "       molt agent config <role>"
-  echo "An agent is named by its role on this sleeve, or by its name, <hostname>-<role>."
+  echo "An agent is named by its role on this sleeve, or by its name: <hostname>-<role>, or the name its entry writes."
 }
 
 # This sleeve's agents, as molt_agents prints them. Fails, saying why, when the

@@ -6,12 +6,12 @@ Without a home, an agent like this runs from `$HOME`. There it has no instructio
 
 ## Sleeve, project and estate agents
 
-|            | Sleeve agent                                               | Project agent                       | Estate agent                                                                                                                                          |
-| ---------- | ---------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Works on   | one machine                                                | one project                         | one Gtools estate                                                                                                                                     |
-| Runs in    | its home, `$MOLT_AGT_DIR/<hostname>-<role>/`               | the project's working tree          | the estate's content root, the directory Gtools registers as `GTOOLS_ESTATE` and deploys the estate's `.claude/` into, eg `~/Dropbox/Sinclair-Shared` |
-| Named      | `<hostname>-<role>`, eg `kovacs-sysadm`                    | `<project>-<moniker>`, eg `molt-vc` | `<estate>-estate`, eg `sinclair-estate`                                                                                                               |
-| Bounded by | its role contract and permission profile, rendered by Molt | the project and Intent              | the Gtools consulting contract and the estate's pinned `settings.json`, deployed by Gtools                                                            |
+|            | Sleeve agent                                                          | Project agent                       | Estate agent                                                                                                                                          |
+| ---------- | --------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Works on   | one machine                                                           | one project                         | one Gtools estate                                                                                                                                     |
+| Runs in    | its home, `$MOLT_AGT_DIR/<name>/`                                     | the project's working tree          | the estate's content root, the directory Gtools registers as `GTOOLS_ESTATE` and deploys the estate's `.claude/` into, eg `~/Dropbox/Sinclair-Shared` |
+| Named      | `<hostname>-<role>`, eg `kovacs-sysadm`, or the name its entry writes | `<project>-<moniker>`, eg `molt-vc` | `<estate>-estate`, eg `sinclair-estate`                                                                                                               |
+| Bounded by | its role contract and permission profile, rendered by Molt            | the project and Intent              | the Gtools consulting contract and the estate's pinned `settings.json`, deployed by Gtools                                                            |
 
 This guide is about sleeve agents. A project agent is a session run inside an Intent project, which already gives it instructions, permissions and memory, and an estate agent is a session run in a Gtools estate, which Gtools provisions, so Molt manages neither.
 
@@ -19,7 +19,7 @@ This guide is about sleeve agents. A project agent is a session run inside an In
 
 ### Sleeve agents
 
-A sleeve agent is always named `<hostname>-<role>`: `rhadamanth-sysadm`, `kovacs-ops`, `gyges-docs`. The hostname is the sleeve's short hostname, the name of its `instances/<hostname>/` directory, and the role is one of the roles below. You never write the name: Molt derives it from the `[[agent]]` entry, so it cannot be mistyped.
+A sleeve agent is named `<hostname>-<role>`: `rhadamanth-sysadm`, `kovacs-ops`, `gyges-docs`. The hostname is the sleeve's short hostname, the name of its `instances/<hostname>/` directory, and the role is one of the roles below. Molt derives the name from the `[[agent]]` entry, so you do not write it. An entry may write its own name instead, eg `gladstone-desk`. A written name has only lowercase letters, digits and hyphens, starts with a letter, and ends in `-<role>`, so the role always shows in the name. `molt agent` reaches an agent by its name or by its role.
 
 ### Project agents
 
@@ -33,20 +33,21 @@ An estate agent is named `<estate>-estate`: `sinclair-estate`, `geodica-estate`.
 
 A role is a directory under your config repo's `config/agents/roles/`, so the set is yours to define. The convention is these roles, the same on every sleeve:
 
-| Role     | For                          | Sandbox                     |
-| -------- | ---------------------------- | --------------------------- |
-| `sysadm` | system administration        | off: it cannot be sandboxed |
-| `ops`    | operations and monitoring    | on, escape hatches closed   |
-| `docs`   | documentation of the machine | on, escape hatches closed   |
+| Role     | For                                          | Sandbox                     |
+| -------- | -------------------------------------------- | --------------------------- |
+| `sysadm` | system administration                        | off: it cannot be sandboxed |
+| `ops`    | operations and monitoring                    | on, escape hatches closed   |
+| `docs`   | documentation of the machine                 | on, escape hatches closed   |
+| `desk`   | the Desk: estate control of the host's slots | off, as for `sysadm`        |
 
-`sysadm` may change the machine, which is why it cannot run sandboxed. `ops` observes and diagnoses, and writes only inside its home. In `ops` and `docs` the sandbox's escape hatches are closed, as [Fence and wall](#fence-and-wall) explains. Every agent's work goes in its home's `work/` directory, while its session starts in the home itself (see [Starting an agent](#starting-an-agent)). What each role may and may not touch is set out in its contract, `config/agents/roles/<role>/AGENTS.md.tmpl`, and its permission profile beside it. What every sleeve agent shares, such as its home, how to start in it and what to do when started, is in one preamble, `config/agents/AGENTS.md.tmpl`.
+`sysadm` may change the machine, which is why it cannot run sandboxed. `ops` observes and diagnoses, and writes only inside its home. `desk` holds the Desk: it runs the estate's slots and its fold cycle, and drives herdr and the estate's sockets, which the macOS sandbox blocks, so it runs unsandboxed. In `ops` and `docs` the sandbox's escape hatches are closed, as [Fence and wall](#fence-and-wall) explains. Every agent's work goes in its home's `work/` directory, while its session starts in the home itself (see [Starting an agent](#starting-an-agent)). What each role may and may not touch is set out in its contract, `config/agents/roles/<role>/AGENTS.md.tmpl`, and its permission profile beside it. What every sleeve agent shares, such as its home, how to start in it and what to do when started, is in one preamble, `config/agents/AGENTS.md.tmpl`.
 
 ## The layers
 
 | Layer         | Where                                             | Owned by       | Holds                                                                                                                                                           |
 | ------------- | ------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Role source   | your config repo's `config/agents/`               | you, in git    | the shared preamble `AGENTS.md.tmpl`, and for each role the contract `roles/<role>/AGENTS.md.tmpl` and the permission profile `roles/<role>/settings.json.tmpl` |
-| Agent home    | `$MOLT_AGT_DIR/<hostname>-<role>/`                | Molt, rendered | `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `memory/`, `work/`                                                                                           |
+| Agent home    | `$MOLT_AGT_DIR/<name>/`                           | Molt, rendered | `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `memory/`, `work/`                                                                                           |
 | Harness state | `$XDG_CONFIG_HOME/claude`, as `CLAUDE_CONFIG_DIR` | Claude Code    | credentials, transcripts, plugins and user settings: one per machine, shared by every session                                                                   |
 
 The agent home is both the agent's config and the directory it runs in. A session applies the home's settings only when it starts in the home, as [Starting an agent](#starting-an-agent) explains. The home's settings set `autoMemoryDirectory` to `<home>/memory`, so the agent's memory lives in its home rather than in the harness state, where Claude Code keys auto memory by git repository, or by the project root outside one.
@@ -86,11 +87,12 @@ role = "docs"
 enabled = false
 ```
 
-| Key       | Required | Default    | Meaning                                                                   |
-| --------- | -------- | ---------- | ------------------------------------------------------------------------- |
-| `role`    | yes      |            | a role your config repo defines: a directory under `config/agents/roles/` |
-| `enabled` | no       | `true`     | `false` declares the agent without rendering its home                     |
-| `harness` | no       | `"claude"` | the only value Molt accepts                                               |
+| Key       | Required | Default             | Meaning                                                                                                 |
+| --------- | -------- | ------------------- | ------------------------------------------------------------------------------------------------------- |
+| `role`    | yes      |                     | a role your config repo defines: a directory under `config/agents/roles/`                               |
+| `name`    | no       | `<hostname>-<role>` | the agent's name: lowercase letters, digits and hyphens, starting with a letter and ending in `-<role>` |
+| `enabled` | no       | `true`              | `false` declares the agent without rendering its home                                                   |
+| `harness` | no       | `"claude"`          | the only value Molt accepts                                                                             |
 
 The `[[agent]]` entries render nothing without the `[[liberator]]` entry for `agents`, though `molt agent list` reads them either way.
 
@@ -111,12 +113,12 @@ On `molt resleeve` and `molt upgrade`, the `agents` liberator renders each enabl
 
 Templates go through Molt's usual renderer (see [Template System](templates.md)), so only `MOLT_*` variables are substituted and any other `$VAR` is left as written. Besides the sleeve's own instance variables, an agent's templates can use:
 
-| Variable          | Value                            |
-| ----------------- | -------------------------------- |
-| `MOLT_HOSTNAME`   | the sleeve's short hostname      |
-| `MOLT_AGENT_NAME` | `<hostname>-<role>`              |
-| `MOLT_AGENT_ROLE` | the role                         |
-| `MOLT_AGENT_HOME` | the home, `$MOLT_AGT_DIR/<name>` |
+| Variable          | Value                                                              |
+| ----------------- | ------------------------------------------------------------------ |
+| `MOLT_HOSTNAME`   | the sleeve's short hostname                                        |
+| `MOLT_AGENT_NAME` | the agent's name, `<hostname>-<role>` or the name its entry writes |
+| `MOLT_AGENT_ROLE` | the role                                                           |
+| `MOLT_AGENT_HOME` | the home, `$MOLT_AGT_DIR/<name>`                                   |
 
 A contract that names a `MOLT_*` variable for its reader, rather than wanting its value, should write the name without the `$`.
 
@@ -194,7 +196,7 @@ Start an agent with `molt agent start`, naming it by its role or its full name:
 molt agent start sysadm
 ```
 
-It changes into the agent's home and replaces itself with Claude Code, run as `claude start --name <hostname>-<role>`. The session takes the agent's name, and its first prompt is the one word `start`: a prompt, not a Claude Code command. What an agent does with it is for its contract to say, and since every agent is started the same way, the place to say it is the preamble, `config/agents/AGENTS.md.tmpl`: eg get its bearings without changing anything, from its memory and the note its last session left in `work/`, say in a few lines who and where it is and what is open, and wait for an instruction, taking any other first prompt as the instruction itself. Arguments after `--` go to `claude` as they are, after `start`:
+It changes into the agent's home and replaces itself with Claude Code, run as `claude start --name <name>`. The session takes the agent's name, and its first prompt is the one word `start`: a prompt, not a Claude Code command. What an agent does with it is for its contract to say, and since every agent is started the same way, the place to say it is the preamble, `config/agents/AGENTS.md.tmpl`: eg get its bearings without changing anything, from its memory and the note its last session left in `work/`, say in a few lines who and where it is and what is open, and wait for an instruction, taking any other first prompt as the instruction itself. Arguments after `--` go to `claude` as they are, after `start`:
 
 ```bash
 molt agent start ops -- --model sonnet
@@ -332,7 +334,7 @@ launch from an agent home: molt agent start <role>
 It blocks a session started in `MOLT_AGT_DIR` but not in an agent home itself the same way. At the agents root it prints `launch from an agent home, not the agents root: molt agent start <role>`. Below a home, such as in its `work/`, it names the agent whose home that is, by the name `molt agent start` takes as well as a role:
 
 ```
-launch from the agent home itself: molt agent start <hostname>-<role>
+launch from the agent home itself: molt agent start <name>
 ```
 
 A session started in an agent home itself passes, as does one started anywhere else, so project agents are unaffected. A directory directly in `MOLT_AGT_DIR` is taken for a home, whether or not an agent is declared there. If the hook has no `CLAUDE_PROJECT_DIR` or no `HOME`, or either is not an absolute path, the script exits 1 with a line that says so, eg `claude-home-guard: the hook has no CLAUDE_PROJECT_DIR, so the launch directory was not checked`, which shows the line and blocks nothing.
@@ -397,7 +399,8 @@ On every sleeve, whether or not it has declared the variable:
 | `agents: <name>: role <role> has no <user repo>/config/agents/roles/<role>/<template>`                                                                                                | the role's directory lacks one of its templates                                                                                                                                                                                    | add the template                                                                                                                                                                                                                                                                   |
 | `agents: molt.toml: an [[agent]] entry has no role`                                                                                                                                   | an entry without its one required key                                                                                                                                                                                              | add the role                                                                                                                                                                                                                                                                       |
 | `agents: molt.toml: role <role> is declared by more than one [[agent]] entry`                                                                                                         | two entries for one role                                                                                                                                                                                                           | keep one                                                                                                                                                                                                                                                                           |
-| `agents: molt.toml: the <role> entry writes a name; an agent is named <hostname>-<role>`                                                                                              | an entry sets the name Molt derives                                                                                                                                                                                                | remove the name                                                                                                                                                                                                                                                                    |
+| `agents: molt.toml: the <role> entry writes the name "<name>"; a name is lowercase letters, digits and hyphens, starts with a letter and ends in -<role>`                             | the written name breaks the naming rule                                                                                                                                                                                            | fix the name, or remove it to take `<hostname>-<role>`                                                                                                                                                                                                                             |
+| `agents: molt.toml: the <role> entry gives the name <name>, which the <other role> entry gives too`                                                                                   | two entries give one name                                                                                                                                                                                                          | change one of the names                                                                                                                                                                                                                                                            |
 | `agents: molt.toml: the <role> entry names harness codex; claude is the only one`                                                                                                     | a harness Molt does not render for                                                                                                                                                                                                 | remove `harness`, or set it to `"claude"`                                                                                                                                                                                                                                          |
 | `agents: molt.toml: the <role> entry has enabled = <value>, not true or false`                                                                                                        | `enabled` is not a boolean                                                                                                                                                                                                         | set it to `true` or `false`                                                                                                                                                                                                                                                        |
 | `agents: managed floor: <drop-in> is missing`, or `is not <floor.json>`                                                                                                               | on a sleeve that takes the [managed floor](#managed-floor), the floor is not installed, or `floor.json` or the drop-in changed since it was                                                                                        | `molt upgrade`, and answer its `sudo` prompt                                                                                                                                                                                                                                       |

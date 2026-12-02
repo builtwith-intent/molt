@@ -63,13 +63,14 @@ Commands:
   agent roles List the roles this sleeve declares, one a line
   agent start <role> [-- <claude args>]
                         Start the agent in its home, as
-                        claude start --name <hostname>-<role>
+                        claude start --name <its name>
   agent home <role>
                         Print the agent's home
   agent config <role>
                         Show an agent's home, its files' state, the settings
                         read for it and its permission rules, by layer
-                        (an agent is named by its role, or <hostname>-<role>)
+                        (an agent is named by its role, or by its name:
+                        <hostname>-<role>, or the name its entry writes)
   git <cmd>    Run a git command across all managed repos
   doctor      System diagnostics and health checks
   test        Run bats test suite (molt test [liberator])

@@ -77,7 +77,7 @@ molt status                # Show sleeve state and liberator status
 molt list                  # List liberators with enabled/installed status
 molt agent list            # List this sleeve's agents: name, role, enabled, state, home
 molt agent roles           # List the roles this sleeve declares, a disabled one marked
-molt agent start <role>    # Start the agent in its home, as claude start --name <hostname>-<role>
+molt agent start <role>    # Start the agent in its home, as claude start --name <its name>
 molt agent home <role>     # Print the agent's home
 molt agent config <role>   # An agent's home, its files' state, and its permission rules by layer
 molt git <cmd>             # Run a git command across all managed repos
