@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `molt git pull`, `fetch` and `push` add the detected remote only when the command names no remote or refspec. Before, `molt git push origin main` ran `git push origin main origin`, and git refused the second `origin` as a refspec. A bare `molt git push` still pushes to the detected remote (issue I80234a7).
+- `molt_link` names its backup with `_molt_backup_path`, which adds a suffix when the name is taken. Before, a second backup of one path in the same second went over the first, with no message (issue I72129b3).
+- The `ssh` liberator's install fails, and says so, when `ssh-keygen` fails. Before, it said "New SSH key generated" and went on (issue Iafd9db1).
+
 ## [1.5.2] - 2026-12-02
 
 ### Changed

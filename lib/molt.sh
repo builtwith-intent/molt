@@ -324,7 +324,7 @@ molt_link() {
   # If target exists and is not a symlink, back it up
   if [[ -e "$target" ]] && [[ ! -L "$target" ]]; then
     local backup
-    backup="${target}.molt-backup.$(date +%Y%m%d%H%M%S)"
+    backup="$(_molt_backup_path "$target")"
     molt_warn "Backing up existing file: $target -> $backup"
     mv "$target" "$backup" || { molt_error "Could not back up $target, so it was not linked"; return 1; }
   fi
@@ -3523,6 +3523,18 @@ _git_detect_remote() {
   return 1
 }
 
+# Succeeds when an argument after the git subcommand ($1) is not an option, eg
+# the remote in `push origin main`. cmd_git then adds no detected remote, which
+# git would read as one more refspec (issue I80234a7).
+_git_has_operand() {
+  shift
+  local arg
+  for arg in "$@"; do
+    [[ "$arg" != -* ]] && return 0
+  done
+  return 1
+}
+
 cmd_git() {
   if [[ $# -eq 0 ]]; then
     echo "Usage: molt git <git-command> [args...]"
@@ -3568,9 +3580,9 @@ cmd_git() {
     fi
 
     echo "--- ${label} (${repo_path}) ---"
-    # For remote-aware commands, auto-detect the remote when needed
-    if [[ " pull fetch push " == *" $git_cmd "* ]]; then
-      local remote
+    # For remote-aware commands, auto-detect the remote when the user named none
+    local remote
+    if [[ " pull fetch push " == *" $git_cmd "* ]] && ! _git_has_operand "$@"; then
       if remote="$(_git_detect_remote "$repo_path")"; then
         if ! git -C "$repo_path" "$@" "$remote"; then
           errors=$((errors + 1))

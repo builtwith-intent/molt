@@ -290,6 +290,44 @@ BASH
     refute_output_contains "does not appear to be a git repository"
 }
 
+# A liberator repo on main whose one remote, origin, is a bare repo. Echoes the
+# bare repo's path.
+create_pushable_liberator() {
+    local lib_repo="$BATS_TEST_TMPDIR/push-repo" bare="$BATS_TEST_TMPDIR/push-remote.git"
+    create_git_repo "$lib_repo"
+    git -C "$lib_repo" branch -M main
+    git init -q --bare "$bare"
+    git -C "$lib_repo" remote add origin "$bare"
+    create_mock_liberator "pushlib" "$lib_repo" "push status"
+    echo "$bare"
+}
+
+# cmd_git added the detected remote after every argument, so `molt git push
+# origin main` ran `git push origin main origin`, and git refused the second
+# origin as a refspec (issue I80234a7).
+@test "cmd_git push with a named remote and branch adds no detected remote (issue I80234a7)" {
+    setup_isolated_molt
+    local bare
+    bare="$(create_pushable_liberator)"
+
+    run cmd_git push origin main
+    refute_output_contains "src refspec origin"
+    [ "$(git -C "$bare" rev-parse main)" = "$(git -C "$BATS_TEST_TMPDIR/push-repo" rev-parse main)" ] \
+        || fail "main did not reach the remote: $output"
+}
+
+@test "a bare cmd_git push still pushes to the detected remote (issue I80234a7)" {
+    setup_isolated_molt
+    local bare
+    bare="$(create_pushable_liberator)"
+    git -C "$BATS_TEST_TMPDIR/push-repo" push -q -u origin main
+    git -c user.name=test -c user.email=test@example.com -C "$BATS_TEST_TMPDIR/push-repo" commit --allow-empty -m "second" -q
+
+    run cmd_git push
+    [ "$(git -C "$bare" rev-parse main)" = "$(git -C "$BATS_TEST_TMPDIR/push-repo" rev-parse main)" ] \
+        || fail "the second commit did not reach the remote: $output"
+}
+
 # ============================================================================
 # GIT_INSTALL CONFIG LINKING TESTS
 # ============================================================================
