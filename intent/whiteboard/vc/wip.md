@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-12-01 18:18Z
-status: paused
-focus: "1 Dec: fold 29 (full) folded; vc holds for devbin-vc's bounce. After it, ask for the 4b1b and b91c GOs."
+heartbeat_at: 2026-12-02 06:20Z
+status: active
+focus: "2 Dec: fold order 32 (quick); vc folds and holds for devbin-vc's bounce."
 claims: []
 ---
 
