@@ -4,9 +4,9 @@
 # 30; STeb98aaf/6e03).
 #
 # The sleeve is Linux, its user repo is the test's, MOLT_TIMESYNCD_DIR is in
-# the test directory, sudo runs the command it is given and logs it, and
-# systemctl is a fake that logs each call, so nothing reaches the host's /etc
-# or its services.
+# the test directory (setup puts it there), sudo runs the command it is given
+# and logs it, and systemctl is a fake that logs each call, so nothing reaches
+# the host's /etc or its services.
 
 load "../test_helper.bash"
 
@@ -16,7 +16,6 @@ load "../test_helper.bash"
 _timesyncd_sleeve() {
     export TEST_USER_REPO="$BATS_TEST_TMPDIR/molt-testuser"
     export INSTANCE="$TEST_USER_REPO/instances/$(test_hostname)"
-    export MOLT_TIMESYNCD_DIR="$BATS_TEST_TMPDIR/timesyncd.conf.d"
     export DROPIN="$MOLT_TIMESYNCD_DIR/molt.conf"
     mkdir -p "$INSTANCE" "$TEST_USER_REPO/config"
     printf '[Time]\nPollIntervalMaxSec=64\n' > "$INSTANCE/timesyncd.conf"
@@ -34,6 +33,11 @@ case "$1" in
 esac
 FAKE
     chmod +x "$BATS_TEST_TMPDIR/bin/systemctl"
+}
+
+@test "timesyncd: setup gives each test a drop-in directory of its own" {
+    # Issue I3589a97: setup left MOLT_TIMESYNCD_DIR at the run-wide value.
+    [[ "$MOLT_TIMESYNCD_DIR" == "$BATS_TEST_TMPDIR"/* ]]
 }
 
 @test "timesyncd: install puts the sleeve's drop-in in place through sudo, restarts systemd-timesyncd, and check then passes" {

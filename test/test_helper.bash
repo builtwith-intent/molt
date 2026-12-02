@@ -113,6 +113,7 @@ molt_test_setup() {
     export MOLT_APPARMOR_STATE_DIR="$BATS_TEST_TMPDIR/apparmor-state"
     export MOLT_APPARMOR_ENABLED_FILE="$BATS_TEST_TMPDIR/apparmor-enabled"
     export MOLT_CLAUDE_MANAGED_DIR="$BATS_TEST_TMPDIR/managed"
+    export MOLT_TIMESYNCD_DIR="$BATS_TEST_TMPDIR/timesyncd.conf.d"
     # A HOME of its own, so no test reads or writes the HOME of whoever runs
     # bats, nor a zsh it starts reads that HOME's .zshenv (issue 0065). A file
     # that sets HOME in its own setup still does, after this.

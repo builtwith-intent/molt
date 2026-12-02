@@ -29,7 +29,7 @@ FAKE
 }
 
 _bootstrap() {
-    env PATH="$FAKES:/bin:/usr/bin" MOLT_PRJ_DIR="$PRJ" MOLT_BOOTSTRAP_TTY="$TTY" "$@"
+    env PATH="$FAKES:/bin:/usr/bin" MOLT_PRJ_DIR="$PRJ" MOLT_CFG_DIR="$BATS_TEST_TMPDIR/cfg" MOLT_BOOTSTRAP_TTY="$TTY" "$@"
 }
 
 @test "a fresh bootstrap clones the framework into exact-case Molt" {
@@ -55,4 +55,27 @@ _bootstrap() {
     assert_failure
     assert_output_contains "no terminal ($TTY) to ask whether to run molt resleeve"
     [ "$(cat "$RUNS")" = "resleeve --dry-run" ]
+}
+
+@test "a wrong-case framework checkout is refused by name, not taken as Molt" {
+    # Issue I0e46510: a lowercase molt worked on the bootstrap and failed later.
+    _bootstrap_env
+    mkdir -p "$PRJ/molt/.git"
+    run _bootstrap bash "$MOLT_ROOT/bin/bootstrap.sh"
+    assert_failure
+    assert_output_contains "$PRJ/molt is not exact-case Molt"
+    [ ! -e "$CLONES" ]
+    [ ! -e "$HOME/.local/bin/molt" ]
+}
+
+@test "a wrong-case user repo is refused by name, not taken as the user's" {
+    # Issue I0e46510: the user repo goes through the same exact-case search.
+    _bootstrap_env
+    local wrong
+    wrong="molt-$(whoami)"
+    mkdir -p "$PRJ/$wrong/.git"
+    run _bootstrap bash "$MOLT_ROOT/bin/bootstrap.sh"
+    assert_failure
+    assert_output_contains "$PRJ/$wrong is not exact-case Molt-$(whoami)"
+    [ ! -e "$CLONES" ]
 }

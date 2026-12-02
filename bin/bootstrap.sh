@@ -115,27 +115,29 @@ clone_or_pull() {
   fi
 }
 
-# Find an existing repo (case-insensitive on macOS) in each directory in turn.
+# Find an existing repo, exact-case, in each directory in turn. Repo names are
+# exact-case, so a wrong-case match is refused by name, never taken: on Linux
+# it would work here and fail later (issue I0e46510). find reads the names on
+# disk, so it tells case apart on a case-insensitive APFS too.
 # Usage: find_existing_repo <name> <dir> [<dir> ...]
-# Prints the match, or <first dir>/<name> and returns 1 when there is none.
+# Prints the match and returns 0. Prints <first dir>/<name> and returns 1 when
+# there is none. Names a wrong-case match on stderr and returns 2.
 find_existing_repo() {
   local name="$1"
   shift
   local dir match
   for dir in "$@"; do
-    # Check exact name first
-    if [[ -d "$dir/$name" ]]; then
-      echo "$dir/$name"
-      return 0
-    fi
-    # Case-insensitive search in this dir
-    match="$(find "$dir" -maxdepth 1 -iname "$name" -type d 2>/dev/null | head -1)"
-    if [[ -n "$match" ]]; then
+    match="$(find "$dir" -mindepth 1 -maxdepth 1 -name "$name" 2>/dev/null | head -1)"
+    if [[ -n "$match" && -d "$match" ]]; then
       echo "$match"
       return 0
     fi
+    match="$(find "$dir" -mindepth 1 -maxdepth 1 -iname "$name" 2>/dev/null | head -1)"
+    if [[ -n "$match" && -d "$match" ]]; then
+      error "$match is not exact-case $name: rename it to $dir/$name, or move it away"
+      return 2
+    fi
   done
-  # Not found — return default path
   echo "$1/$name"
   return 1
 }
@@ -143,11 +145,12 @@ find_existing_repo() {
 echo ""
 info "Setting up molt in $MOLT_PRJ_DIR and your config repo in $MOLT_CFG_DIR"
 
-# Exact-case Molt, the dev tree bin/devbin use dev links (issue 0049).
-molt_dir="$(find_existing_repo "Molt" "$MOLT_PRJ_DIR")" || true
+# Exact-case Molt, the dev tree bin/devbin use dev links (issue 0049). Return 1
+# is no repo yet, so clone; return 2 is a wrong-case one, already named.
+molt_dir="$(find_existing_repo "Molt" "$MOLT_PRJ_DIR")" || [[ $? -eq 1 ]] || exit 1
 # A user repo cloned before MOLT_CFG_DIR existed lives in MOLT_PRJ_DIR; use it
 # where it is rather than cloning a second copy.
-user_dir="$(find_existing_repo "$MOLT_USER_DIR" "$MOLT_CFG_DIR" "$MOLT_PRJ_DIR")" || true
+user_dir="$(find_existing_repo "$MOLT_USER_DIR" "$MOLT_CFG_DIR" "$MOLT_PRJ_DIR")" || [[ $? -eq 1 ]] || exit 1
 
 clone_or_pull "$MOLT_REPO" "$molt_dir"
 clone_or_pull "$MOLT_USER_REPO_FULL" "$user_dir"
