@@ -8,9 +8,10 @@ project:
   # languages:            # elixir, rust, swift, lua, shell -- this is what
   #   - elixir            # activates the built-in gates (design D11)
 
-# The devbin this project expects. Enforced by: devbin doctor. 0.1.19 is the
-# first whose release core reads the candidate's CI itself.
-devbin_version: "^0.1.19"
+# The devbin this project expects. Enforced by: devbin doctor. 0.1.39 is the
+# first whose cut starts its candidate's CI run by dispatch, which tests.yml
+# needs, since no push to a branch starts a run there (Molt hv decision 61).
+devbin_version: "^0.1.39"
 
 # Molt's suite is `bin/molt test`, ShellCheck and then bats over test/ and
 # test/liberators/, which devbin's built-in `test shell` (bats tests) does not
@@ -65,11 +66,12 @@ install:
 
 # The release core: bin/devbin release vX.Y.Z is the whole release, as pplr,
 # cldr and ccusage release (hv, 4 Nov 2026; issue 0087). Its gates run both
-# suites, the candidate's CI on candidate/<tag> includes the macOS job, the
-# object is a GitHub release carrying the CHANGELOG section as its notes, and
-# after: publishes the formula under the cut's one yes. The formula needs no
-# block: source mode, packaging/homebrew/molt.rb and homebrew-molt over ssh
-# are its defaults.
+# suites on the Mac that cuts, and they are the release's macOS leg. It starts
+# the candidate's CI run on candidate/<tag> by dispatch, with no macOS job
+# (devbin 0.1.39). The object is a GitHub release carrying the CHANGELOG
+# section as its notes, and after: publishes the formula under the cut's one
+# yes. The formula needs no block: source mode, packaging/homebrew/molt.rb and
+# homebrew-molt over ssh are its defaults.
 release:
   repo: matthewsinclair/molt
   remotes:
