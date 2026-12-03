@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 11:28Z
+heartbeat_at: 2026-12-03 11:54Z
 status: active
-focus: "3 Dec: main is pushed at 1b0d54cb (hv decision 69). cc plans 9281, plan only (decision 70). vc reads the plan and puts it to hv with e01d; hv sets the release from its size."
+focus: "3 Dec: cc builds 9281, the Molt half (hv decision 71). The cut, the Molt-matts pushes and the upgrades each wait for hv's word. e01d waits for hv."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- cc plans ST29c4320/9281 (A) on hv decision 69, from ~/Devel/scratch/molt-vc/20261203/floor-a-brief.md. vc reads the plan, then puts it to hv with e01d (todo 71).
+- cc builds ST29c4320/9281 (A), the Molt half, on hv decision 71. vc reads the branch and lands it. It ships with the next release that has another reason. The plan is ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md. (edited)
 
 ## TODO
 
-- ST29c4320/e01d: the sandbox-on sizing is written (L; no-sandbox recommended) in ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md, and the Desk has the pointer. Put it to hv with A, then mark e01d done. (edited)
+- ST29c4320/e01d: hv asked on 3 Dec what the sandbox sizing is and who asked for it. The Desk asked (its message of 06:33:04Z), not hv. vc answered in its window. Wait for hv's word: keep it for later, or cancel e01d. The sizing is ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md. (edited)
 
 ## Holds
 

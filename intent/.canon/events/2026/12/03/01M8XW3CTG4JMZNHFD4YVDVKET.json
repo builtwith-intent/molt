@@ -1,0 +1,16 @@
+{
+  "id": "01M8XW3CTG4JMZNHFD4YVDVKET",
+  "ts": "2026-12-03T11:54:39.824Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 28,
+    "text": "cc builds ST29c4320/9281 (A), the Molt half, on hv decision 71. vc reads the branch and lands it. It ships with the next release that has another reason. The plan is ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md."
+  }
+}

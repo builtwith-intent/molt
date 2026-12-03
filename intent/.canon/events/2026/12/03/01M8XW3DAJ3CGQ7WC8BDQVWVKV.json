@@ -1,0 +1,16 @@
+{
+  "id": "01M8XW3DAJ3CGQ7WC8BDQVWVKV",
+  "ts": "2026-12-03T11:54:40.338Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 71,
+    "text": "ST29c4320/e01d: hv asked on 3 Dec what the sandbox sizing is and who asked for it. The Desk asked (its message of 06:33:04Z), not hv. vc answered in its window. Wait for hv's word: keep it for later, or cancel e01d. The sizing is ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md."
+  }
+}
