@@ -845,7 +845,7 @@ _claude_relocate() {
 }
 
 # Says that CLAUDE_CONFIG_DIR was not handed over and, unless $1 is "changed",
-# that nothing else was changed either: a refusal before anything was written.
+# that Claude Code's state was not changed: a refusal before any of it was.
 # The env liberator still runs after this one, and claude_env_pairs then gives
 # it what env.sh already publishes, so env.sh and the GUI file may be rewritten
 # in the same run, with the old value or none (ac, 24 Oct, C11).
@@ -854,7 +854,7 @@ _claude_unpublished() {
   if [[ "${1:-}" == "changed" ]]; then
     molt_error "claude: CLAUDE_CONFIG_DIR was not handed over: $kept"
   else
-    molt_error "claude: CLAUDE_CONFIG_DIR was not handed over: $kept, and nothing else was changed"
+    molt_error "claude: CLAUDE_CONFIG_DIR was not handed over: $kept, and Claude Code's state was not changed"
   fi
 }
 

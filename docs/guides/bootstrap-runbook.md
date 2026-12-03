@@ -289,6 +289,10 @@ Claude Code configuration. [Sleeve Agents](sleeve-agents.md) describes how the l
 
 - `Molt-{user}/config/claude/attribution.json` is written into the `attribution` key of the same `settings.json`, the same way: it sets the trailer Claude Code adds to commits and pull requests, and `sessionUrl`. No other key is touched. `includeCoAuthoredBy` is not written: the `attribution` object supersedes it.
 
+### Claude managed floor [agnostic]
+
+- `Molt-{user}/config/claude/floor.json` lists the `Read()` denies that bind every Claude Code session on the sleeve. The liberator copies it, unchanged, to `managed-settings.d/molt-floor.json` in Claude Code's managed-settings dir, through sudo, so `molt resleeve` can stop for a password there. A config repo with no `floor.json` has no floor. [Sleeve Agents](sleeve-agents.md#managed-floor) describes it.
+
 ---
 
 ## Config Summary
@@ -314,6 +318,7 @@ Claude Code configuration. [Sleeve Agents](sleeve-agents.md) describes how the l
 | claude/skills/<name>/         | <config dir>/skills/<name>, except an `in-` name  | linked   |
 | claude/statusline.json        | <config dir>/settings.json, its `statusLine` key  | written  |
 | claude/attribution.json       | <config dir>/settings.json, its `attribution` key | written  |
+| claude/floor.json             | <managed dir>/managed-settings.d/molt-floor.json  | copied   |
 | ccstatusline/settings.json    | ~/.config/ccstatusline/settings.json              | linked   |
 | ccstatusline/package.json     | ~/.local/share/molt/ccstatusline/package.json     | copied   |
 

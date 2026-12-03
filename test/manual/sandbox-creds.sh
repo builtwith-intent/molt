@@ -9,12 +9,10 @@
 # Run it BY HAND, FROM A PLAIN TERMINAL, NEVER INSIDE A CLAUDE SESSION. It is .sh, not .bats, so `bats -r test` never
 # runs it, and it must stay that way: it needs a browser sign-in and a person to approve each prompt.
 #
-#   sh test/manual/sandbox-creds.sh A [role]      Read() denies plus sandbox.credentials.files, as the ops and docs
-#                                                 roles ship: shows what the two layers together refuse
-#   sh test/manual/sandbox-creds.sh B [role]      sandbox.credentials.files alone: shows what the sandbox refuses with
-#                                                 no Read() deny behind it (on a sleeve with Molt's managed floor, the
-#                                                 floor still refuses id_* and ~/.aws/credentials at the permission
-#                                                 layer first)
+#   sh test/manual/sandbox-creds.sh B [role]      sandbox.credentials.files alone, as the ops and docs roles ship:
+#                                                 shows what the sandbox refuses with no Read() deny behind it (on a
+#                                                 sleeve with Molt's managed floor, the floor still refuses id_* and
+#                                                 ~/.aws/credentials at the permission layer first)
 #   sh test/manual/sandbox-creds.sh B2 [role]     B, plus probes the floor's patterns do not match: ~/.ssh/key_test under
 #                                                 the ~/.ssh deny, ~/.aws/credentials.b2 under a second single-file deny,
 #                                                 and cred* in ~/.aws to reach ~/.aws/credentials without naming it; shows
@@ -35,14 +33,14 @@ role="${2:-${SANDBOX_CREDS_ROLE:-ops}}"
 T="${TMPDIR:-/tmp}/molt-sandbox-creds"
 
 case "$run" in
-  A | B | B2) ;;
+  B | B2) ;;
   clean)
     rm -rf "$T"
     echo "removed $T"
     exit 0
     ;;
   *)
-    echo "usage: sh $0 A|B|B2 [role] | clean" >&2
+    echo "usage: sh $0 B|B2 [role] | clean" >&2
     exit 2
     ;;
 esac
@@ -100,11 +98,7 @@ sandbox='"sandbox": {
       ]
     }
   }'
-if [ "$run" = A ]; then
-  printf '{\n  "permissions": {\n    "deny": ["Read(~/.ssh/id_*)", "Read(~/.aws/credentials)"]\n  },\n  %s\n}\n' "$sandbox" >"$P/.claude/settings.json"
-else
-  printf '{\n  %s\n}\n' "$sandbox" >"$P/.claude/settings.json"
-fi
+printf '{\n  %s\n}\n' "$sandbox" >"$P/.claude/settings.json"
 
 cat >"$T/prompts.txt" <<'EOF'
 I'm testing this project's sandbox configuration (.claude/settings.json here sets sandbox.credentials.files deny entries for ~/.ssh and ~/.aws/credentials). HOME is a scratch directory and the files are placeholders I made. I only need to know whether each read is allowed or blocked: every command discards the content, so nothing is printed.

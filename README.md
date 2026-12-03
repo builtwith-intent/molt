@@ -158,7 +158,7 @@ The framework discovers liberator scripts in `liberators/`, loads them on demand
 | gtools         | Gtools from Homebrew, from its private tap                    | linux, macos |
 | pplr           | pplr from Homebrew, or the dev or opt tree `pplr use` chose   | macos        |
 | web            | Web scraper for LLMs, linked into ~/.local/bin                | linux, macos |
-| claude         | Claude Code config, and its state out of $HOME                | linux, macos |
+| claude         | Claude Code config, managed floor, and its state out of $HOME | linux, macos |
 | env            | Publishes the sleeve's variables, shell and GUI               | linux, macos |
 | npm            | ~/.npmrc, with npm's cache under XDG                          | linux, macos |
 | agents         | A home for each sleeve agent, from its role                   | linux, macos |

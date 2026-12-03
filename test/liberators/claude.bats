@@ -514,7 +514,7 @@ JSON
     assert_output_contains "could not copy ~/.claude into ~/.config/claude.molt-backup."
     assert_output_contains "so nothing was moved; the copies are in"
     assert_output_contains "CLAUDE_CONFIG_DIR was not handed over: the env liberator keeps the CLAUDE_CONFIG_DIR env.sh already publishes, if any"
-    refute_output_contains "nothing else was changed"
+    refute_output_contains "state was not changed"
     [ "$(cat "$HOME/.claude/projects/session.jsonl")" = "transcript" ]
     [ ! -e "$CONFIG" ]
 }
@@ -1621,6 +1621,7 @@ enable_only() {
     run claude_install
     assert_failure
     assert_output_contains "Claude Code is running"
+    assert_output_contains "if any, and Claude Code's state was not changed"
     [ "$(cat "$HOME/.claude/projects/session.jsonl")" = "transcript" ]
     cmp "$FLOOR_JSON" "$FLOOR"
     run claude_check
