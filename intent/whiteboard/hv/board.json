@@ -661,6 +661,14 @@
       "text": "hv, 3 Dec 2026, in molt-vc's window, typed, read by 11:22:22Z by molt-vc's date -u. hv's words: 'push the 4 commits and let cc plan 9281'. They answer items 1 and 2 of the list molt-vc put to hv there (the wording is vc's). (1) Push Molt's 4 records commits, 108438d9 to 1b0d54cb, to upstream and local, 62b321e7 among them: it changes intent/wip.md and intent/restart.md, which decisions 56, 57 and 59 do not cover. This is for that push only. Both remotes read 1b0d54cb at 11:22:45Z, after a clean shared scan. (2) cc plans ST29c4320/9281 (A): plan only, no code. vc reads the plan and puts it to hv with the sandbox sizing (e01d). Item 3, STeb98aaf/013f, was not answered.",
       "state": "live",
       "recorded_at": "2026-12-03T11:23:43.069Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 70,
+      "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, relayed verbatim by gladstone-desk and read by molt-vc by 11:28:38Z by date -u. The Desk's message gave no time for hv's answer. hv's words, on ST29c4320/9281: 'Plan now, no release date (Recommended)'. The option's wording is gladstone-desk's: molt-cc writes the plan and stops there, no code and no cut, and hv then sets the release from the plan's size. It agrees with decision 69 and answers when Molt's next release is: after the plan.",
+      "state": "live",
+      "recorded_at": "2026-12-03T11:28:38.555Z"
     }
   ],
   "sent": [],

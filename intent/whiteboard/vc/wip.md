@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 11:23Z
+heartbeat_at: 2026-12-03 11:28Z
 status: active
-focus: "3 Dec: main is pushed at 1b0d54cb (hv decision 69). cc plans 9281, plan only. vc reads the plan and puts it to hv with e01d. Molt's next release waits for hv."
+focus: "3 Dec: main is pushed at 1b0d54cb (hv decision 69). cc plans 9281, plan only (decision 70). vc reads the plan and puts it to hv with e01d; hv sets the release from its size."
 claims: []
 ---
 
