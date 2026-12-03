@@ -1,0 +1,15 @@
+{
+  "id": "01M8XTAQJXZCEPK0TD1HDMYP6T",
+  "ts": "2026-12-03T11:23:43.070Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in molt-vc's window, typed, read by 11:22:22Z by molt-vc's date -u. hv's words: 'push the 4 commits and let cc plan 9281'. They answer items 1 and 2 of the list molt-vc put to hv there (the wording is vc's). (1) Push Molt's 4 records commits, 108438d9 to 1b0d54cb, to upstream and local, 62b321e7 among them: it changes intent/wip.md and intent/restart.md, which decisions 56, 57 and 59 do not cover. This is for that push only. Both remotes read 1b0d54cb at 11:22:45Z, after a clean shared scan. (2) cc plans ST29c4320/9281 (A): plan only, no code. vc reads the plan and puts it to hv with the sandbox sizing (e01d). Item 3, STeb98aaf/013f, was not answered."
+  }
+}

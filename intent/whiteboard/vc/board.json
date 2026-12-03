@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "ae9ec1c9-2c3a-4329-a282-da188a3b112b",
-    "heartbeat_at": "2026-12-03T10:45:52.582Z",
+    "heartbeat_at": "2026-12-03T11:23:43.800Z",
     "status": "active",
-    "focus": "3 Dec: fold 37 is done and bounced. Nothing is in flight. vc holds for hv's word on the push past b16f0207 and on Molt's next release (9281, e01d).",
+    "focus": "3 Dec: main is pushed at 1b0d54cb (hv decision 69). cc plans 9281, plan only. vc reads the plan and puts it to hv with e01d. Molt's next release waits for hv.",
     "claims": [],
     "recorded_at": "2026-09-21T15:40:50.518Z",
     "authored_at": "2026-09-15T13:58Z",
@@ -1881,8 +1881,17 @@
       "kind": "hold",
       "seq": 17,
       "text": "Push of main past b16f0207 to upstream and local. Released when hv gives the word: 62b321e7 changes intent/wip.md and intent/restart.md, which hv decisions 56, 57 and 59 do not cover. Run the shared scan first (its command is in vc's memory).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T11:23:43.327Z",
       "recorded_at": "2026-12-03T10:45:52.529Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 28,
+      "text": "cc plans ST29c4320/9281 (A) on hv decision 69, from ~/Devel/scratch/molt-vc/20261203/floor-a-brief.md. vc reads the plan, then puts it to hv with e01d (todo 71).",
+      "state": "live",
+      "recorded_at": "2026-12-03T11:23:43.472Z"
     }
   ],
   "sent": [
@@ -2603,6 +2612,13 @@
       "fyi": false,
       "recorded_at": "2026-12-01T09:50:21.375Z",
       "archived_at": "2026-12-01T11:54:58.024Z"
+    },
+    {
+      "id": "01M8XTAR531K67YC9TVA7WKJW1",
+      "recipient": "cc",
+      "body": "Plan ST29c4320/9281 (A): plan only, no code, no write in Molt or Molt-matts. hv's words, typed in vc's window, read by 11:22:22Z by date -u, 3 Dec: 'push the 4 commits and let cc plan 9281' (hv decision 69). The brief is ~/Devel/scratch/molt-vc/20261203/floor-a-brief.md. The plan goes in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md. Send vc its path, its size, the choices for hv, and anything that contradicts the plan of record, in five lines.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T11:23:43.651Z"
     }
   ],
   "handled": [

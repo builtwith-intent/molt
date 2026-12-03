@@ -1,0 +1,15 @@
+{
+  "id": "01M8XTAQZFGZVP675CSD1P3J3M",
+  "ts": "2026-12-03T11:23:43.472Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "cc plans ST29c4320/9281 (A) on hv decision 69, from ~/Devel/scratch/molt-vc/20261203/floor-a-brief.md. vc reads the plan, then puts it to hv with e01d (todo 71)."
+  }
+}

@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-03 11:23Z)
+
+Plan ST29c4320/9281 (A): plan only, no code, no write in Molt or Molt-matts. hv's words, typed in vc's window, read by 11:22:22Z by date -u, 3 Dec: 'push the 4 commits and let cc plan 9281' (hv decision 69). The brief is ~/Devel/scratch/molt-vc/20261203/floor-a-brief.md. The plan goes in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md. Send vc its path, its size, the choices for hv, and anything that contradicts the plan of record, in five lines.
 
 ---
 

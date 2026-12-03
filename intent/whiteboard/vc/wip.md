@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 10:45Z
+heartbeat_at: 2026-12-03 11:23Z
 status: active
-focus: "3 Dec: fold 37 is done and bounced. Nothing is in flight. vc holds for hv's word on the push past b16f0207 and on Molt's next release (9281, e01d)."
+focus: "3 Dec: main is pushed at 1b0d54cb (hv decision 69). cc plans 9281, plan only. vc reads the plan and puts it to hv with e01d. Molt's next release waits for hv."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- cc plans ST29c4320/9281 (A) on hv decision 69, from ~/Devel/scratch/molt-vc/20261203/floor-a-brief.md. vc reads the plan, then puts it to hv with e01d (todo 71).
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Push of main past b16f0207 to upstream and local. Released when hv gives the word: 62b321e7 changes intent/wip.md and intent/restart.md, which hv decisions 56, 57 and 59 do not cover. Run the shared scan first (its command is in vc's memory).
+_(none)_
 
 ## Watch-outs
 
