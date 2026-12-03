@@ -578,6 +578,14 @@
       "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 19:46:52Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 19:47Z by date -u. hv's words: 'A: GO, cut with 0.1.38 (Rec.)'. The option's wording is vc's: do not upgrade devbin on rhadamanth until the Molt cut ends; Molt adds the workflow_dispatch trigger before its next cut. molt-vc cuts Molt 1.5.3 at 5b7faa29 with brew devbin 0.1.38, after 20:00Z, in a Desk slot. The Desk passes the tag and sha to zeop-sc at its morning bounce. ST46aca38 needs its own GO after the cut.",
       "state": "live",
       "recorded_at": "2026-12-02T19:47:03.885Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 61,
+      "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:20:34Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:21Z by date -u. hv's words: 'Keep 444 shape (Rec.)', 'Go now (Rec.)' and 'After sweep (Rec.)'. The options' wording is gladstone-desk's, from vc's plan of 05:18Z. (1) Molt's tests.yml takes devbin 0.1.39's shape (devbin decisions 441 and 444), vc's option B: it runs on a push of a v* tag and on workflow_dispatch, with a boolean macos input, and the macOS job runs only when asked. The cut's local gates on rhadamanth are the macOS leg. (2) devbin-vc's fleet upgrade commits bin/.devbin 0.1.39 into Molt now, then the tests.yml change follows (XS). The Desk's note adds that each push still needs hv's word under Molt's rules. (3) ST46aca38 has its GO when vc has read cc's dry run, and the sweep commit and the tests.yml change have landed and been pushed. Nothing lands on Molt's main during the resync.",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:22:08.175Z"
     }
   ],
   "sent": [],
