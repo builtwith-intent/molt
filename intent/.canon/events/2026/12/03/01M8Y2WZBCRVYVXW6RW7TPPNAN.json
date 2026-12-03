@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y2WZBCRVYVXW6RW7TPPNAN",
+  "ts": "2026-12-03T13:53:29.452Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in molt-vc's window by its question dialog, read by 13:53:05Z by molt-vc's date -u. hv's words, on the push of main with ST29c4320/9281's Molt half: 'Push now (Recommended)'. The option's wording is vc's: the 7 commits 52b85393..ddfe69e9 go to upstream and local, and both are read back. No CI run starts. The premise is that hv wants the work off this Mac before the release. It covers no cut, no Molt-matts push and no sleeve."
+  }
+}

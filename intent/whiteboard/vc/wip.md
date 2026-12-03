@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 13:49Z
+heartbeat_at: 2026-12-03 13:53Z
 status: active
-focus: "3 Dec: 9281's Molt half is on main at 2435c04f, unpushed. The push, 9281's release half and 013f each wait for hv's word."
+focus: "3 Dec: 9281's Molt half is on both remotes (hv decision 74). Its release half and 013f wait for hv's word."
 claims: []
 ---
 

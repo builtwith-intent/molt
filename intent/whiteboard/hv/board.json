@@ -696,6 +696,15 @@
       "state": "archived",
       "archived_at": "2026-12-03T12:24:39.916Z",
       "recorded_at": "2026-12-03T12:24:36.459Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 74,
+      "text": "hv, 3 Dec 2026, in molt-vc's window by its question dialog, read by 13:53:05Z by molt-vc's date -u. hv's words, on the push of main with ST29c4320/9281's Molt half: 'Push now (Recommended)'. The option's wording is vc's: the 7 commits 52b85393..ddfe69e9 go to upstream and local, and both are read back. No CI run starts. The premise is that hv wants the work off this Mac before the release. It covers no cut, no Molt-matts push and no sleeve.",
+      "state": "archived",
+      "archived_at": "2026-12-03T13:53:37.134Z",
+      "recorded_at": "2026-12-03T13:53:29.452Z"
     }
   ],
   "sent": [],
