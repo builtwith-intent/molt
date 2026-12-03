@@ -5,5 +5,6 @@
   "covers": [
     "AC-9281239d.1"
   ],
-  "status": "to-write"
+  "status": "red",
+  "note": "Red at f0bf4fd5, with no run: the functions that the test needs (molt_claude_floor_* and _claude_floor) are absent there."
 }
