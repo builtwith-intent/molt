@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 09:51Z
+heartbeat_at: 2026-12-03 10:45Z
 status: active
-focus: "3 Dec: ST46aca38 is cancelled (hv decision 67), and Molt's part of the forward clean is done (68). Main is pushed to upstream and local at b16f0207. 030c is done; 9281 goes in Molt's next release. vc holds for the Desk."
+focus: "3 Dec: fold 37 is done and bounced. Nothing is in flight. vc holds for hv's word on the push past b16f0207 and on Molt's next release (9281, e01d)."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Push of main past b16f0207 to upstream and local. Released when hv gives the word: 62b321e7 changes intent/wip.md and intent/restart.md, which hv decisions 56, 57 and 59 do not cover. Run the shared scan first (its command is in vc's memory).
 
 ## Watch-outs
 
