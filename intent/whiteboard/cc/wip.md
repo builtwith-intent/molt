@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 13:50Z
+heartbeat_at: 2026-12-03 14:14Z
 status: active
 focus: "3 Dec: ST29c4320/9281 (A): the Molt half is on main (2435c04f), rows green. The rest waits for the release, on hv's word."
 claims: [ST29c4320f3199baf3/9281239d]
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST29c4320/9281 (A): the rest waits until hv gives the word for the Molt release that carries merge 2435c04f. The Molt half is on main at 2435c04f (branch tip 5b75e70f), with rows AT-9281239d.1 to .7 green. Then, each on vc's go, in PLAN.md's order (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, part 3): Molt-matts commit 1 just before the cut, with molt doctor (1.5.3) on rhadamanth read first; the cut; molt upgrade on rhadamanth, gyges and kovacs; the doctor of each and the one end-to-end run on rhadamanth (AC-9281239d.7 and .8); then Molt-matts commit 2 (AC-9281239d.6). The removal step in _claude_floor goes one release after that, under an issue that 9281's close opens (A5). AS-BUILT.md beside the plan has the differences and the runs.
+- ST29c4320/9281 (A): the rest waits until hv gives the word for the Molt release that carries merge 2435c04f. The Molt half is on main at 2435c04f (branch tip 5b75e70f). Rows AT-9281239d.1 to .7 are green (13d3edf9), and vc satisfied AC-9281239d.5 (ddfe69e9). Open: AC-9281239d.6, .7 and .8, and issue I889a7ad. Read first, in ~/Devel/scratch/molt-cc/20261203-floor-a: PLAN.md parts 1 (the files), 3 (the order of release), 4 (the removal) and 6 (the tests and the end-to-end run), then AS-BUILT.md (the differences and the runs, with the outputs in runs/). Each step is on vc's go, and hv gives each push and the cut. (1) Molt-matts commit 1, just before the cut: git mv of config/agents/roles/sysadm/floor.json to config/claude/floor.json, byte for byte, and at the old path a link to ../../../claude/floor.json. Before its push, molt doctor 1.5.3 on rhadamanth must still say "Checking managed floor... ✓ in place". (2) The Molt cut. (3) molt upgrade on rhadamanth, then gyges, then kovacs. (4) molt doctor on the three (AC .7), then one end-to-end run on rhadamanth (AC .8), when molt-sysadm.json is gone there. (5) Molt-matts commit 2 (AC .6), when the three say "✓ in place". The list must not change from commit 1 until then. The end-to-end script is 030c's floor-probe.sh, in ~/Devel/scratch/molt-cc/20261203-secrets-floor, with floor-verdict.tsv, floor-paths.tsv and floor-prompt.txt (its record: 26 paths, all ok). Copy the script to a new folder first, because it writes beside itself and would overwrite that record. It takes three changes: six names for the secrets files in place of one, the folders of the two projects (Molt and Utilz), and no list in the session's folder. Its counts come from floor.json and the folders, so no count is written in it (vc). floor-fault.sh is a record only: it calls names that 2435c04f removed. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5). (edited)
 
 ## Watch-outs
 
