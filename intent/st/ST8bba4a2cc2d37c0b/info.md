@@ -1,9 +1,9 @@
 ---
 st_id: ST8bba4a2
 title: CI runs only when asked: Molt takes devbin 0.1.39's workflow shape
-status: WIP
+status: Completed
 created: 2026-12-03
-completed:
+completed: 2026-12-03
 ---
 
 # ST8bba4a2: CI runs only when asked: Molt takes devbin 0.1.39's workflow shape

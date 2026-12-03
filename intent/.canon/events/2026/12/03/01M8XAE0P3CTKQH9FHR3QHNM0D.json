@@ -1,0 +1,15 @@
+{
+  "id": "01M8XAE0P3CTKQH9FHR3QHNM0D",
+  "ts": "2026-12-03T06:45:53.475Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Molt's CI answers no longer come from a push: after any push to main, run bin/devbin ci --ref main --wait if a verdict is wanted (tests.yml fires on a v* tag and on dispatch only; run 47051473223 was the first)."
+  }
+}

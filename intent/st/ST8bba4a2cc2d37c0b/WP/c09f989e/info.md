@@ -2,7 +2,7 @@
 wp_id: WP-c09f
 title: tests.yml: a v* tag push and workflow_dispatch only, a macos input, and the macOS job only when asked
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-c09f: tests.yml: a v* tag push and workflow_dispatch only, a macos input, and the macOS job only when asked

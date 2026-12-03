@@ -1,0 +1,16 @@
+{
+  "id": "01M8XAA97EJDPVRQCZCS1A2D06",
+  "ts": "2026-12-03T06:43:51.150Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 16,
+    "text": "ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): B is ready. Molt-matts branch secrets-floor, tip c2be67d on main 3d1ebe0, read by vc. Released when hv gives the word for vc's fast-forward and push of Molt-matts main and for molt upgrade on rhadamanth, gyges and kovacs; the Desk has the question (06:43:34Z). 9281 (A) waits for Molt's next release."
+  }
+}

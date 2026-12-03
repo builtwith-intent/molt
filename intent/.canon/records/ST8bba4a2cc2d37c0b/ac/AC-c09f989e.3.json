@@ -1,0 +1,9 @@
+{
+  "id": "AC-c09f989e.3",
+  "text": "pr-checks.yml is gone.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "6d15d0a6 deletes .github/workflows/pr-checks.yml"
+  }
+}

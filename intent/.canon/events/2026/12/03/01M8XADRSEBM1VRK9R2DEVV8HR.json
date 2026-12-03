@@ -1,0 +1,14 @@
+{
+  "id": "01M8XADRSEBM1VRK9R2DEVV8HR",
+  "ts": "2026-12-03T06:45:45.391Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST8bba4a2cc2d37c0b/AC-c09f989e.2"
+  },
+  "payload": {
+    "evidence": "run 47051473223 at cdaea8cb: event workflow_dispatch; Test on macOS skipped; Test on Ubuntu, Shell Script Analysis and Test Summary success"
+  }
+}

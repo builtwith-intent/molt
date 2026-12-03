@@ -3,7 +3,7 @@
   "origin": "01M8X5QWA0XZ73CPBXEV340XW3",
   "title": "tests.yml: a v* tag push and workflow_dispatch only, a macos input, and the macOS job only when asked",
   "scope": "XS",
-  "status": "wip",
+  "status": "done",
   "objective": "",
   "body": "",
   "preamble": ""

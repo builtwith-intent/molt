@@ -13,20 +13,21 @@ claims: []
 
 ## DOING
 
-- ST8bba4a2/c09f landed at 6d15d0a6 and is on upstream at cdaea8cb (hv decision 65). bin/devbin ci --ref main --wait was started at 06:37Z. Next: read its verdict, mark c09f and ST8bba4a2 done, tell the Desk. (edited)
+_(none)_
 
 ## TODO
 
-- ST29c4320/e01d: size the sandbox-on option for project seats, once for the estate (the Desk's relay of 06:32:47Z). Put it to hv with A, through the Desk.
+- ST29c4320/e01d: the sandbox-on sizing is written (L; no-sandbox recommended) in ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md, and the Desk has the pointer. Put it to hv with A, then mark e01d done. (edited)
 
 ## Holds
 
 - Molt's push to local, main cdaea8cb (hv decision 65). Upstream is at cdaea8cb since 06:37Z on 3 Dec. This session's permission check refused the push to local, and vc did not retry it. Released when hv runs git push local cdaea8cb:refs/heads/main, or says how. ST46aca38's force-push, reset and gc would meet the same check: vc put it to the Desk at 06:37:58Z. (edited)
-- ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): cc builds B, the secret-file deny list in Molt-matts' sysadm floor.json. Released when hv gives the word for the Molt-matts push and molt upgrade on rhadamanth, gyges and kovacs; the Desk puts both as one question when cc's commit is ready. 9281 (A) waits for Molt's next release. (edited)
+- ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): B is ready. Molt-matts branch secrets-floor, tip c2be67d on main 3d1ebe0, read by vc. Released when hv gives the word for vc's fast-forward and push of Molt-matts main and for molt upgrade on rhadamanth, gyges and kovacs; the Desk has the question (06:43:34Z). 9281 (A) waits for Molt's next release. (edited)
 
 ## Watch-outs
 
 - agentic-engineering's courseware quotes resleeve's 'Sleeve ready. Welcome back.' (as a suffix) and doctor's last line 'All checks passed.'. Tell agentic-engineering-vc before either changes; test/molt.bats covers both. (edited)
+- Molt's CI answers no longer come from a push: after any push to main, run bin/devbin ci --ref main --wait if a verdict is wanted (tests.yml fires on a v* tag and on dispatch only; run 47051473223 was the first).
 
 ## Decisions
 

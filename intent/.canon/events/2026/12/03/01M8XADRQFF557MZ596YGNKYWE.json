@@ -1,0 +1,14 @@
+{
+  "id": "01M8XADRQFF557MZ596YGNKYWE",
+  "ts": "2026-12-03T06:45:45.328Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST8bba4a2cc2d37c0b/AC-c09f989e.1"
+  },
+  "payload": {
+    "evidence": "6d15d0a6 (tests.yml); run 47051473223 is the only run on cdaea8cb after the push of 15 commits to main"
+  }
+}

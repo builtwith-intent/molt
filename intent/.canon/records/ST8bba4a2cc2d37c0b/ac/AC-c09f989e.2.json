@@ -1,0 +1,9 @@
+{
+  "id": "AC-c09f989e.2",
+  "text": "The macOS job runs only on a dispatch that asks for it, and the summary passes when nobody asked for it.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "run 47051473223 at cdaea8cb: event workflow_dispatch; Test on macOS skipped; Test on Ubuntu, Shell Script Analysis and Test Summary success"
+  }
+}

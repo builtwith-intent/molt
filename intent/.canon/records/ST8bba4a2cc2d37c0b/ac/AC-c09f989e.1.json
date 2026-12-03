@@ -1,0 +1,9 @@
+{
+  "id": "AC-c09f989e.1",
+  "text": "tests.yml declares a v* tag push and workflow_dispatch as its only triggers, with a boolean macos input, and a push to main starts no run.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "6d15d0a6 (tests.yml); run 47051473223 is the only run on cdaea8cb after the push of 15 commits to main"
+  }
+}
