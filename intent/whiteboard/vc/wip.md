@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST46aca38 (hv decision 66): vc prepares the act's blocks with cc on the frozen tip of main: a fresh dry run, the block file with a check and a way back for each block, and a rehearsal on scratch remotes. hv pastes the push and reset blocks. vc then asks the Desk the light slot and reads the result back.
 
 ## TODO
 
@@ -21,8 +21,8 @@ _(none)_
 
 ## Holds
 
-- Molt's push to local, main cdaea8cb (hv decision 65). Upstream is at cdaea8cb since 06:37Z on 3 Dec. This session's permission check refused the push to local, and vc did not retry it. Released when hv runs git push local cdaea8cb:refs/heads/main, or says how. ST46aca38's force-push, reset and gc would meet the same check: vc put it to the Desk at 06:37:58Z. (edited)
-- ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): B is ready. Molt-matts branch secrets-floor, tip c2be67d on main 3d1ebe0, read by vc. Released when hv gives the word for vc's fast-forward and push of Molt-matts main and for molt upgrade on rhadamanth, gyges and kovacs; the Desk has the question (06:43:34Z). 9281 (A) waits for Molt's next release. (edited)
+- Molt's push of main to local, cdaea8cb (hv decisions 65 and 66): the session's permission check refused it, so hv runs git -C ~/Devel/prj/Molt push local cdaea8cb9dc54d1641f1041464802b26f2c8b73b:refs/heads/main. Upstream is at cdaea8cb. Released when local reads cdaea8cb. ST46aca38's act waits on this. (edited)
+- ST29c4320/030c (hv decisions 64 and 66): B is landed. Molt-matts main is c2be67d on rhadamanth, and the permission check refused the push to upstream. hv runs the two push lines and molt upgrade on rhadamanth, gyges and kovacs (the Desk has all the lines). Released when molt doctor shows Checking managed floor... ✓ in place on the three sleeves. 9281 (A) waits for Molt's next release. (edited)
 
 ## Watch-outs
 

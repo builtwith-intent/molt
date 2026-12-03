@@ -1,0 +1,16 @@
+{
+  "id": "01M8XAPZAAPDFTVS20110ES5TM",
+  "ts": "2026-12-03T06:50:46.986Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Molt's push of main to local, cdaea8cb (hv decisions 65 and 66): the session's permission check refused it, so hv runs git -C ~/Devel/prj/Molt push local cdaea8cb9dc54d1641f1041464802b26f2c8b73b:refs/heads/main. Upstream is at cdaea8cb. Released when local reads cdaea8cb. ST46aca38's act waits on this."
+  }
+}

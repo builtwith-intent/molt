@@ -1,0 +1,15 @@
+{
+  "id": "01M8XAPZMVNHQ1HXQHJD2Y0Y3M",
+  "ts": "2026-12-03T06:50:47.323Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST46aca38 (hv decision 66): vc prepares the act's blocks with cc on the frozen tip of main: a fresh dry run, the block file with a check and a way back for each block, and a rehearsal on scratch remotes. hv pastes the push and reset blocks. vc then asks the Desk the light slot and reads the result back."
+  }
+}

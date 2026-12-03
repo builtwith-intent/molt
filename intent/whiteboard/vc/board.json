@@ -1813,10 +1813,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 15,
-      "text": "Molt's push to local, main cdaea8cb (hv decision 65). Upstream is at cdaea8cb since 06:37Z on 3 Dec. This session's permission check refused the push to local, and vc did not retry it. Released when hv runs git push local cdaea8cb:refs/heads/main, or says how. ST46aca38's force-push, reset and gc would meet the same check: vc put it to the Desk at 06:37:58Z.",
+      "text": "Molt's push of main to local, cdaea8cb (hv decisions 65 and 66): the session's permission check refused it, so hv runs git -C ~/Devel/prj/Molt push local cdaea8cb9dc54d1641f1041464802b26f2c8b73b:refs/heads/main. Upstream is at cdaea8cb. Released when local reads cdaea8cb. ST46aca38's act waits on this.",
       "state": "live",
       "recorded_at": "2026-12-03T05:25:34.847Z",
-      "edited_at": "2026-12-03T06:38:49.185Z"
+      "edited_at": "2026-12-03T06:50:46.986Z"
     },
     {
       "node": "vc",
@@ -1832,10 +1832,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 16,
-      "text": "ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): B is ready. Molt-matts branch secrets-floor, tip c2be67d on main 3d1ebe0, read by vc. Released when hv gives the word for vc's fast-forward and push of Molt-matts main and for molt upgrade on rhadamanth, gyges and kovacs; the Desk has the question (06:43:34Z). 9281 (A) waits for Molt's next release.",
+      "text": "ST29c4320/030c (hv decisions 64 and 66): B is landed. Molt-matts main is c2be67d on rhadamanth, and the permission check refused the push to upstream. hv runs the two push lines and molt upgrade on rhadamanth, gyges and kovacs (the Desk has all the lines). Released when molt doctor shows Checking managed floor... ✓ in place on the three sleeves. 9281 (A) waits for Molt's next release.",
       "state": "live",
       "recorded_at": "2026-12-03T05:55:41.608Z",
-      "edited_at": "2026-12-03T06:43:51.150Z"
+      "edited_at": "2026-12-03T06:50:47.210Z"
     },
     {
       "node": "vc",
@@ -1853,6 +1853,14 @@
       "text": "Molt's CI answers no longer come from a push: after any push to main, run bin/devbin ci --ref main --wait if a verdict is wanted (tests.yml fires on a v* tag and on dispatch only; run 47051473223 was the first).",
       "state": "live",
       "recorded_at": "2026-12-03T06:45:53.475Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 27,
+      "text": "ST46aca38 (hv decision 66): vc prepares the act's blocks with cc on the frozen tip of main: a fresh dry run, the block file with a check and a way back for each block, and a rehearsal on scratch remotes. hv pastes the push and reset blocks. vc then asks the Desk the light slot and reads the result back.",
+      "state": "live",
+      "recorded_at": "2026-12-03T06:50:47.323Z"
     }
   ],
   "sent": [

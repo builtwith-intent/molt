@@ -1,0 +1,16 @@
+{
+  "id": "01M8XAPZHAP69D3WS6M8Z5RZKG",
+  "ts": "2026-12-03T06:50:47.210Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 16,
+    "text": "ST29c4320/030c (hv decisions 64 and 66): B is landed. Molt-matts main is c2be67d on rhadamanth, and the permission check refused the push to upstream. hv runs the two push lines and molt upgrade on rhadamanth, gyges and kovacs (the Desk has all the lines). Released when molt doctor shows Checking managed floor... ✓ in place on the three sleeves. 9281 (A) waits for Molt's next release."
+  }
+}
