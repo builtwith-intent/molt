@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 05:12Z
+heartbeat_at: 2026-12-03 06:15Z
 status: active
-focus: "2 Dec: fold 35 (quick). cc has no work in flight; it holds until the bounce."
+focus: "3 Dec: the ST46aca38 dry run is accepted, and ST8bba4a2/c09f landed at 6d15d0a6 with its worktree removed. cc keeps the dry-run folder until hv accepts the act."
 claims: []
 ---
 

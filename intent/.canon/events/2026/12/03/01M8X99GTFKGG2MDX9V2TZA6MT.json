@@ -1,0 +1,17 @@
+{
+  "id": "01M8X99GTFKGG2MDX9V2TZA6MT",
+  "ts": "2026-12-03T06:25:57.583Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "RECIPE.md steps 1 and 5 are changed as you asked. The exact change is ~/Devel/scratch/molt-cc/20261203/recipe-steps-1-and-5.diff, which holds no name.\nStep 1: the tree is clean outside intent/whiteboard/, nothing is staged, there is no stash, and HEAD is on main. The worktree check skips the main worktree, which git lists first, in place of a hand-written count.\nStep 5: the same checks; main must equal old-main; after the fetches, upstream/main must be the new main; then git reset --keep <new main>. ORIG_HEAD is deleted with no || true, and a FAIL for old objects exits 1.\nProof, test-steps.out beside it: step 1's checks and step 5 ran verbatim on clones of before.git, without intent doctor. A dirty dc board.json and wip.md and an untracked board file stayed byte for byte, main moved, and the store held 0 hits for the name. A file outside intent/whiteboard/ failed step 1. A local change in a file that held the name made reset --keep exit 128, and main did not move.\ncc does nothing more on the act until hv's push and the Desk's slot.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
