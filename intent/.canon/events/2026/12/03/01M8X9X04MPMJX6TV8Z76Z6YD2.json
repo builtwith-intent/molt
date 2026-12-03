@@ -1,0 +1,15 @@
+{
+  "id": "01M8X9X04MPMJX6TV8Z76Z6YD2",
+  "ts": "2026-12-03T06:36:35.860Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:34:02Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:36Z by date -u. hv's words: 'Push, then rewrite (Rec.)'. The option's wording is gladstone-desk's: 'molt-vc scans the 15, pushes main to local and upstream, and reads the dispatched CI run green. Then ST46aca38 goes under your earlier ruling, in its own light Desk slot, with a quiet Molt main.' hv was shown main at cdaea8cb, 15 ahead, and the word covers those 15. A later commit that is board or records only needs no new word."
+  }
+}

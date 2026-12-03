@@ -1,0 +1,14 @@
+{
+  "schema": "intent/thread@4.0",
+  "id": "ST29c4320f3199baf3",
+  "origin": "01M8XA0BP2WKTQ9CTR3BY95KGN",
+  "realised": true,
+  "title": "One secret-file deny for every Claude session, in Molt-matts' managed floor",
+  "slug": "one-secret-file-deny-for-every-claude-session-in",
+  "status": "wip",
+  "created": "2026-12-03",
+  "objective": "No Claude session on rhadamanth, gyges or kovacs reads a project's secret files into model context (hv decisions 63 and 64, issue I889a7ad). One list of `Read(...)` denies, in Molt-matts' managed floor, covers Claude Code's file tools and feeds the sandbox's read denies. No project is named in it.\n\nPackage 030c (B, XS, config only) adds the list to the floor that the sysadm role installs today. Package 9281 (A, S, in Molt's next release) moves the floor to `config/claude/floor.json`, so it no longer depends on a sysadm agent. Package e01d (XS) sizes the sandbox-on option for project seats, once for the estate, and goes to hv with A.\n\nThe plan is ~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md. The Molt-matts push and each sleeve's `molt upgrade` go on hv's word, as one question, when B's commit is ready.",
+  "context": "",
+  "body": "",
+  "preamble": ""
+}

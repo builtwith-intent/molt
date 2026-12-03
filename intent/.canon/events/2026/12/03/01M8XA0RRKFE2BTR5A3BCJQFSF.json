@@ -1,0 +1,15 @@
+{
+  "id": "01M8XA0RRKFE2BTR5A3BCJQFSF",
+  "ts": "2026-12-03T06:38:39.380Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "thread.set",
+  "subject": {
+    "type": "thread",
+    "id": "ST29c4320f3199baf3"
+  },
+  "payload": {
+    "field": "objective",
+    "via": "address"
+  }
+}

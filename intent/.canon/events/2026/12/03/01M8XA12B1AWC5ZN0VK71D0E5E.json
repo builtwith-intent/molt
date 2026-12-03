@@ -1,0 +1,16 @@
+{
+  "id": "01M8XA12B1AWC5ZN0VK71D0E5E",
+  "ts": "2026-12-03T06:38:49.185Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 15,
+    "text": "Molt's push to local, main cdaea8cb (hv decision 65). Upstream is at cdaea8cb since 06:37Z on 3 Dec. This session's permission check refused the push to local, and vc did not retry it. Released when hv runs git push local cdaea8cb:refs/heads/main, or says how. ST46aca38's force-push, reset and gc would meet the same check: vc put it to the Desk at 06:37:58Z."
+  }
+}

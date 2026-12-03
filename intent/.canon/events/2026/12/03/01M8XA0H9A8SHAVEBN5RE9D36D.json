@@ -1,0 +1,15 @@
+{
+  "id": "01M8XA0H9A8SHAVEBN5RE9D36D",
+  "ts": "2026-12-03T06:38:31.726Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST29c4320f3199baf3/9281239d"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "A: the floor moves to Molt-matts' config/claude/floor.json, and the claude liberator installs it on every sleeve with Claude Code"
+  }
+}

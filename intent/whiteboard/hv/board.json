@@ -602,6 +602,23 @@
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:50:23Z by gladstone-desk's date -u (the Desk corrected its first time, 'just before 05:49Z', which was not a clock read), relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:50Z by date -u. hv's words: 'Estate deny via Molt (Rec.)'. The option's wording is gladstone-desk's: a critic subagent read a project's secret files, and two tokens went into model context. Molt plans one deny, for the sandbox's reads and the Read tool, for common secret paths in Molt-matts' managed floor, so every seat on every project and sleeve gets it once. The rule names no project. The build waits for hv's look at the plan, which vc sent to the Desk at 05:55Z.",
       "state": "live",
       "recorded_at": "2026-12-03T05:55:37.652Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 64,
+      "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:32:47Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:33Z by date -u. hv's words: 'B now, A later (Rec.)'. The options' wording is vc's, from the plan of 05:55Z. B (XS, config only): the secret-file deny list goes into Molt-matts' config/agents/roles/sysadm/floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs. cc builds it and vc lands it. Then A (S) in Molt's next release: the floor moves to config/claude/floor.json. The Desk's relay adds that the Molt-matts push and each sleeve's molt upgrade need hv's word, put as one question when the commit is ready. It adds that no settings level turns on the sandbox for seats (measured by another project's seat), so vc sizes the sandbox-on option once for the estate, with A.",
+      "state": "live",
+      "recorded_at": "2026-12-03T06:33:35.905Z",
+      "edited_at": "2026-12-03T06:36:35.562Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 65,
+      "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:34:02Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:36Z by date -u. hv's words: 'Push, then rewrite (Rec.)'. The option's wording is gladstone-desk's: 'molt-vc scans the 15, pushes main to local and upstream, and reads the dispatched CI run green. Then ST46aca38 goes under your earlier ruling, in its own light Desk slot, with a quiet Molt main.' hv was shown main at cdaea8cb, 15 ahead, and the word covers those 15. A later commit that is board or records only needs no new word.",
+      "state": "live",
+      "recorded_at": "2026-12-03T06:36:35.860Z"
     }
   ],
   "sent": [],

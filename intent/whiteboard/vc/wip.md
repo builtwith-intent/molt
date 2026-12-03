@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 06:16Z
+heartbeat_at: 2026-12-03 06:34Z
 status: active
 focus: "3 Dec: settled after fold 35. The Desk puts Molt's 0.1.39 plan and ST46aca38's GO to hv; cc dry-runs the rewrite in a scratch clone."
 claims: []
@@ -13,16 +13,16 @@ claims: []
 
 ## DOING
 
-- ST8bba4a2/c09f landed at 6d15d0a6 (merge of 7d579818 over the 0.1.39 sweep aa0882ec). Next: on hv's push word through the Desk, push main to local and upstream, then run one bin/devbin ci --ref main --wait, then mark c09f done. (edited)
+- ST8bba4a2/c09f landed at 6d15d0a6 and is on upstream at cdaea8cb (hv decision 65). bin/devbin ci --ref main --wait was started at 06:37Z. Next: read its verdict, mark c09f and ST8bba4a2 done, tell the Desk. (edited)
 
 ## TODO
 
-_(none)_
+- ST29c4320/e01d: size the sandbox-on option for project seats, once for the estate (the Desk's relay of 06:32:47Z). Put it to hv with A, through the Desk.
 
 ## Holds
 
-- Molt's one push to local and upstream: the local commits (f2c823a9 on), the sweep commit and c09f. Released when hv gives the word for the push; the Desk puts vc's question to hv when c09f has landed. (edited)
-- Issue I889a7ad, the secret-file deny (hv decision 63). Released when hv has looked at the plan vc sent the Desk at 05:55Z (~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md) and says which option goes.
+- Molt's push to local, main cdaea8cb (hv decision 65). Upstream is at cdaea8cb since 06:37Z on 3 Dec. This session's permission check refused the push to local, and vc did not retry it. Released when hv runs git push local cdaea8cb:refs/heads/main, or says how. ST46aca38's force-push, reset and gc would meet the same check: vc put it to the Desk at 06:37:58Z. (edited)
+- ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): cc builds B, the secret-file deny list in Molt-matts' sysadm floor.json. Released when hv gives the word for the Molt-matts push and molt upgrade on rhadamanth, gyges and kovacs; the Desk puts both as one question when cc's commit is ready. 9281 (A) waits for Molt's next release. (edited)
 
 ## Watch-outs
 

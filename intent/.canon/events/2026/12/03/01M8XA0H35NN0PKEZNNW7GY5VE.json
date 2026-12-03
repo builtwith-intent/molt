@@ -1,0 +1,15 @@
+{
+  "id": "01M8XA0H35NN0PKEZNNW7GY5VE",
+  "ts": "2026-12-03T06:38:31.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST29c4320f3199baf3/030c5964"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "B: the deny list in Molt-matts' sysadm floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M8XA0BP2WKTQ9CTR3BY95KGN",
+  "ts": "2026-12-03T06:38:25.989Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "ST29c4320f3199baf3"
+  },
+  "payload": {
+    "title": "One secret-file deny for every Claude session, in Molt-matts' managed floor"
+  }
+}

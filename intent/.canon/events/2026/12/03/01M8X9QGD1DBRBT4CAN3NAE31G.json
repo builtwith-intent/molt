@@ -1,0 +1,15 @@
+{
+  "id": "01M8X9QGD1DBRBT4CAN3NAE31G",
+  "ts": "2026-12-03T06:33:35.905Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:32:47Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:33Z by date -u. hv's words: 'B now, A later (Rec.)'. The options' wording is vc's, from the plan of 05:55Z. B (XS, config only): the secret-file deny list goes into Molt-matts' config/agents/roles/sysadm/floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs. cc builds it and vc lands it. Then A (S) in Molt's next release: the floor moves to config/claude/floor.json. The Desk's relay adds that the Molt-matts push and each sleeve's molt upgrade need hv's word, put as one question when the commit is ready. It adds that no settings level turns on the sandbox for seats (measured by another project's seat), so vc sizes the sandbox-on option once for the estate, with A."
+  }
+}

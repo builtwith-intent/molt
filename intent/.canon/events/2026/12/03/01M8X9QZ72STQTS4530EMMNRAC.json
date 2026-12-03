@@ -1,0 +1,16 @@
+{
+  "id": "01M8X9QZ72STQTS4530EMMNRAC",
+  "ts": "2026-12-03T06:33:51.074Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 16,
+    "text": "ST29c4320/030c (hv decisions 63 and 64, issue I889a7ad): cc builds B, the secret-file deny list in Molt-matts' sysadm floor.json. Released when hv gives the word for the Molt-matts push and molt upgrade on rhadamanth, gyges and kovacs; the Desk puts both as one question when cc's commit is ready. 9281 (A) waits for Molt's next release."
+  }
+}
