@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 09:12Z
+heartbeat_at: 2026-12-03 09:51Z
 status: active
-focus: "3 Dec: ST46aca38 is cancelled on hv's word (decision 67), and nothing was pushed. The secret floor is on the three sleeves, and 030c is done. vc waits for the Desk's plan and for its word on a push."
+focus: "3 Dec: ST46aca38 is cancelled (hv decision 67), and Molt's part of the forward clean is done (68). Main is pushed to upstream and local at b16f0207. 030c is done; 9281 goes in Molt's next release. vc holds for the Desk."
 claims: []
 ---
 
@@ -18,7 +18,6 @@ _(none)_
 ## TODO
 
 - ST29c4320/e01d: the sandbox-on sizing is written (L; no-sandbox recommended) in ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md, and the Desk has the pointer. Put it to hv with A, then mark e01d done. (edited)
-- hv decisions 67 and 68: Molt's one edit is made. The Desk sends the command that reads the shared word list, outside every repository. Scan every unpushed line with it, then push to upstream and local under the standing rules, and only on the Desk's word. Until then push nothing. The details stay outside every repository. (edited)
 
 ## Holds
 

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "ae9ec1c9-2c3a-4329-a282-da188a3b112b",
-    "heartbeat_at": "2026-12-03T09:12:31.226Z",
+    "heartbeat_at": "2026-12-03T09:51:52.258Z",
     "status": "active",
-    "focus": "3 Dec: ST46aca38 is cancelled on hv's word (decision 67), and nothing was pushed. The secret floor is on the three sleeves, and 030c is done. vc waits for the Desk's plan and for its word on a push.",
+    "focus": "3 Dec: ST46aca38 is cancelled (hv decision 67), and Molt's part of the forward clean is done (68). Main is pushed to upstream and local at b16f0207. 030c is done; 9281 goes in Molt's next release. vc holds for the Desk.",
     "claims": [],
     "recorded_at": "2026-09-21T15:40:50.518Z",
     "authored_at": "2026-09-15T13:58Z",
@@ -1871,7 +1871,8 @@
       "kind": "todo",
       "seq": 72,
       "text": "hv decisions 67 and 68: Molt's one edit is made. The Desk sends the command that reads the shared word list, outside every repository. Scan every unpushed line with it, then push to upstream and local under the standing rules, and only on the Desk's word. Until then push nothing. The details stay outside every repository.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T09:51:52.194Z",
       "recorded_at": "2026-12-03T09:11:32.081Z",
       "edited_at": "2026-12-03T09:41:51.285Z"
     }
