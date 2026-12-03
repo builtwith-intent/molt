@@ -162,48 +162,8 @@ _agents_report_faults() {
     [[ -n "$name" ]] || continue
     molt_report_faults "$log" "$prefix" "$name" "$(molt_agent_faults "$name" "$role")" || ok=1
   done <<< "$agents"
-  molt_report_faults "$log" "$prefix" "managed floor" "$(molt_agent_floor_faults)" || ok=1
   molt_report_faults "$log" "$prefix" "sandbox profile" "$(molt_agent_sandbox_faults)" || ok=1
   return $ok
-}
-
-# Puts this sleeve's managed floor right: installs floor.json's bytes as the
-# drop-in, its sidecar first, so a drop-in beside molt's sidecar is always one
-# molt wrote, where a sysadm agent has a home and the floor is missing or
-# stale; removes molt's drop-in, then its sidecar, where none has; and leaves,
-# naming it, a drop-in molt did not write.
-_agents_floor() {
-  local state target src why
-  target="$(molt_agent_floor_target)"
-  if ! state="$(molt_agent_floor_state)"; then
-    molt_error "agents: managed floor: $state, so nothing was written"
-    return 1
-  fi
-  case "$state" in
-    current | absent) return 0 ;;
-    foreign)
-      molt_error "agents: managed floor: $(molt_tilde "$target") was not written by molt, which leaves it, so the floor is not in place"
-      return 1 ;;
-    unowned)
-      molt_warn "agents: managed floor: $(molt_tilde "$target") was not written by molt, which leaves it"
-      return 0 ;;
-    leftover)
-      if ! why="$(molt_root_file_remove "$target")"; then
-        molt_error "agents: managed floor: $why"
-        return 1
-      fi
-      molt_info "Removed the managed floor: $(molt_tilde "$target")"
-      return 0 ;;
-  esac
-  if ! src="$(molt_agent_floor_source)"; then
-    molt_error "agents: managed floor: the user repo cannot be found, so nothing was written"
-    return 1
-  fi
-  if ! why="$(molt_root_file_install "$src" "$target")"; then
-    molt_error "agents: managed floor: $why"
-    return 1
-  fi
-  molt_info "Rendered: $src -> $target"
 }
 
 # Loads molt's sandbox profile at $1 and tries bwrap under it. A bwrap that is
@@ -367,16 +327,10 @@ agents_install() {
     molt_error "agents: $fault"
     return 1
   fi
-  # Nor any home a sysadm agent's floor cannot follow.
-  if ! fault="$(molt_agent_floor_state)"; then
-    molt_error "agents: managed floor: $fault, so nothing was written"
-    return 1
-  fi
   while IFS=$'\t' read -r name role; do
     [[ -n "$name" ]] || continue
     _agents_render "$name" "$role" || failed=1
   done <<< "$agents"
-  _agents_floor || failed=1
   _agents_sandbox || failed=1
   if [[ $failed -ne 0 ]]; then
     return 1

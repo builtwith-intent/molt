@@ -1,8 +1,8 @@
 #!/usr/bin/env bats
 # claude.bats — claude liberator (keybindings, rules, skills, ccstatusline layout, the
-# pinned ccstatusline, statusLine, attribution; and, on a sleeve that declares
-# MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its publication
-# and the home guard: ST0006)
+# pinned ccstatusline, statusLine, attribution, the managed floor; and, on a sleeve
+# that declares MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its
+# publication and the home guard: ST0006)
 
 load "../test_helper.bash"
 
@@ -514,7 +514,7 @@ JSON
     assert_output_contains "could not copy ~/.claude into ~/.config/claude.molt-backup."
     assert_output_contains "so nothing was moved; the copies are in"
     assert_output_contains "CLAUDE_CONFIG_DIR was not handed over: the env liberator keeps the CLAUDE_CONFIG_DIR env.sh already publishes, if any"
-    refute_output_contains "nothing else was changed"
+    refute_output_contains "state was not changed"
     [ "$(cat "$HOME/.claude/projects/session.jsonl")" = "transcript" ]
     [ ! -e "$CONFIG" ]
 }
@@ -1492,4 +1492,245 @@ JSON
     [ "$(cat "$HOME/.claude/projects/session.jsonl")" = "transcript" ]
     [ -f "$HOME/.claude.json" ]
     [ ! -e "$CONFIG" ]
+}
+
+# --- The managed floor (ST29c4320/9281) ---
+
+# A managed floor in the user repo, and a sudo that runs what it is given
+# unless FAKE_SUDO_STATUS says otherwise, for a setup above.
+setup_floor() {
+    FLOOR="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-floor.json"
+    OLDER="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-sysadm.json"
+    FLOOR_JSON="$TEST_USER_REPO/config/claude/floor.json"
+    SUDO_LOG="$BATS_TEST_TMPDIR/sudo.log"
+    printf '%s\n' '{' '  "permissions": { "deny": ["Read(~/.ssh/id_*)", "Read(**/.env)"] }' '}' > "$FLOOR_JSON"
+    install_fake_sudo
+}
+
+# The drop-in an older molt wrote, and its sidecar.
+add_older_floor() {
+    mkdir -p "$(dirname "$OLDER")"
+    printf '{"permissions": {"deny": ["Read(~/.ssh/id_*)"]}}\n' > "$OLDER"
+    echo "digest 0" > "$OLDER.molt-rendered"
+}
+
+# This sleeve's molt.toml, enabling the liberator named $1 and no other.
+enable_only() {
+    mkdir -p "$TEST_USER_REPO/instances/$(test_hostname)"
+    printf '[[liberator]]\nname = "%s"\n' "$1" > "$TEST_USER_REPO/instances/$(test_hostname)/molt.toml"
+}
+
+# AT-9281239d.1 (ST29c4320 AC-9281239d.1).
+@test "claude_install renders floor.json's bytes as the managed drop-in through sudo, mode 644, with molt's sidecar, and a second run writes nothing" {
+    setup_claude
+    setup_floor
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: managed floor: $FLOOR is missing"
+    run claude_install
+    assert_success
+    assert_output_contains "Rendered: $FLOOR_JSON -> $FLOOR"
+    cmp "$FLOOR_JSON" "$FLOOR"
+    [ "$(test_file_mode "$FLOOR")" = 644 ]
+    [ "$(test_file_mode "$FLOOR.molt-rendered")" = 644 ]
+    grep -q "^digest " "$FLOOR.molt-rendered"
+    grep -q "^sudo install -m 644 .* $FLOOR\$" "$SUDO_LOG"
+    run claude_check
+    assert_success
+    run claude_verify
+    assert_success
+    rm "$SUDO_LOG"
+    run claude_install
+    assert_success
+    refute_output_contains "molt-floor.json"
+    [ ! -e "$SUDO_LOG" ]
+
+    printf '{"permissions": {"deny": ["Read(~/.ssh/id_*)"]}}\n' > "$FLOOR_JSON"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: managed floor: $FLOOR is not $FLOOR_JSON"
+    run claude_install
+    assert_success
+    cmp "$FLOOR_JSON" "$FLOOR"
+
+    # A drop-in that cannot be read is named, not taken for a stale one.
+    chmod 000 "$FLOOR"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: managed floor: $FLOOR could not be compared with $FLOOR_JSON"
+    run claude_install
+    assert_failure
+    assert_output_contains "claude: managed floor: $FLOOR could not be compared with $FLOOR_JSON, so nothing was written"
+    chmod 644 "$FLOOR"
+}
+
+# AT-9281239d.2 (ST29c4320 AC-9281239d.1).
+@test "a sleeve takes the floor with no agent and no declared config dir; one that does not enable claude, or has no floor.json, takes none and asks for no sudo; and one molt did not write is left wherever it is" {
+    setup_claude
+    setup_floor
+    enable_only claude
+    run claude_install
+    assert_success
+    cmp "$FLOOR_JSON" "$FLOOR"
+    rm -r "$BATS_TEST_TMPDIR/managed" "$SUDO_LOG"
+
+    enable_only env
+    run claude_check
+    assert_success
+    run claude_install
+    assert_success
+    [ ! -e "$BATS_TEST_TMPDIR/managed" ]
+    [ ! -e "$SUDO_LOG" ]
+
+    enable_only claude
+    mv "$FLOOR_JSON" "$BATS_TEST_TMPDIR/floor.json"
+    run claude_check
+    assert_success
+    run claude_install
+    assert_success
+    [ ! -e "$BATS_TEST_TMPDIR/managed" ]
+    [ ! -e "$SUDO_LOG" ]
+
+    mkdir -p "$(dirname "$FLOOR")"
+    echo '{"permissions": {"deny": ["Bash(theirs)"]}}' > "$FLOOR"
+    run claude_check
+    assert_success
+    run claude_install
+    assert_success
+    # Nor is it replaced where the floor should be.
+    mv "$BATS_TEST_TMPDIR/floor.json" "$FLOOR_JSON"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: managed floor: $FLOOR was not written by molt, which leaves it"
+    run claude_install
+    assert_failure
+    assert_output_contains "claude: managed floor: $FLOOR was not written by molt, which leaves it, so the floor is not in place"
+    [ "$(cat "$FLOOR")" = '{"permissions": {"deny": ["Bash(theirs)"]}}' ]
+    [ ! -e "$SUDO_LOG" ]
+}
+
+# AT-9281239d.3 (ST29c4320 AC-9281239d.1).
+@test "a move of Claude Code's state that refuses does not keep the floor from the sleeve, and check names both" {
+    setup_declared
+    setup_floor
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: Claude Code's state is still in"
+    assert_output_contains "claude: managed floor: $FLOOR is missing"
+    fake_processes "4242 claude"
+    run claude_install
+    assert_failure
+    assert_output_contains "Claude Code is running"
+    assert_output_contains "if any, and Claude Code's state was not changed"
+    [ "$(cat "$HOME/.claude/projects/session.jsonl")" = "transcript" ]
+    cmp "$FLOOR_JSON" "$FLOOR"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: Claude Code's state is still in"
+    refute_output_contains "managed floor"
+}
+
+# AT-9281239d.4 (ST29c4320 AC-9281239d.2).
+@test "claude_install removes an older molt's molt-sysadm.json once molt-floor.json is in place and reads right, keeps it when sudo refuses or writes nothing, and leaves one molt did not write" {
+    setup_claude
+    setup_floor
+    add_older_floor
+    local older installed removed
+    older="$(cat "$OLDER")"
+    FAKE_SUDO_STATUS=1 run claude_install
+    assert_failure
+    assert_output_contains "claude: managed floor: sudo could not install $FLOOR.molt-rendered"
+    # A sudo that succeeds and does nothing.
+    mkdir "$BATS_TEST_TMPDIR/idle"
+    printf '#!/bin/sh\necho "sudo $*" >> "%s"\n' "$SUDO_LOG" > "$BATS_TEST_TMPDIR/idle/sudo"
+    chmod +x "$BATS_TEST_TMPDIR/idle/sudo"
+    PATH="$BATS_TEST_TMPDIR/idle:$PATH" run claude_install
+    assert_failure
+    assert_output_contains "claude: managed floor: after its install, $FLOOR is missing"
+    run grep "rm -f" "$SUDO_LOG"
+    assert_failure
+    [ ! -e "$FLOOR" ]
+    [ "$(cat "$OLDER")" = "$older" ]
+    [ -f "$OLDER.molt-rendered" ]
+
+    rm "$SUDO_LOG"
+    run claude_install
+    assert_success
+    assert_output_contains "Removed the older floor: $OLDER"
+    cmp "$FLOOR_JSON" "$FLOOR"
+    [ ! -e "$OLDER" ]
+    [ ! -e "$OLDER.molt-rendered" ]
+    installed="$(grep -n "^sudo install -m 644 .* $FLOOR\$" "$SUDO_LOG" | cut -d: -f1)"
+    removed="$(grep -n "^sudo rm -f $OLDER $OLDER.molt-rendered\$" "$SUDO_LOG" | cut -d: -f1)"
+    [ "$installed" -lt "$removed" ]
+    run claude_check
+    assert_success
+
+    # One beside a floor that is right already is named until it goes.
+    add_older_floor
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: managed floor: $OLDER is an older molt's floor, which $FLOOR replaces: molt upgrade removes it"
+    FAKE_SUDO_STATUS=1 run claude_install
+    assert_failure
+    assert_output_contains "claude: managed floor: sudo could not remove $OLDER $OLDER.molt-rendered"
+    cmp "$FLOOR_JSON" "$FLOOR"
+    [ "$(cat "$OLDER")" = "$older" ]
+
+    rm "$OLDER.molt-rendered"
+    run claude_check
+    assert_success
+    run claude_install
+    assert_success
+    [ "$(cat "$OLDER")" = "$older" ]
+}
+
+# AT-9281239d.5 (ST29c4320 AC-9281239d.3).
+@test "with no floor.json, check and install name the floor molt wrote, and the older molt's, each with what puts it right, and remove nothing" {
+    setup_claude
+    setup_floor
+    claude_install >/dev/null
+    rm "$FLOOR_JSON" "$SUDO_LOG"
+    add_older_floor
+    local why="claude: managed floor: $FLOOR is molt's, and there is no $FLOOR_JSON: put the file back, or remove $FLOOR and its sidecar by hand"
+    local why_older="claude: managed floor: $OLDER is an older molt's floor, and there is no $FLOOR_JSON to replace it: pull the user repo, or move config/agents/roles/sysadm/floor.json there, then run molt upgrade"
+    run claude_check
+    assert_failure
+    assert_output_contains "$why"
+    assert_output_contains "$why_older"
+    run claude_install
+    assert_success
+    assert_output_contains "$why"
+    assert_output_contains "$why_older"
+    [ -f "$FLOOR" ]
+    [ -f "$FLOOR.molt-rendered" ]
+    [ -f "$OLDER" ]
+    [ -f "$OLDER.molt-rendered" ]
+    [ ! -e "$SUDO_LOG" ]
+}
+
+# AT-9281239d.6 (ST29c4320 AC-9281239d.3).
+@test "a floor.json that is not one object holding only permissions.deny fails check and install naming it, writes and removes nothing, and stops nothing else of the install" {
+    setup_claude
+    setup_floor
+    add_older_floor
+    local bad why="claude: managed floor: $FLOOR_JSON is not one object holding only permissions.deny, a list of strings"
+    for bad in '' '[]' '"deny"' '{"permissions": {"deny": ["Read(x)"]}} {}' \
+        '{"permissions": {"deny": ["Read(x)"], "allow": ["Bash(y)"]}}' \
+        '{"permissions": {"deny": [1]}}' '{"permissions": {"deny": "Read(x)"}}' \
+        '{"permissions": {"deny": []}, "model": "opus"}'; do
+        printf '%s\n' "$bad" > "$FLOOR_JSON"
+        rm -f "$HOME/.claude/keybindings.json"
+        run claude_check
+        assert_failure
+        assert_output_contains "$why"
+        run claude_install
+        assert_failure
+        assert_output_contains "$why, so nothing was written"
+        refute_output_contains "Liberator complete: claude"
+        assert_symlink_exists "$HOME/.claude/keybindings.json" "$TEST_USER_REPO/config/claude/keybindings.json"
+        [ ! -e "$FLOOR" ]
+        [ -f "$OLDER" ]
+        [ ! -e "$SUDO_LOG" ]
+    done
 }

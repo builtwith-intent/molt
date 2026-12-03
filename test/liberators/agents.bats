@@ -23,7 +23,7 @@ setup_agents() {
     # real config dir is read.
     export CLAUDE_CONFIG_DIR="$BATS_TEST_TMPDIR/claude-config"
     install_fake_sudo
-    export FLOOR="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-sysadm.json"
+    export FLOOR="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-floor.json"
     # macOS, which takes no sandbox profile, on every runner, so an ops or docs
     # agent here asks nothing of AppArmor; the sandbox's tests say linux.
     eval 'molt_platform() { echo macos; }'
@@ -41,7 +41,6 @@ EOF
     # No MOLT_HOSTNAME here: the liberator exports it, so a sleeve whose vars.sh
     # does not declare it renders its name all the same.
     echo 'export MOLT_FONT_SIZE=12' > "$INSTANCE/vars.sh"
-    printf '%s\n' '{' '  "permissions": { "deny": ["Read(~/.ssh/id_*)", "Read(~/.aws/credentials)"] }' '}' > "$ROLE/floor.json"
     write_manifest '[[agent]]' 'role = "sysadm"'
 
     export NAME="$SLEEVE-sysadm"
@@ -51,6 +50,12 @@ EOF
 # This sleeve's molt.toml, holding the lines given after its [stack] table.
 write_manifest() {
     printf '%s\n' '[stack]' 'name = "test-stack"' '' "$@" > "$INSTANCE/molt.toml"
+}
+
+# The managed floor's drop-in, as the claude liberator leaves it.
+add_floor() {
+    mkdir -p "$(dirname "$FLOOR")"
+    echo '{"permissions": {"deny": ["Read(~/.ssh/id_*)", "Read(~/.aws/credentials)"]}}' > "$FLOOR"
 }
 
 # A line of molt agent config's permissions, as it prints them.
@@ -609,9 +614,9 @@ with_role_files_unlisted() {
 @test "the permissions in effect are every rule from every layer, deny first, each tagged with its layer" {
     # AT037 (ST0006 AC006).
     setup_agents
-    declare_config_dir
     agents_install >/dev/null
-    mkdir -p "$BATS_TEST_TMPDIR/managed/managed-settings.d" "$CLAUDE_CONFIG_DIR"
+    add_floor
+    mkdir -p "$CLAUDE_CONFIG_DIR"
     echo '{"permissions": {"deny": ["Bash(sudo rm:*)"]}}' > "$BATS_TEST_TMPDIR/managed/managed-settings.json"
     echo '{"permissions": {"deny": ["Edit(/etc/**)"]}}' > "$BATS_TEST_TMPDIR/managed/managed-settings.d/50-sysadm.json"
     echo '{"permissions": {"allow": ["Bash(git status)"], "ask": ["Bash(git push:*)"]}, "model": "opus"}' > "$CLAUDE_CONFIG_DIR/settings.json"
@@ -882,60 +887,15 @@ EOF
 
 # --- The managed floor (WP06) ---
 
-# An ops role, the sysadm role's files under another name, so a sleeve can have
-# an agent and no sysadm.
-_ops_role() {
-    mkdir -p "$TEST_USER_REPO/config/agents/roles/ops"
-    cp "$ROLE/AGENTS.md.tmpl" "$ROLE/settings.json.tmpl" "$TEST_USER_REPO/config/agents/roles/ops/"
-}
-
-@test "agents install renders floor.json's bytes as the managed drop-in through sudo, mode 644, with molt's sidecar, and a second run writes nothing" {
-    # AT068 (ST0006 AC010).
-    setup_agents
-    declare_config_dir
-    run agents_check
-    assert_failure
-    assert_output_contains "agents: managed floor: $FLOOR is missing"
-    run agents_install
-    assert_success
-    assert_output_contains "Rendered: $ROLE/floor.json -> $FLOOR"
-    cmp "$ROLE/floor.json" "$FLOOR"
-    [ "$(test_file_mode "$FLOOR")" = 644 ]
-    [ "$(test_file_mode "$FLOOR.molt-rendered")" = 644 ]
-    grep -q "^digest " "$FLOOR.molt-rendered"
-    grep -q "^sudo install -m 644 .* $FLOOR\$" "$BATS_TEST_TMPDIR/sudo.log"
-    run agents_check
-    assert_success
-    rm -f "$BATS_TEST_TMPDIR/sudo.log"
-    run agents_install
-    assert_success
-    refute_output_contains "molt-sysadm.json"
-    [ ! -e "$BATS_TEST_TMPDIR/sudo.log" ]
-
-    printf '{"permissions": {"deny": ["Read(~/.ssh/id_*)"]}}\n' > "$ROLE/floor.json"
-    run agents_check
-    assert_failure
-    assert_output_contains "agents: managed floor: $FLOOR is not $ROLE/floor.json"
-    run agents_install
-    assert_success
-    cmp "$ROLE/floor.json" "$FLOOR"
-
-    # A drop-in that cannot be read is named, not taken for a stale one.
-    chmod 000 "$FLOOR"
-    run agents_check
-    assert_failure
-    assert_output_contains "agents: managed floor: $FLOOR could not be compared with $ROLE/floor.json"
-    run agents_install
-    assert_failure
-    assert_output_contains "$FLOOR could not be compared with $ROLE/floor.json, so nothing was written"
-    chmod 644 "$FLOOR"
-}
+# AT068 (ST0006 AC010), AT070 (ST0006 AC017) and AT071 (ST0006 AC018) tested the
+# floor's install here. The claude liberator installs it now, and claude.bats
+# tests that (ST29c4320/9281).
 
 @test "molt agent config shows the floor's rules tagged managed above the user layer where it is, and no managed rule where it is not" {
     # AT069 (ST0006 AC010).
     setup_agents
-    declare_config_dir
     agents_install >/dev/null
+    add_floor
     mkdir -p "$CLAUDE_CONFIG_DIR"
     echo '{"permissions": {"deny": ["Bash(curl:*)"]}}' > "$CLAUDE_CONFIG_DIR/settings.json"
     run cmd_agent config "$NAME"
@@ -946,112 +906,21 @@ _ops_role() {
     [ "$(printf '%s\n' "$output" | grep -n 'Read(~/.aws/credentials)' | cut -d: -f1)" -lt \
       "$(printf '%s\n' "$output" | grep -n 'Bash(curl:\*)' | cut -d: -f1)" ]
 
-    _ops_role
-    write_manifest '[[agent]]' 'role = "ops"'
-    agents_install >/dev/null
-    run cmd_agent config "$SLEEVE-ops"
+    rm "$FLOOR"
+    run cmd_agent config "$NAME"
     assert_success
     run grep -c managed <<< "$(printf '%s\n' "$output" | grep -E '^    (deny|ask|allow) ')"
     [ "$output" = 0 ]
 }
 
-@test "with no enabled sysadm agent, or no declared config dir, install renders no floor and removes molt's, and leaves, naming it, one molt did not write" {
-    # AT070 (ST0006 AC017).
-    setup_agents
-    local vars="$INSTANCE/vars.sh"
-    cp "$vars" "$BATS_TEST_TMPDIR/vars.sh"
-    # A sysadm agent on a sleeve that declares no config dir gets no floor.
-    run agents_install
-    assert_success
-    [ ! -e "$FLOOR" ]
-    declare_config_dir
-    agents_install >/dev/null
-    [ -f "$FLOOR.molt-rendered" ]
-    # A vars.sh that cannot be read is a failure, not a sleeve with no floor:
-    # molt's floor stays.
-    echo 'if then' >> "$vars"
-    run molt_agent_floor_state
-    assert_failure
-    assert_output_contains "MOLT_CLAUDE_CONFIG_DIR could not be read: $vars does not parse"
-    run agents_install
-    assert_failure
-    [ -f "$FLOOR" ]
-    [ -f "$FLOOR.molt-rendered" ]
-    cp "$BATS_TEST_TMPDIR/vars.sh" "$vars"
-    run agents_check
-    assert_failure
-    assert_output_contains "agents: managed floor: $FLOOR is molt's, and this sleeve carries no floor: it has no enabled sysadm agent, or declares no MOLT_CLAUDE_CONFIG_DIR"
-    run agents_install
-    assert_success
-    assert_output_contains "Removed the managed floor: $FLOOR"
-    [ ! -e "$FLOOR" ]
-    [ ! -e "$FLOOR.molt-rendered" ]
-
-    declare_config_dir
-    _ops_role
-    write_manifest '[[agent]]' 'role = "ops"'
-    run agents_install
-    assert_success
-    [ ! -e "$FLOOR" ]
-
-    write_manifest '[[agent]]' 'role = "sysadm"'
-    agents_install >/dev/null
-    write_manifest '[[agent]]' 'role = "sysadm"' 'enabled = false' '' '[[agent]]' 'role = "ops"'
-    run agents_check
-    assert_failure
-    assert_output_contains "agents: managed floor: $FLOOR is molt's, and this sleeve carries no floor: it has no enabled sysadm agent, or declares no MOLT_CLAUDE_CONFIG_DIR"
-    run agents_install
-    assert_success
-    assert_output_contains "Removed the managed floor: $FLOOR"
-    [ ! -e "$FLOOR" ]
-    [ ! -e "$FLOOR.molt-rendered" ]
-
-    echo '{"permissions": {"deny": ["Bash(theirs)"]}}' > "$FLOOR"
-    run agents_check
-    assert_success
-    run agents_install
-    assert_success
-    assert_output_contains "agents: managed floor: $FLOOR was not written by molt, which leaves it"
-    [ "$(cat "$FLOOR")" = '{"permissions": {"deny": ["Bash(theirs)"]}}' ]
-
-    # Nor is one molt did not write replaced where the floor is wanted.
-    write_manifest '[[agent]]' 'role = "sysadm"'
-    run agents_install
-    assert_failure
-    assert_output_contains "$FLOOR was not written by molt, which leaves it, so the floor is not in place"
-    [ "$(cat "$FLOOR")" = '{"permissions": {"deny": ["Bash(theirs)"]}}' ]
-}
-
-@test "a sysadm sleeve with no floor.json, or one that is not one object holding only permissions.deny, fails check and install naming it, and nothing is written" {
-    # AT071 (ST0006 AC018).
-    setup_agents
-    declare_config_dir
-    local bad
-    rm "$ROLE/floor.json"
-    run agents_check
-    assert_failure
-    assert_output_contains "agents: managed floor: a sysadm agent needs its managed floor, and there is no $ROLE/floor.json"
-    run agents_install
-    assert_failure
-    assert_output_contains "there is no $ROLE/floor.json, so nothing was written"
-    [ ! -e "$AGENT_HOME" ]
-    [ ! -e "$BATS_TEST_TMPDIR/managed" ]
-    for bad in '' '[]' '"deny"' '{"permissions": {"deny": ["Read(x)"]}} {}' \
-        '{"permissions": {"deny": ["Read(x)"], "allow": ["Bash(y)"]}}' \
-        '{"permissions": {"deny": [1]}}' '{"permissions": {"deny": "Read(x)"}}' \
-        '{"permissions": {"deny": []}, "model": "opus"}'; do
-        printf '%s\n' "$bad" > "$ROLE/floor.json"
-        run agents_check
-        assert_failure
-        assert_output_contains "agents: managed floor: $ROLE/floor.json is not one object holding only permissions.deny, a list of strings"
-        run agents_install
-        assert_failure
-        [ ! -e "$AGENT_HOME" ]
-        [ ! -e "$BATS_TEST_TMPDIR/managed" ]
-    done
-}
-
 # --- The sandbox profile (issue 0032) ---
+
+# An ops role, the sysadm role's files under another name, so a sleeve can have
+# an agent that needs the profile.
+_ops_role() {
+    mkdir -p "$TEST_USER_REPO/config/agents/roles/ops"
+    cp "$ROLE/AGENTS.md.tmpl" "$ROLE/settings.json.tmpl" "$TEST_USER_REPO/config/agents/roles/ops/"
+}
 
 # A Linux sleeve with an ops agent, AppArmor in the test directory, and the
 # distro's profile there as Ubuntu ships it, standing in as a line of text.
@@ -1117,7 +986,7 @@ _sandbox_sleeve() {
 @test "the managed floor is the test's: molt_claude_managed_dir answers MOLT_CLAUDE_MANAGED_DIR, in this shell and in a fresh one, and the platform's root-owned dir without it (issue 0061)" {
     setup_agents
     [ "$MOLT_CLAUDE_MANAGED_DIR" = "$BATS_TEST_TMPDIR/managed" ]
-    [ "$(molt_agent_floor_target)" = "$FLOOR" ]
+    [ "$(molt_claude_floor_target)" = "$FLOOR" ]
     local libs='source "$MOLT_LIB_DIR/constants.sh"; source "$MOLT_LIB_DIR/molt.sh"'
     run bash -c "$libs; molt_claude_managed_dir"
     assert_success
@@ -1176,7 +1045,6 @@ _sandbox_sleeve() {
     [ "$(test_file_mode "$ORIG")" = 644 ]
     grep -q "^sudo apparmor_parser -r $PROFILE\$" "$BATS_TEST_TMPDIR/sudo.log"
     [ "$(cat "$BATS_TEST_TMPDIR/apparmor.log")" = "$(printf 'apparmor_parser -Q -K -I %s %s\napparmor_parser -r %s' "$BATS_TEST_TMPDIR/apparmor.d" "$PROFILE_SRC" "$PROFILE")" ]
-    [ ! -e "$FLOOR" ]
     run agents_check
     assert_success
     rm -f "$BATS_TEST_TMPDIR/sudo.log" "$BATS_TEST_TMPDIR/apparmor.log"

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # claude.sh — Liberator: Claude Code configuration
 # Frees you from re-teaching every sleeve the same keybindings, rules, skills and status
-# line, and, on a sleeve that declares MOLT_CLAUDE_CONFIG_DIR, from Claude Code
-# keeping its state in $HOME (ST0006).
+# line, from a session that reads what your managed floor denies, and, on a sleeve that
+# declares MOLT_CLAUDE_CONFIG_DIR, from Claude Code keeping its state in $HOME (ST0006).
 
 # Every link claude_install makes, one "source<TAB>target" line each, for the
 # sources the user repo has. check, install and verify all read this one list.
@@ -845,7 +845,7 @@ _claude_relocate() {
 }
 
 # Says that CLAUDE_CONFIG_DIR was not handed over and, unless $1 is "changed",
-# that nothing else was changed either: a refusal before anything was written.
+# that Claude Code's state was not changed: a refusal before any of it was.
 # The env liberator still runs after this one, and claude_env_pairs then gives
 # it what env.sh already publishes, so env.sh and the GUI file may be rewritten
 # in the same run, with the old value or none (ac, 24 Oct, C11).
@@ -854,7 +854,7 @@ _claude_unpublished() {
   if [[ "${1:-}" == "changed" ]]; then
     molt_error "claude: CLAUDE_CONFIG_DIR was not handed over: $kept"
   else
-    molt_error "claude: CLAUDE_CONFIG_DIR was not handed over: $kept, and nothing else was changed"
+    molt_error "claude: CLAUDE_CONFIG_DIR was not handed over: $kept, and Claude Code's state was not changed"
   fi
 }
 
@@ -935,10 +935,10 @@ _claude_report_home_paths() {
   return 1
 }
 
-# Reports, through $1 (molt_info or molt_error) after the prefix $2, everything
-# standing between this sleeve and the Claude Code config the user repo $3
-# declares. Returns non-zero when it reported anything.
-_claude_report_faults() {
+# Reports, through $1 after the prefix $2, everything standing between this
+# sleeve and the state and config of Claude Code the user repo $3 declares, but
+# for its managed floor. Returns non-zero when it reported anything.
+_claude_report_dir_faults() {
   local log="$1" prefix="$2" user_repo="$3" dir state why fault items verb=is ok=0
   if ! dir="$(_claude_declared_dir)"; then
     "$log" "${prefix}$dir"
@@ -997,6 +997,65 @@ _claude_report_faults() {
   return $ok
 }
 
+# Reports, through $1 (molt_info or molt_error) after the prefix $2, everything
+# standing between this sleeve and the Claude Code config the user repo $3
+# declares. Returns non-zero when it reported anything.
+_claude_report_faults() {
+  local log="$1" prefix="$2" user_repo="$3" ok=0
+  _claude_report_dir_faults "$log" "$prefix" "$user_repo" || ok=1
+  # Last: doctor shows only part of a failing check's report, and has a check of
+  # its own for the floor.
+  molt_report_faults "$log" "$prefix" "managed floor" "$(molt_claude_floor_faults)" || ok=1
+  return $ok
+}
+
+# Puts this sleeve's managed floor right. Where it is missing or stale, installs
+# floor.json's bytes as the drop-in, its sidecar first, so a drop-in beside
+# molt's sidecar is always one molt wrote, and reads it back. Then, the drop-in
+# being right, removes the one an older molt wrote, so the sleeve is never
+# without both. Fails, writing nothing, where floor.json cannot be installed, or
+# the drop-in is one molt did not write. On a sleeve that takes no floor, writes
+# and removes nothing, and names each drop-in of molt's that is there.
+_claude_floor() {
+  local state target retired src why
+  target="$(molt_claude_floor_target)"
+  if ! state="$(molt_claude_floor_state)"; then
+    molt_error "claude: managed floor: $state, so nothing was written"
+    return 1
+  fi
+  case "$state" in
+    current) ;;
+    missing | stale)
+      if ! src="$(molt_claude_floor_source)"; then
+        molt_error "claude: managed floor: the user repo cannot be found, so nothing was written"
+        return 1
+      fi
+      if ! why="$(molt_root_file_install "$src" "$target")"; then
+        molt_error "claude: managed floor: $why"
+        return 1
+      fi
+      if [[ "$(molt_claude_floor_state)" != current ]]; then
+        molt_error "claude: managed floor: after its install, $(molt_claude_floor_faults)"
+        return 1
+      fi
+      molt_info "Rendered: $src -> $target" ;;
+    foreign)
+      molt_error "claude: managed floor: $(molt_tilde "$target") was not written by molt, which leaves it, so the floor is not in place"
+      return 1 ;;
+    *)
+      molt_report_faults molt_warn "claude: " "managed floor" "$(molt_claude_floor_faults "$state")" || true
+      return 0 ;;
+  esac
+
+  molt_claude_floor_retired_here || return 0
+  retired="$(molt_claude_floor_retired)"
+  if ! why="$(molt_root_file_remove "$retired")"; then
+    molt_error "claude: managed floor: $why"
+    return 1
+  fi
+  molt_info "Removed the older floor: $(molt_tilde "$retired")"
+}
+
 claude_check() {
   local user_repo
   user_repo="$(molt_find_user_repo 2>/dev/null || echo "")"
@@ -1005,8 +1064,12 @@ claude_check() {
 }
 
 claude_install() {
-  local user_repo dir links manifest statusline attribution
+  local user_repo dir links manifest statusline attribution floored=true
   user_repo="$(molt_find_user_repo)" || return 1
+
+  # First: the floor waits for nothing below that refuses. Nor does anything
+  # below wait for it: where it fails, this run fails at its end.
+  _claude_floor || floored=false
 
   if ! dir="$(_claude_declared_dir)"; then
     molt_error "claude: $dir"
@@ -1040,7 +1103,8 @@ claude_install() {
   manifest="$(_claude_ccstatusline_manifest "$user_repo")"
   statusline="$(_claude_statusline "$user_repo")"
   attribution="$(_claude_attribution "$user_repo")"
-  if [[ -z "$links" && -z "$manifest" && -z "$statusline" && -z "$attribution" && -z "$dir" ]]; then
+  if [[ -z "$links" && -z "$manifest" && -z "$statusline" && -z "$attribution" && -z "$dir" ]] \
+      && molt_claude_floor_none >/dev/null; then
     molt_warn "claude: nothing to manage -- $user_repo/config has no Claude Code config"
   fi
 
@@ -1060,6 +1124,7 @@ claude_install() {
   fi
   # Last: a refused skill leaves out only itself, and the run fails naming it.
   _claude_report_refused_skills molt_error "claude: " "$user_repo" || return 1
+  $floored || return 1
   molt_info "Liberator complete: claude"
 }
 
