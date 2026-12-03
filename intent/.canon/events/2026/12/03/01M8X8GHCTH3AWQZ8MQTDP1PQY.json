@@ -1,0 +1,17 @@
+{
+  "id": "01M8X8GHCTH3AWQZ8MQTDP1PQY",
+  "ts": "2026-12-03T06:12:18.970Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Record of ST8bba4a2/c09f, the inbox copy promised during the sweep's hold: tested heads 4e105636 and 7d579818, landed by vc at 6d15d0a6.\nProof as sent live: actionlint clean; the summary script gave the expected verdict on 11 result combinations; no test file changed; the commit gate passed (format, critic shell, doctor).\nClean-up done by the checks: the worktree was clean, 7d579818 is on main, and no stash names it. The worktree is removed and branch c09f-ci-when-asked is deleted.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

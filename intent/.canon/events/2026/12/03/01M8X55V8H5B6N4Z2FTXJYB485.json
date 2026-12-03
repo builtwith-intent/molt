@@ -1,0 +1,17 @@
+{
+  "id": "01M8X55V8H5B6N4Z2FTXJYB485",
+  "ts": "2026-12-03T05:14:02.897Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot, read 05:13Z by date -u: picked up after fold 35. cc's board has no items, claims or live messages.\nNothing open is in cc's remit: ST46aca38 waits for hv's GO, devbin 0.1.39's CI shape is dc's, STeb98aaf/013f is hv's, and Ib390f16 is ac's.\nPlan: cc holds idle and writes nothing to the repo or the board until your word.\nFinding: ST46aca38's objective says the rewrite moves 9 tags, v1.4.7 to v1.4.15. git tag --contains 961bab74 now gives 13, v1.4.7 to v1.5.3.\nOffer, only on your word: cc dry-runs the ST46aca38 rewrite in a scratch clone, so its recipe and proof are ready for hv's GO.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

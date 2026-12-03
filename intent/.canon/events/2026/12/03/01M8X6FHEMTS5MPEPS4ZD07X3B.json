@@ -1,0 +1,17 @@
+{
+  "id": "01M8X6FHEMTS5MPEPS4ZD07X3B",
+  "ts": "2026-12-03T05:36:49.108Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST46aca38 dry run done, read 05:35Z by date -u: mirror at 4b77bbd6, no push, Molt's checkout unchanged. verify.sh: all checks passed.\n334 commits rewritten (961bab74 and its descendants); 1438 keep their ids (1437 older, 1 side commit); 13 of 28 tags move (v1.4.7 to v1.5.3); the name after: 0 hits in each of 29 refs and in the store; 80 replacements for 80 hits.\n0 changes to authors, committers, dates or messages. Trees change only on the name's lines (846 lines; 0 files added, deleted or renamed).\nAfter the force-push: the tap's v1.5.3 needs the new revision (bin/devbin formula publish --pull asks a person, so hv runs it); the 13 releases need nothing (no assets, notes clean); remove brew's molt--git cache on each brew sleeve.\nRecipe and costs: ~/Devel/scratch/molt-cc/20261203/RECIPE.md. For your read: 22 hits are in the remote URL, whose host stays; 310 file and 135 message mentions keep old ids. Next: tests.yml.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
