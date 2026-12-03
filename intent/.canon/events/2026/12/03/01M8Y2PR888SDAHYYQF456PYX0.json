@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y2PR888SDAHYYQF456PYX0",
+  "ts": "2026-12-03T13:50:05.576Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST29c4320/9281 (A): the rest waits until hv gives the word for the Molt release that carries merge 2435c04f. The Molt half is on main at 2435c04f (branch tip 5b75e70f), with rows AT-9281239d.1 to .7 green. Then, each on vc's go, in PLAN.md's order (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, part 3): Molt-matts commit 1 just before the cut, with molt doctor (1.5.3) on rhadamanth read first; the cut; molt upgrade on rhadamanth, gyges and kovacs; the doctor of each and the one end-to-end run on rhadamanth (AC-9281239d.7 and .8); then Molt-matts commit 2 (AC-9281239d.6). The removal step in _claude_floor goes one release after that, under an issue that 9281's close opens (A5). AS-BUILT.md beside the plan has the differences and the runs."
+  }
+}

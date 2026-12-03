@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 12:09Z
+heartbeat_at: 2026-12-03 13:50Z
 status: active
-focus: "3 Dec: ST29c4320/9281 (A): cc builds the Molt half in a worktree, on vc's GO."
+focus: "3 Dec: ST29c4320/9281 (A): the Molt half is on main (2435c04f), rows green. The rest waits for the release, on hv's word."
 claims: [ST29c4320f3199baf3/9281239d]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST29c4320f3199baf3/9281239d]
 
 ## DOING
 
-- ST29c4320/9281 (A): the Molt half of PLAN.md (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md), on vc's GO (hv decision 71, read by vc by 11:53:43Z, and its light-run GO). Banked unfinished at 73ed25cc on st29-9281-floor, worktree $TMPDIR/molt-wt/st29-9281-floor. Written: lib/molt.sh, lib/agent.sh, liberators/agents.sh, liberators/claude.sh, and the tests in claude.bats, agents.bats and molt.bats. No test was run. Next, in order: (1) the guide, the README row, MODULES.md, CHANGELOG and test/manual/sandbox-creds.sh (PLAN.md, part 1); (2) grep the whole tree for molt_agent_floor, _agents_floor, molt-sysadm and roles/sysadm/floor, and read each hit; (3) the rows AT-9281239d.1 to .7 red, with a note that the functions are absent at f0bf4fd5; (4) the light runs, bin/devbin test suite on claude, agents and ../molt, each booked with the Desk, and after a red only the file that failed; (5) one heavy run, bin/devbin test all, on the final branch, booked; (6) the branch, the sha, the diff's size and the result to vc, and the rows green. One text differs from PLAN.md part 5: with no user repo, doctor's line names the drop-in first. A floor that fails is proved not to stop the links in the test of row .6, not of row .3. No cut, push or upgrade, and no Molt-matts commit. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST29c4320/9281 (A): the rest waits until hv gives the word for the Molt release that carries merge 2435c04f. The Molt half is on main at 2435c04f (branch tip 5b75e70f), with rows AT-9281239d.1 to .7 green. Then, each on vc's go, in PLAN.md's order (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, part 3): Molt-matts commit 1 just before the cut, with molt doctor (1.5.3) on rhadamanth read first; the cut; molt upgrade on rhadamanth, gyges and kovacs; the doctor of each and the one end-to-end run on rhadamanth (AC-9281239d.7 and .8); then Molt-matts commit 2 (AC-9281239d.6). The removal step in _claude_floor goes one release after that, under an issue that 9281's close opens (A5). AS-BUILT.md beside the plan has the differences and the runs.
 
 ## Watch-outs
 

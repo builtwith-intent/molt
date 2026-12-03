@@ -1,10 +1,10 @@
 {
   "id": "AT-9281239d.3",
   "kind": "test",
-  "file": "test/liberators/claude.bats",
+  "file": "test/liberators/claude.bats:1612",
   "covers": [
     "AC-9281239d.1"
   ],
-  "status": "red",
-  "note": "Red at f0bf4fd5, with no run: the functions that the test needs (molt_claude_floor_* and _claude_floor) are absent there."
+  "status": "green",
+  "note": "Red at f0bf4fd5, with no run: the functions that the test needs (molt_claude_floor_* and _claude_floor) are absent there. Green at 5b75e70f, 3 Dec 2026: bin/devbin test suite claude, 69 passed, ended 12:42:54Z, then bin/devbin test all, 690 passed under each bash, ended 13:47:16Z. Landed as 2435c04f."
 }

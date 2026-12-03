@@ -1,10 +1,10 @@
 {
   "id": "AT-9281239d.7",
   "kind": "test",
-  "file": "test/molt.bats",
+  "file": "test/molt.bats:1434",
   "covers": [
     "AC-9281239d.4"
   ],
-  "status": "red",
-  "note": "Red at f0bf4fd5, with no run: the functions that the test needs (molt_claude_floor_* and _claude_floor) are absent there."
+  "status": "green",
+  "note": "Red at f0bf4fd5, with no run: the functions that the test needs (molt_claude_floor_* and _claude_floor) are absent there. Green at 5b75e70f, 3 Dec 2026: bin/devbin test suite ../molt, 99 passed, ended 13:04:38Z, then bin/devbin test all, 690 passed under each bash, ended 13:47:16Z. Landed as 2435c04f."
 }
