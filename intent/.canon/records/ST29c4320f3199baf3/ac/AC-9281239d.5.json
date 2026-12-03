@@ -1,0 +1,8 @@
+{
+  "id": "AC-9281239d.5",
+  "text": "The agents liberator reads, writes and reports no floor. The guide, README, MODULES.md, CHANGELOG and test/manual/sandbox-creds.sh describe the floor where it is.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -3,17 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 10:29Z
+heartbeat_at: 2026-12-03 11:56Z
 status: active
-focus: "3 Dec: fold 37. cc has no work in flight. It holds for vc's word."
-claims: []
+focus: "3 Dec: ST29c4320/9281 (A): cc builds the Molt half in a worktree, on vc's GO."
+claims: [ST29c4320f3199baf3/9281239d]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- ST29c4320/9281 (A): build the Molt half of PLAN.md (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md) in a worktree, on vc's GO (hv decision 71, read by vc by 11:53:43Z). cc also writes the guide and the README row. No cut, push or upgrade, and no Molt-matts commit. Each run is booked with the Desk, and one heavy run, bin/devbin test all, is at landing. Then the branch, the sha, the diff's size and the result go to vc.
 
 ## TODO
 

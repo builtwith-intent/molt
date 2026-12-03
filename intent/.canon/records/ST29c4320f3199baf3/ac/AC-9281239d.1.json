@@ -1,0 +1,8 @@
+{
+  "id": "AC-9281239d.1",
+  "text": "On a sleeve whose molt.toml enables the claude liberator, or that has no molt.toml, the claude liberator installs the bytes of the user repo's config/claude/floor.json as managed-settings.d/molt-floor.json, through sudo, mode 644, with Molt's sidecar. It does so with or without an agent, a declared config dir or a finished move of Claude Code's state. A run that finds the floor right calls no sudo. A sleeve that does not enable claude, or whose user repo has no floor.json, gets no floor.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

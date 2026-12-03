@@ -1,0 +1,9 @@
+{
+  "id": "AT-9281239d.7",
+  "kind": "test",
+  "file": "test/molt.bats",
+  "covers": [
+    "AC-9281239d.4"
+  ],
+  "status": "to-write"
+}

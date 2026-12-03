@@ -1,0 +1,15 @@
+{
+  "id": "01M8XW6N0NJA9TDBSN33BGMWJA",
+  "ts": "2026-12-03T11:56:26.518Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST29c4320/9281 (A): build the Molt half of PLAN.md (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md) in a worktree, on vc's GO (hv decision 71, read by vc by 11:53:43Z). cc also writes the guide and the README row. No cut, push or upgrade, and no Molt-matts commit. Each run is booked with the Desk, and one heavy run, bin/devbin test all, is at landing. Then the branch, the sha, the diff's size and the result go to vc."
+  }
+}

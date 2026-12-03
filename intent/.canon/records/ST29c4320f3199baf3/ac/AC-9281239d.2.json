@@ -1,0 +1,8 @@
+{
+  "id": "AC-9281239d.2",
+  "text": "Molt removes molt-sysadm.json and its sidecar only after molt-floor.json reads the same as floor.json, in the same run, and only when the sidecar is Molt's. A refused sudo leaves what is there.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

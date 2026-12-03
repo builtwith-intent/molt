@@ -1,0 +1,8 @@
+{
+  "id": "AC-9281239d.8",
+  "text": "On rhadamanth, with the managed file as the only source, Claude Code refuses one Read of an absent path for each pattern, in Molt's folder and in one other project's folder, and finds a control path in each folder absent.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

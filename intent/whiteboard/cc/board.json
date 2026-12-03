@@ -5,10 +5,12 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "1e9584cf-f026-4854-97d7-4e5ca01596ef",
-    "heartbeat_at": "2026-12-03T10:29:04.114Z",
+    "heartbeat_at": "2026-12-03T11:56:26.835Z",
     "status": "active",
-    "focus": "3 Dec: fold 37. cc has no work in flight. It holds for vc's word.",
-    "claims": [],
+    "focus": "3 Dec: ST29c4320/9281 (A): cc builds the Molt half in a worktree, on vc's GO.",
+    "claims": [
+      "ST29c4320f3199baf3/9281239d"
+    ],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
   },
@@ -597,6 +599,14 @@
       "state": "archived",
       "archived_at": "2026-12-03T09:11:51.024Z",
       "recorded_at": "2026-12-03T09:11:47.645Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 23,
+      "text": "ST29c4320/9281 (A): build the Molt half of PLAN.md (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md) in a worktree, on vc's GO (hv decision 71, read by vc by 11:53:43Z). cc also writes the guide and the README row. No cut, push or upgrade, and no Molt-matts commit. Each run is booked with the Desk, and one heavy run, bin/devbin test all, is at landing. Then the branch, the sha, the diff's size and the result go to vc.",
+      "state": "live",
+      "recorded_at": "2026-12-03T11:56:26.518Z"
     }
   ],
   "sent": [
@@ -855,6 +865,11 @@
       "id": "01M8PFGXVFC5Q1FWABDR172M1Q",
       "sender": "vc",
       "handled_at": "2026-11-30T15:02:46.190Z"
+    },
+    {
+      "id": "01M8XTAR531K67YC9TVA7WKJW1",
+      "sender": "vc",
+      "handled_at": "2026-12-03T11:56:26.676Z"
     }
   ]
 }

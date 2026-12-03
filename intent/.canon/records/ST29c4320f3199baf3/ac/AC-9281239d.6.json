@@ -1,0 +1,8 @@
+{
+  "id": "AC-9281239d.6",
+  "text": "Molt-matts holds the list once, in config/claude/floor.json, with the 18 denies of c2be67d. No role template holds a copy of a deny, and no contract text speaks of the old floor.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

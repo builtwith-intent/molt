@@ -2,14 +2,18 @@
 wp_id: WP-9281
 title: A: the floor moves to Molt-matts' config/claude/floor.json, and the claude liberator installs it on every sleeve with Claude Code
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-9281: A: the floor moves to Molt-matts' config/claude/floor.json, and the claude liberator installs it on every sleeve with Claude Code
 
 ## Objective
 
-_(not yet written)_
+The managed floor no longer depends on a sysadm agent (hv decisions 63, 64 and 71). Its one list is the user repo's `config/claude/floor.json`. The claude liberator installs it as `managed-settings.d/molt-floor.json` on each sleeve that enables that liberator. The sysadm floor, its drop-in `molt-sysadm.json`, its code, and the role templates' copies of its two denies go. The list does not change.
+
+The Molt half is built now, and it ships with the next release that has another reason. Molt-matts commit 1 moves the list, and it is made just before that cut. Commit 2 cleans up, after `molt doctor` reads the floor as in place on rhadamanth, gyges and kovacs.
+
+The plan is ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md.
 
 ## Acceptance
 

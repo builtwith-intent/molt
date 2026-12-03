@@ -1,0 +1,9 @@
+{
+  "id": "AT-9281239d.4",
+  "kind": "test",
+  "file": "test/liberators/claude.bats",
+  "covers": [
+    "AC-9281239d.2"
+  ],
+  "status": "to-write"
+}
