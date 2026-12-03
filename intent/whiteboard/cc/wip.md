@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 11:56Z
+heartbeat_at: 2026-12-03 12:09Z
 status: active
 focus: "3 Dec: ST29c4320/9281 (A): cc builds the Molt half in a worktree, on vc's GO."
 claims: [ST29c4320f3199baf3/9281239d]
@@ -13,7 +13,7 @@ claims: [ST29c4320f3199baf3/9281239d]
 
 ## DOING
 
-- ST29c4320/9281 (A): build the Molt half of PLAN.md (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md) in a worktree, on vc's GO (hv decision 71, read by vc by 11:53:43Z). cc also writes the guide and the README row. No cut, push or upgrade, and no Molt-matts commit. Each run is booked with the Desk, and one heavy run, bin/devbin test all, is at landing. Then the branch, the sha, the diff's size and the result go to vc.
+- ST29c4320/9281 (A): the Molt half of PLAN.md (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md), on vc's GO (hv decision 71, read by vc by 11:53:43Z, and its light-run GO). Banked unfinished at 73ed25cc on st29-9281-floor, worktree $TMPDIR/molt-wt/st29-9281-floor. Written: lib/molt.sh, lib/agent.sh, liberators/agents.sh, liberators/claude.sh, and the tests in claude.bats, agents.bats and molt.bats. No test was run. Next, in order: (1) the guide, the README row, MODULES.md, CHANGELOG and test/manual/sandbox-creds.sh (PLAN.md, part 1); (2) grep the whole tree for molt_agent_floor, _agents_floor, molt-sysadm and roles/sysadm/floor, and read each hit; (3) the rows AT-9281239d.1 to .7 red, with a note that the functions are absent at f0bf4fd5; (4) the light runs, bin/devbin test suite on claude, agents and ../molt, each booked with the Desk, and after a red only the file that failed; (5) one heavy run, bin/devbin test all, on the final branch, booked; (6) the branch, the sha, the diff's size and the result to vc, and the rows green. One text differs from PLAN.md part 5: with no user repo, doctor's line names the drop-in first. A floor that fails is proved not to stop the links in the test of row .6, not of row .3. No cut, push or upgrade, and no Molt-matts commit. (edited)
 
 ## TODO
 
