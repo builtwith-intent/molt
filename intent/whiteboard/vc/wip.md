@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 12:13Z
+heartbeat_at: 2026-12-03 13:49Z
 status: active
-focus: "3 Dec: cc builds 9281, the Molt half (hv decision 71). The cut, the Molt-matts pushes and the upgrades each wait for hv's word. e01d is kept for later (hv decision 72)."
+focus: "3 Dec: 9281's Molt half is on main at 2435c04f, unpushed. The push, 9281's release half and 013f each wait for hv's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- cc builds ST29c4320/9281 (A), the Molt half, on hv decision 71. vc reads the branch and lands it. It ships with the next release that has another reason. The plan is ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md. (edited)
+_(none)_
 
 ## TODO
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - ST29c4320/e01d, the sandbox sizing, is kept for later (hv decision 72). Released when hv asks for the sandbox again (a pilot, a rollout, or the other way: secrets off disk). Keep the page ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md until then.
+- ST29c4320/9281's release half: Molt-matts commit 1 and its push, the cut, three upgrades and their doctor, the end-to-end run on rhadamanth, then Molt-matts commit 2 and its push. The order and the proofs are in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, sections 3 and 6. Released when hv orders a Molt release. Each step needs hv's word at the time (hv decision 71). AC-9281239d.6 to .8 and issue I889a7ad close with it.
 
 ## Watch-outs
 

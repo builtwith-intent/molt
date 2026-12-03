@@ -1,0 +1,14 @@
+{
+  "id": "01M8Y2R1QSNT5VN84J5M7H4KDB",
+  "ts": "2026-12-03T13:50:48.058Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST29c4320f3199baf3/AC-9281239d.5"
+  },
+  "payload": {
+    "evidence": "main 2435c04f: liberators/agents.sh and lib/agent.sh hold no line with 'floor'. docs/guides/sleeve-agents.md ('Managed floor', 'Fence and wall' and 'What molt doctor reports'), docs/guides/bootstrap-runbook.md, README's claude row, MODULES.md (molt core, molt agent and claude), CHANGELOG [Unreleased] and test/manual/sandbox-creds.sh describe the floor in config/claude/floor.json. Read by vc on 3 Dec 2026. The blog line stays with issue Ib390f16."
+  }
+}

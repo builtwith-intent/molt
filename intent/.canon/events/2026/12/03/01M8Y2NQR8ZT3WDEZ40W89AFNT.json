@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y2NQR8ZT3WDEZ40W89AFNT",
+  "ts": "2026-12-03T13:49:32.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST29c4320/9281's release half: Molt-matts commit 1 and its push, the cut, three upgrades and their doctor, the end-to-end run on rhadamanth, then Molt-matts commit 2 and its push. The order and the proofs are in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, sections 3 and 6. Released when hv orders a Molt release. Each step needs hv's word at the time (hv decision 71). AC-9281239d.6 to .8 and issue I889a7ad close with it."
+  }
+}

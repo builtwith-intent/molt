@@ -3,6 +3,7 @@
   "text": "The agents liberator reads, writes and reports no floor. The guide, README, MODULES.md, CHANGELOG and test/manual/sandbox-creds.sh describe the floor where it is.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "main 2435c04f: liberators/agents.sh and lib/agent.sh hold no line with 'floor'. docs/guides/sleeve-agents.md ('Managed floor', 'Fence and wall' and 'What molt doctor reports'), docs/guides/bootstrap-runbook.md, README's claude row, MODULES.md (molt core, molt agent and claude), CHANGELOG [Unreleased] and test/manual/sandbox-creds.sh describe the floor in config/claude/floor.json. Read by vc on 3 Dec 2026. The blog line stays with issue Ib390f16."
   }
 }
