@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 06:15Z
+heartbeat_at: 2026-12-03 09:11Z
 status: active
-focus: "3 Dec: the ST46aca38 dry run is accepted, and ST8bba4a2/c09f landed at 6d15d0a6 with its worktree removed. cc keeps the dry-run folder until hv accepts the act."
+focus: "3 Dec: no work in flight. cc built the secret-file floor (ST29c4320/030c, live on three sleeves). hv stopped ST46aca38 before block 1 (hv decision 67). cc holds for vc's word."
 claims: []
 ---
 

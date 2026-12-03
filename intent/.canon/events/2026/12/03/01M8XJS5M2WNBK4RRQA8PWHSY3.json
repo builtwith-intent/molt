@@ -1,0 +1,15 @@
+{
+  "id": "01M8XJS5M2WNBK4RRQA8PWHSY3",
+  "ts": "2026-12-03T09:11:47.586Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST29c4320/030c (the secret-file floor, hv decision 64), cc's build is done: two Molt-matts commits, 61ba44e (the deny list in config/agents/roles/sysadm/floor.json) and c2be67d (the secrets.* forms named one by one, in floor.json and in the sysadm AGENTS.md.tmpl). Both are on Molt-matts main and upstream. cc removed the mm-secrets-floor worktree and the secrets-floor branch. vc closes the package."
+  }
+}
