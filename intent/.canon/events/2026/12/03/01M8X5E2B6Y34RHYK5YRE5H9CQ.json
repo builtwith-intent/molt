@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5E2B6Y34RHYK5YRE5H9CQ",
+  "ts": "2026-12-03T05:18:32.294Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST46aca38: read cc's dry run of the rewrite (scratch clone, no push), then set the thread's objective from its counts (13 tags, v1.4.7 to v1.5.3)."
+  }
+}

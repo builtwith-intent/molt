@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 7876760f-4853-4f73-b6f2-c2a022e86954
-heartbeat_at: 2026-12-02 20:43Z
+session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
+heartbeat_at: 2026-12-03 06:16Z
 status: active
-focus: "3 Dec: fold 35 (quick). v1.5.3 released at 8caedff7; ST46aca38 waits for hv's GO."
+focus: "3 Dec: settled after fold 35. The Desk puts Molt's 0.1.39 plan and ST46aca38's GO to hv; cc dry-runs the rewrite in a scratch clone."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST8bba4a2/c09f landed at 6d15d0a6 (merge of 7d579818 over the 0.1.39 sweep aa0882ec). Next: on hv's push word through the Desk, push main to local and upstream, then run one bin/devbin ci --ref main --wait, then mark c09f done. (edited)
 
 ## TODO
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Molt's one push to local and upstream: the local commits (f2c823a9 on), the sweep commit and c09f. Released when hv gives the word for the push; the Desk puts vc's question to hv when c09f has landed. (edited)
+- Issue I889a7ad, the secret-file deny (hv decision 63). Released when hv has looked at the plan vc sent the Desk at 05:55Z (~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md) and says which option goes.
 
 ## Watch-outs
 

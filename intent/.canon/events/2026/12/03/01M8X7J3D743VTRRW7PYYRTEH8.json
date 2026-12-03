@@ -1,0 +1,15 @@
+{
+  "id": "01M8X7J3D743VTRRW7PYYRTEH8",
+  "ts": "2026-12-03T05:55:41.608Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Issue I889a7ad, the secret-file deny (hv decision 63). Released when hv has looked at the plan vc sent the Desk at 05:55Z (~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md) and says which option goes."
+  }
+}

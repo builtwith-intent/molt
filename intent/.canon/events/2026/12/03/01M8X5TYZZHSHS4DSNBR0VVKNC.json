@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5TYZZHSHS4DSNBR0VVKNC",
+  "ts": "2026-12-03T05:25:34.847Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Molt's one push to local and upstream: the local commits (f2c823a9 on), the sweep commit and c09f. Released when hv gives the word for the push; the Desk puts vc's question to hv when c09f has landed."
+  }
+}
