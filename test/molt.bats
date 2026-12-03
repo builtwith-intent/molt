@@ -1376,60 +1376,106 @@ _use_digest_test_repo() {
     [ "$status" -eq 2 ]
 }
 
-# --- The managed floor (ST0006 WP06) ---
+# --- The managed floor (ST29c4320/9281) ---
 
 # A sleeve in the test directory, in this shell: a user repo with a sysadm
-# role and its floor, a managed dir of the test's own, and a fake sudo that
-# runs what it is given unless FAKE_SUDO_STATUS says otherwise.
+# role and a managed floor, a managed dir of the test's own, and a fake sudo
+# that runs what it is given unless FAKE_SUDO_STATUS says otherwise. Its
+# molt.toml enables no liberator, so it takes no floor until _claude_enabled.
 _floor_sleeve() {
     load_molt_libs
     source "$MOLT_ROOT/liberators/agents.sh"
     export HOME="$BATS_TEST_TMPDIR/home" MOLT_AGT_DIR="$BATS_TEST_TMPDIR/agt"
     REPO="$BATS_TEST_TMPDIR/repo"
     INSTANCE="$REPO/instances/$(test_hostname)"
-    mkdir -p "$HOME" "$REPO/config/agents/roles/sysadm" "$INSTANCE"
+    mkdir -p "$HOME" "$REPO/config/agents/roles/sysadm" "$REPO/config/claude" "$INSTANCE"
     eval "molt_find_user_repo() { echo \"$REPO\"; }"
-    FLOOR="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-sysadm.json"
+    FLOOR="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-floor.json"
     printf '{"permissions": {"deny": ["Read(~/.ssh/id_*)", "Read(~/.aws/credentials)"]}}\n' \
-        > "$REPO/config/agents/roles/sysadm/floor.json"
+        > "$REPO/config/claude/floor.json"
     printf '[stack]\nname = "test"\n\n[[agent]]\nrole = "sysadm"\n' > "$INSTANCE/molt.toml"
     printf 'export MOLT_CLAUDE_CONFIG_DIR="%s"\n' "$HOME/.config/claude" > "$INSTANCE/vars.sh"
     install_fake_apparmor
 }
 
-@test "doctor's managed floor check warns on a sysadm sleeve whose floor is missing or stale, and on one with no sysadm agent or no declared config dir carrying molt's, and passes otherwise" {
+# The sleeve enables claude, so it takes the floor. Its claude liberator is one
+# whose check passes, so doctor reads nothing of Claude Code's here but the
+# floor.
+_claude_enabled() {
+    MOLT_LIBERATORS_DIR="$BATS_TEST_TMPDIR/liberators"
+    mkdir -p "$MOLT_LIBERATORS_DIR"
+    printf 'claude_check() { :; }\n' > "$MOLT_LIBERATORS_DIR/claude.sh"
+    printf '\n[[liberator]]\nname = "claude"\n' >> "$INSTANCE/molt.toml"
+}
+
+# Puts the floor in place as the drop-in $1, with molt's sidecar.
+_floor_installed() {
+    molt_root_file_install "$REPO/config/claude/floor.json" "$1"
+}
+
+# Doctor's managed floor check warns with $@, a line each, and no other.
+assert_floor_warns() {
+    local want="Checking managed floor... ⚠" line
+    for line in "$@"; do
+        want="$want"$'\n'"         $line"
+    done
+    run cmd_doctor
+    assert_output_contains "$want"$'\n'"Checking "
+}
+
+# Doctor's managed floor check passes, saying $1.
+assert_floor_passes() {
+    run cmd_doctor
+    grep -qxF -- "Checking managed floor... ✓ $1" <<< "$output"
+}
+
+@test "doctor's managed floor check names a floor that is not right, an older molt's, and molt's on a sleeve that takes none, each with what puts it right, and passes otherwise" {
     # AT072 (ST0006 AC019).
+    # AT-9281239d.7 (ST29c4320 AC-9281239d.4).
     _floor_sleeve
-    run cmd_doctor
-    assert_output_contains "Checking managed floor... ⚠"
-    assert_output_contains "         $FLOOR is missing"
-    _agents_floor >/dev/null
-    run cmd_doctor
-    grep -qxF -- "Checking managed floor... ✓ in place" <<< "$output"
+    local src="$REPO/config/claude/floor.json" older="${FLOOR%/*}/molt-sysadm.json"
+    assert_floor_passes "none needed, and none of molt's here"
+    _floor_installed "$FLOOR"
+    _floor_installed "$older"
+    assert_floor_warns \
+        "$FLOOR is molt's, and $INSTANCE/molt.toml does not enable claude: enable it, or remove $FLOOR and its sidecar by hand" \
+        "$older is molt's, and $INSTANCE/molt.toml does not enable claude: enable it, or remove $older and its sidecar by hand"
+
+    _claude_enabled
+    assert_floor_warns "$older is an older molt's floor, which $FLOOR replaces: molt upgrade removes it"
+    rm "$FLOOR"
+    assert_floor_warns "$FLOOR is missing"
+    rm "$older" "$older.molt-rendered"
+    _floor_installed "$FLOOR"
+    assert_floor_passes "in place"
     echo '{"permissions": {"deny": []}}' > "$FLOOR"
-    run cmd_doctor
-    assert_output_contains "         $FLOOR is not $REPO/config/agents/roles/sysadm/floor.json"
+    assert_floor_warns "$FLOOR is not $src"
+    chmod 000 "$FLOOR"
+    assert_floor_warns "$FLOOR could not be compared with $src"
+    chmod 644 "$FLOOR"
+    echo '[]' > "$src"
+    assert_floor_warns "$src is not one object holding only permissions.deny, a list of strings"
 
-    : > "$INSTANCE/vars.sh"
-    run cmd_doctor
-    assert_output_contains "Checking managed floor... ⚠"
-    assert_output_contains "         $FLOOR is molt's, and this sleeve carries no floor: it has no enabled sysadm agent, or declares no MOLT_CLAUDE_CONFIG_DIR"
-    echo 'if then' > "$INSTANCE/vars.sh"
-    run cmd_doctor
-    assert_output_contains "Checking managed floor... ⚠"
-    assert_output_contains "         MOLT_CLAUDE_CONFIG_DIR could not be read: $INSTANCE/vars.sh does not parse"
-    printf 'export MOLT_CLAUDE_CONFIG_DIR="%s"\n' "$HOME/.config/claude" > "$INSTANCE/vars.sh"
+    rm "$src"
+    cp "$FLOOR" "$older"
+    cp "$FLOOR.molt-rendered" "$older.molt-rendered"
+    assert_floor_warns \
+        "$FLOOR is molt's, and there is no $src: put the file back, or remove $FLOOR and its sidecar by hand" \
+        "$older is an older molt's floor, and there is no $src to replace it: pull the user repo, or move config/agents/roles/sysadm/floor.json there, then run molt upgrade"
+    eval 'molt_find_user_repo() { return 1; }'
+    assert_floor_warns \
+        "$FLOOR is molt's, and the user repo cannot be found, so the floor cannot be read" \
+        "$older is molt's, and the user repo cannot be found, so the floor cannot be read"
+    eval "molt_find_user_repo() { echo \"$REPO\"; }"
 
+    rm "$FLOOR" "$FLOOR.molt-rendered" "$older" "$older.molt-rendered"
+    assert_floor_passes "none declared, and none of molt's here"
+    echo '{"permissions": {"deny": ["Bash(theirs)"]}}' > "$FLOOR"
+    assert_floor_passes "none declared; not molt's, left as is"
+    echo '{"permissions": {"deny": []}}' > "$src"
+    assert_floor_warns "$FLOOR was not written by molt, which leaves it"
     printf '[stack]\nname = "test"\n' > "$INSTANCE/molt.toml"
-    run cmd_doctor
-    assert_output_contains "Checking managed floor... ⚠"
-    assert_output_contains "         $FLOOR is molt's, and this sleeve carries no floor: it has no enabled sysadm agent, or declares no MOLT_CLAUDE_CONFIG_DIR"
-    rm -f "$FLOOR.molt-rendered"
-    run cmd_doctor
-    grep -qxF -- "Checking managed floor... ✓ none needed; not molt's, left as is" <<< "$output"
-    rm -f "$FLOOR"
-    run cmd_doctor
-    assert_output_contains "Checking managed floor... ✓ none needed, and none of molt's here"
+    assert_floor_passes "none needed; not molt's, left as is"
 }
 
 @test "doctor's sandbox profile check warns on a Linux ops sleeve whose sandbox profile is not molt's, or not taking, or has a file of molt's beside it, and on one that takes none carrying molt's, and passes otherwise (issue 0099)" {
@@ -1501,7 +1547,8 @@ refute_path_on_pass() {
     eval "molt_find_user_repo() { echo \"$REPO\"; }"
     mkdir -p "$HOME/.ssh" "$REPO/config/agents/roles/ops"
     touch "$HOME/.ssh/id_ed25519"
-    _agents_floor >/dev/null
+    _claude_enabled
+    _floor_installed "$FLOOR"
     run cmd_doctor
     refute_path_on_pass
     grep -qxF -- "Checking MOLT_ROOT... ✓ found" <<< "$output"
@@ -1660,7 +1707,7 @@ _disk_folds_case() {
 @test "the sudo helpers install a user copy, not the file named, refuse with sudo absent or refusing, and write nothing unprivileged" {
     # AT073 (ST0006 AC019).
     _floor_sleeve
-    local src="$REPO/config/agents/roles/sysadm/floor.json"
+    local src="$REPO/config/claude/floor.json"
     mkdir -p "$(dirname "$FLOOR")"
 
     FAKE_SUDO_STATUS=1 run molt_sudo_install "$src" "$FLOOR"

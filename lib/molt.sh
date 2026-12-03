@@ -1518,10 +1518,11 @@ molt_claude_processes() {
 
 # Where Claude Code reads its managed settings, which nothing a user or an agent
 # writes can override: managed-settings.json, and the drop-ins beside it in
-# managed-settings.d/. Root-owned; molt writes molt-sysadm.json there through
-# sudo, and its sidecar, and nothing else (ST0006 WP06). The platform's dir is
-# in constants.sh, and MOLT_CLAUDE_MANAGED_DIR stands in for it where set, which
-# the tests do, so no test reaches the host's (issue 0061).
+# managed-settings.d/. Root-owned; molt writes molt-floor.json there through
+# sudo, and its sidecar, and nothing else, and takes away the molt-sysadm.json
+# an older molt wrote (ST29c4320/9281). The platform's dir is in constants.sh,
+# and MOLT_CLAUDE_MANAGED_DIR stands in for it where set, which the tests do, so
+# no test reaches the host's (issue 0061).
 molt_claude_managed_dir() {
   if [[ -n "${MOLT_CLAUDE_MANAGED_DIR:-}" ]]; then
     echo "$MOLT_CLAUDE_MANAGED_DIR"
@@ -1530,6 +1531,138 @@ molt_claude_managed_dir() {
   case "$(molt_platform)" in
     macos) echo "$MOLT_CLAUDE_MANAGED_DIR_MACOS" ;;
     *)     echo "$MOLT_CLAUDE_MANAGED_DIR_LINUX" ;;
+  esac
+}
+
+# The managed floor (hv decisions 63 and 64): the Read denies that the user repo
+# declares in config/claude/floor.json, by its being there. Its bytes, as they
+# are, are a managed drop-in of Claude Code's, root-owned, so they hold for
+# every session on the sleeve, and no settings file an agent or a project can
+# write lifts them. A sleeve that runs the claude liberator takes it, and that
+# liberator puts it there (ST29c4320/9281). Molt replaces only a drop-in beside
+# its own sidecar, and never leaves a sleeve with no floor: where one should go,
+# it is named, and it stays.
+
+# The floor's source in the user repo. Fails when there is no user repo.
+molt_claude_floor_source() {
+  local user_repo
+  user_repo="$(molt_find_user_repo 2>/dev/null)" || return 1
+  echo "$user_repo/config/claude/floor.json"
+}
+
+# The floor's drop-in; molt_root_file_sidecar names its sidecar.
+molt_claude_floor_target() {
+  echo "$(molt_claude_managed_dir)/managed-settings.d/molt-floor.json"
+}
+
+# The drop-in an older molt wrote from the sysadm role's floor.json, on a sleeve
+# with a sysadm agent (ST0006 WP06). The floor's drop-in replaces it, and it
+# goes once that one is in place.
+molt_claude_floor_retired() {
+  echo "$(molt_claude_managed_dir)/managed-settings.d/molt-sysadm.json"
+}
+
+# True when the older molt's drop-in is still here, or what a removal that
+# stopped part way left of it. Only its sidecar says it is molt's.
+molt_claude_floor_retired_here() {
+  [[ -f "$(molt_root_file_sidecar "$(molt_claude_floor_retired)")" ]]
+}
+
+# Why this sleeve takes no floor, one word: off, when it does not run the claude
+# liberator; norepo, when it has no user repo; undeclared, when its user repo
+# has no floor.json. Fails, printing nothing, when it takes one.
+molt_claude_floor_none() {
+  local liberators src
+  if ! liberators="$(molt_run_liberators)" || ! grep -qx claude <<< "$liberators"; then
+    echo off
+  elif ! src="$(molt_claude_floor_source)"; then
+    echo norepo
+  elif [[ ! -f "$src" ]]; then
+    echo undeclared
+  else
+    return 1
+  fi
+}
+
+# Why the floor's source $1 cannot be installed, or nothing when it can: it is
+# not a single object holding only permissions, holding only deny, a list of
+# strings, or there is no jq to say.
+molt_claude_floor_fault() {
+  if ! command -v jq &>/dev/null; then
+    echo "jq is not installed, so $(molt_tilde "$1") cannot be read"
+  elif ! jq -se 'length == 1 and (.[0] | type == "object" and keys == ["permissions"]
+      and (.permissions | type == "object" and keys == ["deny"])
+      and (.permissions.deny | type == "array" and all(type == "string")))' "$1" >/dev/null 2>&1; then
+    echo "$(molt_tilde "$1") is not one object holding only permissions.deny, a list of strings"
+  fi
+}
+
+# The state of this sleeve's floor, the one word molt_root_file_state gives: on
+# a sleeve that takes a floor, current, missing, stale, or foreign (a drop-in
+# molt did not write, so the floor is not in place); on one that takes none,
+# absent, leftover (molt's), or unowned (somebody else's). Fails, printing why
+# instead, when a sleeve takes a floor that cannot be installed or compared.
+molt_claude_floor_state() {
+  local src why
+  if molt_claude_floor_none >/dev/null; then
+    molt_root_file_state "" "$(molt_claude_floor_target)" 1
+    return
+  fi
+  # With no user repo there is no floor to take, above.
+  src="$(molt_claude_floor_source)" || return 1
+  why="$(molt_claude_floor_fault "$src")"
+  if [[ -n "$why" ]]; then
+    echo "$why"
+    return 1
+  fi
+  molt_root_file_state "$src" "$(molt_claude_floor_target)" 0
+}
+
+# Names, a line each, what stands between this sleeve and the floor it should
+# carry: the source's fault, a floor missing or stale, one molt did not write,
+# or the older molt's beside it; and, on a sleeve that takes none, each drop-in
+# of molt's that is here. Takes the state molt_claude_floor_state gave as $1
+# where the caller has it.
+molt_claude_floor_faults() {
+  local state target retired
+  target="$(molt_tilde "$(molt_claude_floor_target)")"
+  retired="$(molt_tilde "$(molt_claude_floor_retired)")"
+  if [[ $# -gt 0 ]]; then
+    state="$1"
+  elif ! state="$(molt_claude_floor_state)"; then
+    echo "$state"
+    return 0
+  fi
+  case "$state" in
+    missing) echo "$target is missing" ;;
+    stale) echo "$target is not $(molt_tilde "$(molt_claude_floor_source)")" ;;
+    foreign) echo "$target was not written by molt, which leaves it" ;;
+    current)
+      ! molt_claude_floor_retired_here \
+        || echo "$retired is an older molt's floor, which $target replaces: molt upgrade removes it" ;;
+    *)
+      [[ "$state" != leftover ]] || _molt_claude_floor_left "$target"
+      ! molt_claude_floor_retired_here || _molt_claude_floor_left "$retired" ;;
+  esac
+}
+
+# Names the drop-in $1 of molt's on a sleeve that takes no floor, with what puts
+# it right.
+_molt_claude_floor_left() {
+  local file="$1" src manifest
+  case "$(molt_claude_floor_none)" in
+    off)
+      manifest="$(molt_find_manifest 2>/dev/null)" || manifest="this sleeve's molt.toml"
+      echo "$file is molt's, and $(molt_tilde "$manifest") does not enable claude: enable it, or remove $file and its sidecar by hand" ;;
+    norepo)
+      echo "$file is molt's, and the user repo cannot be found, so the floor cannot be read" ;;
+    undeclared)
+      src="$(molt_tilde "$(molt_claude_floor_source)")"
+      if [[ "$file" == "$(molt_tilde "$(molt_claude_floor_retired)")" ]]; then
+        echo "$file is an older molt's floor, and there is no $src to replace it: pull the user repo, or move config/agents/roles/sysadm/floor.json there, then run molt upgrade"
+      else
+        echo "$file is molt's, and there is no $src: put the file back, or remove $file and its sidecar by hand"
+      fi ;;
   esac
 }
 
@@ -2559,21 +2692,24 @@ cmd_doctor() {
     esac
   fi
 
-  # The managed floor (ST0006 WP06): on a sleeve with a sysadm agent, its
-  # denies are in Claude Code's managed drop-in, where the agent cannot edit
-  # them; on one without, no floor molt wrote is left behind.
+  # The managed floor (ST29c4320/9281): on a sleeve that runs the claude
+  # liberator, the denies its user repo declares are in Claude Code's managed
+  # drop-in, and no older molt's drop-in is beside it; on any other, none of
+  # molt's is there.
   checks=$((checks + 1))
   local floor_state floor_faults floor_fault
-  if floor_state="$(molt_agent_floor_state)"; then
-    floor_faults="$(molt_agent_floor_faults "$floor_state")"
+  if floor_state="$(molt_claude_floor_state)"; then
+    floor_faults="$(molt_claude_floor_faults "$floor_state")"
   else
     floor_faults="$floor_state"
   fi
   if [[ -z "$floor_faults" ]]; then
+    floor_fault="none declared"
+    [[ "$(molt_claude_floor_none)" != off ]] || floor_fault="none needed"
     case "$floor_state" in
       current) floor_fault="in place" ;;
-      unowned) floor_fault="none needed; not molt's, left as is" ;;
-      *)       floor_fault="none needed, and none of molt's here" ;;
+      unowned) floor_fault="$floor_fault; not molt's, left as is" ;;
+      *)       floor_fault="$floor_fault, and none of molt's here" ;;
     esac
     echo "Checking managed floor... ✓ $floor_fault"
   else
