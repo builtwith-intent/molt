@@ -1,0 +1,15 @@
+{
+  "id": "01M8X7HZKTYD98ZD8JV68PVSQQ",
+  "ts": "2026-12-03T05:55:37.724Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I889a7ad2c53d5356"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "Claude sessions can read a project's secret files: add a secret-file deny to the managed floor"
+  }
+}

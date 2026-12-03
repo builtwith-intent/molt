@@ -1,0 +1,15 @@
+{
+  "id": "01M8X7HZHMEK6RA2276ENW93KN",
+  "ts": "2026-12-03T05:55:37.652Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:50:23Z by gladstone-desk's date -u (the Desk corrected its first time, 'just before 05:49Z', which was not a clock read), relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:50Z by date -u. hv's words: 'Estate deny via Molt (Rec.)'. The option's wording is gladstone-desk's: a critic subagent read a project's secret files, and two tokens went into model context. Molt plans one deny, for the sandbox's reads and the Read tool, for common secret paths in Molt-matts' managed floor, so every seat on every project and sleeve gets it once. The rule names no project. The build waits for hv's look at the plan, which vc sent to the Desk at 05:55Z."
+  }
+}

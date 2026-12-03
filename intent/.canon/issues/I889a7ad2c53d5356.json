@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I889a7ad2c53d5356",
+  "origin": "01M8X7HZKTYD98ZD8JV68PVSQQ",
+  "realised": true,
+  "slug": "claude-sessions-can-read-a-project-s-secret-file",
+  "title": "Claude sessions can read a project's secret files: add a secret-file deny to the managed floor",
+  "status": "open",
+  "severity": "high",
+  "created": "2026-12-03",
+  "reporter": "Matthew Sinclair",
+  "body": "Nothing stops a Claude session from reading a project's secret files. On 3 Dec 2026 a critic subagent read two of a project's secret files, and two tokens went into model context (relayed by gladstone-desk).\n\nhv's ruling (hv decision 63): Molt plans one deny, for the Read tool and the sandbox's reads, for common secret paths, in Molt-matts' managed floor, so every seat on every project and sleeve gets it once. The rule names no project. The build waits for hv's look at the plan.\n\nThe plan is in ~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md: one list of Read denies; B, the list in the sysadm floor now (XS, config only); then A, the floor in config/claude/floor.json for every sleeve with Claude, in Molt's next release (S).\n"
+}

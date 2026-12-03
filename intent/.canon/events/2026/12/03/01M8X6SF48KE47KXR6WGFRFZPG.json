@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6SF48KE47KXR6WGFRFZPG",
+  "ts": "2026-12-03T05:42:14.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:41:31Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:42Z by date -u. hv's words: 'Delete them (Rec.)' and 'release.tag as filter (Rec.)'. The options' wording is gladstone-desk's. (1) Molt's .github/workflows/pr-checks.yml is deleted inside ST8bba4a2/c09f. (2) The tests.yml tag filter is release.tag with {version} as *, which is v* for Molt. The Desk's relay adds that devbin-vc's sweep goes now, and that the Desk puts vc's push question to hv when c09f has landed."
+  }
+}

@@ -10,10 +10,11 @@ completed:
 
 ## Objective
 
-Make Molt's CI run only when someone asks for it, as devbin 0.1.39 does (devbin decisions 441 and 444; Molt hv decision 61, 3 Dec 2026).
+Make Molt's CI run only when someone asks for it, as devbin 0.1.39 does (devbin decisions 441 and 444; Molt hv decisions 61 and 62, 3 Dec 2026).
 
-- tests.yml runs on a push of a v* tag and on workflow_dispatch only. A push to a branch starts no run.
+- tests.yml runs on a push of a release tag and on workflow_dispatch only. A push to a branch starts no run. The tag filter is release.tag with {version} as *, which is v* for Molt.
 - workflow_dispatch takes a boolean macos input. The macOS job on GitHub's runner runs only when that input is true. The summary job passes when the macOS job is skipped.
+- pr-checks.yml is deleted, so no pull request starts a run.
 - A cut starts its candidate's run by dispatch (devbin 0.1.39). The cut's local gates on rhadamanth, test all under bash 5 and /bin/bash 3.2, are the release's macOS leg.
 - Each comment, doc line and test in Molt that the change makes false changes with it.
 - Proof: the diff, one booked run of each test file that changes, and one bin/devbin ci --ref main --wait after the push.
