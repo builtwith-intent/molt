@@ -503,7 +503,8 @@
       "kind": "decision",
       "seq": 51,
       "text": "hv, 1 Dec 2026, live in molt-vc's window, read by 17:39Z by date -u, choosing among vc's options for fold 29 (the wording is vc's): STeb98aaf/0962 (the proofs that closed issues owed), ad4d (hv's Karabiner check) and f60d (jormungandr's config move) are closed as no longer wanted. STeb98aaf/4b1b (kovacs's stale GLib keyfile) and b91c (the config-dir move's backups) are done now: vc asks devbin-vc for the sysadms' GOs after fold 29's bounce.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.278Z",
       "recorded_at": "2026-12-01T17:40:04.074Z"
     },
     {
@@ -511,7 +512,8 @@
       "kind": "decision",
       "seq": 52,
       "text": "hv, 2 Dec 2026, in devbin-vc's window, read by 07:31Z and 07:36Z by devbin-vc's date -u, relayed by devbin-vc (hv's words, then the options' wording, devbin-vc's): 'desk role, Gladstone, option A, go on Molt / Yep. gladstone-desk it is.' and 'I want to do the Molt change first so that I can start gladstone-sc asap.' Molt adds a desk role to molt agent, and an [[agent]] entry may write its own name ending in -<role> (issue I132caef). Then, to '(A) after the run is green, switch rhadamanth to Molt's dev build with bin/devbin use dev, or (B) cut Molt 1.5.2 first': 'a'.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.393Z",
       "recorded_at": "2026-12-02T07:36:24.751Z"
     },
     {
@@ -559,7 +561,8 @@
       "kind": "decision",
       "seq": 58,
       "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 11:50:19Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 11:59Z by date -u. hv's words: '1: A go now', '2: Yes, remove them'. The options' wording is vc's. STeb98aaf/4b1b: kovacs-sysadm found no keyfile on kovacs, so nothing was removed. STeb98aaf/b91c: rhadamanth-sysadm removed ~/.config/claude.molt-backup.20261023095216 and the 3 named files, and kept settings.json.molt-backup.20261125214057, backups/ and memory-backups/. gyges had none on the list. On hv's word in each sysadm's window: kovacs removed its 6 other Molt backups; gyges moved 16 older Molt backups to ~/.Trash. Both packages are done.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.492Z",
       "recorded_at": "2026-12-02T11:59:32.410Z"
     },
     {
@@ -576,7 +579,8 @@
       "kind": "decision",
       "seq": 60,
       "text": "hv, 2 Dec 2026, in gladstone-desk's window, read by 19:46:52Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 19:47Z by date -u. hv's words: 'A: GO, cut with 0.1.38 (Rec.)'. The option's wording is vc's: do not upgrade devbin on rhadamanth until the Molt cut ends; Molt adds the workflow_dispatch trigger before its next cut. molt-vc cuts Molt 1.5.3 at 5b7faa29 with brew devbin 0.1.38, after 20:00Z, in a Desk slot. The Desk passes the tag and sha to zeop-sc at its morning bounce. ST46aca38 needs its own GO after the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.593Z",
       "recorded_at": "2026-12-02T19:47:03.885Z"
     },
     {
@@ -584,7 +588,8 @@
       "kind": "decision",
       "seq": 61,
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:20:34Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:21Z by date -u. hv's words: 'Keep 444 shape (Rec.)', 'Go now (Rec.)' and 'After sweep (Rec.)'. The options' wording is gladstone-desk's, from vc's plan of 05:18Z. (1) Molt's tests.yml takes devbin 0.1.39's shape (devbin decisions 441 and 444), vc's option B: it runs on a push of a v* tag and on workflow_dispatch, with a boolean macos input, and the macOS job runs only when asked. The cut's local gates on rhadamanth are the macOS leg. (2) devbin-vc's fleet upgrade commits bin/.devbin 0.1.39 into Molt now, then the tests.yml change follows (XS). The Desk's note adds that each push still needs hv's word under Molt's rules. (3) ST46aca38 has its GO when vc has read cc's dry run, and the sweep commit and the tests.yml change have landed and been pushed. Nothing lands on Molt's main during the resync.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.700Z",
       "recorded_at": "2026-12-03T05:22:08.175Z"
     },
     {
@@ -592,7 +597,8 @@
       "kind": "decision",
       "seq": 62,
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:41:31Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:42Z by date -u. hv's words: 'Delete them (Rec.)' and 'release.tag as filter (Rec.)'. The options' wording is gladstone-desk's. (1) Molt's .github/workflows/pr-checks.yml is deleted inside ST8bba4a2/c09f. (2) The tests.yml tag filter is release.tag with {version} as *, which is v* for Molt. The Desk's relay adds that devbin-vc's sweep goes now, and that the Desk puts vc's push question to hv when c09f has landed.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.795Z",
       "recorded_at": "2026-12-03T05:42:14.408Z"
     },
     {
@@ -600,7 +606,8 @@
       "kind": "decision",
       "seq": 63,
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 05:50:23Z by gladstone-desk's date -u (the Desk corrected its first time, 'just before 05:49Z', which was not a clock read), relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 05:50Z by date -u. hv's words: 'Estate deny via Molt (Rec.)'. The option's wording is gladstone-desk's: a critic subagent read a project's secret files, and two tokens went into model context. Molt plans one deny, for the sandbox's reads and the Read tool, for common secret paths in Molt-matts' managed floor, so every seat on every project and sleeve gets it once. The rule names no project. The build waits for hv's look at the plan, which vc sent to the Desk at 05:55Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.891Z",
       "recorded_at": "2026-12-03T05:55:37.652Z"
     },
     {
@@ -617,7 +624,8 @@
       "kind": "decision",
       "seq": 65,
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:34:02Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:36Z by date -u. hv's words: 'Push, then rewrite (Rec.)'. The option's wording is gladstone-desk's: 'molt-vc scans the 15, pushes main to local and upstream, and reads the dispatched CI run green. Then ST46aca38 goes under your earlier ruling, in its own light Desk slot, with a quiet Molt main.' hv was shown main at cdaea8cb, 15 ahead, and the word covers those 15. A later commit that is board or records only needs no new word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:51.992Z",
       "recorded_at": "2026-12-03T06:36:35.860Z"
     },
     {
@@ -625,7 +633,8 @@
       "kind": "decision",
       "seq": 66,
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:48:10Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:49Z by date -u. hv's words: 'Land, push, upgrade (Rec.)' and 'I run the blocks (Rec.)'. The options' wording is vc's and the Desk's. (1) The secret-file floor: molt-vc lands Molt-matts main at c2be67d and pushes it; if its check refuses a push, hv runs that line. hv runs molt upgrade at a terminal on rhadamanth, gyges and kovacs, because its sudo step needs a person. (2) ST46aca38: molt-vc prepares and verifies each block; hv pastes the push and reset blocks at a terminal. The Desk holds a light slot and a quiet Molt main. No setting changes. Molt's local remote must hold cdaea8cb before the act, and the dry run takes a fresh pass on the real tip.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:27:52.074Z",
       "recorded_at": "2026-12-03T06:49:04.870Z"
     },
     {
