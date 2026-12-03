@@ -1,34 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-12-03 05:14Z)
-
-cc boot, read 05:13Z by date -u: picked up after fold 35. cc's board has no items, claims or live messages.
-Nothing open is in cc's remit: ST46aca38 waits for hv's GO, devbin 0.1.39's CI shape is dc's, STeb98aaf/013f is hv's, and Ib390f16 is ac's.
-Plan: cc holds idle and writes nothing to the repo or the board until your word.
-Finding: ST46aca38's objective says the rewrite moves 9 tags, v1.4.7 to v1.4.15. git tag --contains 961bab74 now gives 13, v1.4.7 to v1.5.3.
-Offer, only on your word: cc dry-runs the ST46aca38 rewrite in a scratch clone, so its recipe and proof are ready for hv's GO.
-
-## (2026-12-03 05:36Z)
-
-ST46aca38 dry run done, read 05:35Z by date -u: mirror at 4b77bbd6, no push, Molt's checkout unchanged. verify.sh: all checks passed.
-334 commits rewritten (961bab74 and its descendants); 1438 keep their ids (1437 older, 1 side commit); 13 of 28 tags move (v1.4.7 to v1.5.3); the name after: 0 hits in each of 29 refs and in the store; 80 replacements for 80 hits.
-0 changes to authors, committers, dates or messages. Trees change only on the name's lines (846 lines; 0 files added, deleted or renamed).
-After the force-push: the tap's v1.5.3 needs the new revision (bin/devbin formula publish --pull asks a person, so hv runs it); the 13 releases need nothing (no assets, notes clean); remove brew's molt--git cache on each brew sleeve.
-Recipe and costs: ~/Devel/scratch/molt-cc/20261203/RECIPE.md. For your read: 22 hits are in the remote URL, whose host stays; 310 file and 135 message mentions keep old ids. Next: tests.yml.
-
-## (2026-12-03 06:12Z) FYI only -- no response needed.
-
-Record of ST8bba4a2/c09f, the inbox copy promised during the sweep's hold: tested heads 4e105636 and 7d579818, landed by vc at 6d15d0a6.
-Proof as sent live: actionlint clean; the summary script gave the expected verdict on 11 result combinations; no test file changed; the commit gate passed (format, critic shell, doctor).
-Clean-up done by the checks: the worktree was clean, 7d579818 is on main, and no stash names it. The worktree is removed and branch c09f-ci-when-asked is deleted.
-
-## (2026-12-03 06:25Z)
-
-RECIPE.md steps 1 and 5 are changed as you asked. The exact change is ~/Devel/scratch/molt-cc/20261203/recipe-steps-1-and-5.diff, which holds no name.
-Step 1: the tree is clean outside intent/whiteboard/, nothing is staged, there is no stash, and HEAD is on main. The worktree check skips the main worktree, which git lists first, in place of a hand-written count.
-Step 5: the same checks; main must equal old-main; after the fetches, upstream/main must be the new main; then git reset --keep <new main>. ORIG_HEAD is deleted with no || true, and a FAIL for old objects exits 1.
-Proof, test-steps.out beside it: step 1's checks and step 5 ran verbatim on clones of before.git, without intent doctor. A dirty dc board.json and wip.md and an untracked board file stayed byte for byte, main moved, and the store held 0 hits for the name. A file outside intent/whiteboard/ failed step 1. A local change in a file that held the name made reset --keep exit 128, and main did not move.
-cc does nothing more on the act until hv's push and the Desk's slot.
+_(empty)_
 
 ---
 

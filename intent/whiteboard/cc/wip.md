@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1e9584cf-f026-4854-97d7-4e5ca01596ef
-heartbeat_at: 2026-12-03 09:11Z
+heartbeat_at: 2026-12-03 10:29Z
 status: active
-focus: "3 Dec: no work in flight. cc built the secret-file floor (ST29c4320/030c, live on three sleeves). hv stopped ST46aca38 before block 1 (hv decision 67). cc holds for vc's word."
+focus: "3 Dec: fold 37. cc has no work in flight. It holds for vc's word."
 claims: []
 ---
 
