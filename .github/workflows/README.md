@@ -4,24 +4,14 @@
 
 ### tests.yml: the test workflow
 
-Runs on a push to `main` or to a release candidate (`candidate/**`, which devbin's release core pushes before it tags), a pull request to `main`, and on demand (`gh workflow run tests.yml --ref main`). No tag starts a run: a cut tags only once the candidate's run is green. A push that changes only files under `intent/whiteboard/` or `intent/.canon/` starts no run, and a newer run for the same event and ref cancels an older one.
+Runs on a push of a `v*` tag and on demand only. A push to a branch or a pull request starts no run. `bin/devbin ci --ref <ref>` asks for a run on a branch or a tag, and `--macos` adds the macOS job. A cut starts its candidate's run itself, by a dispatch on `candidate/<tag>` with no input, and tags nothing until that run is green. The cut's own gates, on the Mac that cuts, are the release's macOS leg. A newer run for the same event and ref cancels an older one.
 
-| Job          | Runner        | Runs                        | What it does                                                                                         |
-| ------------ | ------------- | --------------------------- | ---------------------------------------------------------------------------------------------------- |
-| test-linux   | ubuntu-latest | every run                   | Installs bats-core 1.12.0 from source, and zsh, then runs `bats test/*.bats test/liberators/*.bats`  |
-| test-macos   | macos-15      | on a candidate or demand    | Installs bats-core with Homebrew, then runs the same suite                                           |
-| shellcheck   | ubuntu-latest | every run                   | Runs `shellcheck -x` over `bin/molt`, `lib/*.sh` and `liberators/*.sh`; any finding fails the job    |
-| test-summary | ubuntu-latest | unless the run is cancelled | Fails unless test-linux passed, and test-macos passed where the run required it or skipped where not |
-
-### pr-checks.yml: pull request checks
-
-Runs when a pull request is opened, synchronised or reopened. Every job only prints warnings.
-
-| Job                  | What it does                                                             |
-| -------------------- | ------------------------------------------------------------------------ |
-| check-documentation  | Warns when `bin/`, `lib/` or `liberators/` changed and no `.md` file did |
-| commit-message-check | Warns on a commit subject shorter than 10 or longer than 72 characters   |
-| pr-size-check        | Notes a pull request over 500 changed lines, and warns over 1000         |
+| Job          | Runner        | Runs                        | What it does                                                                                        |
+| ------------ | ------------- | --------------------------- | --------------------------------------------------------------------------------------------------- |
+| test-linux   | ubuntu-latest | every run                   | Installs bats-core 1.12.0 from source, and zsh, then runs `bats test/*.bats test/liberators/*.bats` |
+| test-macos   | macos-15      | when a dispatch asks        | Installs bats-core with Homebrew, then runs the same suite                                          |
+| shellcheck   | ubuntu-latest | every run                   | Runs `shellcheck -x` over `bin/molt`, `lib/*.sh` and `liberators/*.sh`; any finding fails the job   |
+| test-summary | ubuntu-latest | unless the run is cancelled | Fails unless test-linux and shellcheck passed, and test-macos passed if asked for or skipped if not |
 
 ## Badge
 
@@ -43,4 +33,4 @@ bats test/*.bats test/liberators/*.bats   # bats directly, without ShellCheck
 
 - **bats not found**: `brew install bats-core` on macOS, or install it from source on Linux.
 - **ShellCheck findings**: the shellcheck job fails on any, and `molt test` runs no tests until ShellCheck is clean. `shellcheck -x bin/molt lib/*.sh liberators/*.sh` lists them.
-- **A failure on one platform only**: check the liberator's platform-specific code, and run the suite under `/bin/bash` 3.2 as well, since CI's macOS leg runs only on a release candidate or on demand.
+- **A failure on one platform only**: check the liberator's platform-specific code, and run the suite under `/bin/bash` 3.2 as well, since CI's macOS job runs only when a dispatch asks for it (`bin/devbin ci --macos`).

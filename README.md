@@ -238,7 +238,7 @@ Run every day on:
 - Ubuntu 26.04 on ARM64: kovacs, a Parallels VM
 - Raspberry Pi OS (Debian 13, trixie) on ARM64: farcaster and pihole
 
-CI runs the suite on Ubuntu at every push to main, and on macOS for each release candidate.
+CI runs the suite on Ubuntu for each release tag and each run that `bin/devbin ci` asks for, and on macOS only when that run asks for it. A cut runs the suite under both bashes on the Mac that cuts, before it tags.
 
 Written for, but not yet run on any sleeve: Intel Macs, Fedora and RHEL, Arch, and WSL2. On Fedora, RHEL and Arch the `system` liberator takes the wheel group as well as sudo.
 
