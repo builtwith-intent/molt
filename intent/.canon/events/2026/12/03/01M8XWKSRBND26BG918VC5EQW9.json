@@ -1,0 +1,15 @@
+{
+  "id": "01M8XWKSRBND26BG918VC5EQW9",
+  "ts": "2026-12-03T12:03:37.355Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST29c4320/e01d, the sandbox sizing, is kept for later (hv decision 72). Released when hv asks for the sandbox again (a pilot, a rollout, or the other way: secrets off disk). Keep the page ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md until then."
+  }
+}

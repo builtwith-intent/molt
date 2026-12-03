@@ -2,7 +2,7 @@
 wp_id: WP-e01d
 title: Size the sandbox-on option for project seats, once for the estate, for hv
 scope: XS
-status: WIP
+status: Not Started
 ---
 
 # WP-e01d: Size the sandbox-on option for project seats, once for the estate, for hv

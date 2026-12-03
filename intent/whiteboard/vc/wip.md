@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 11:54Z
+heartbeat_at: 2026-12-03 12:03Z
 status: active
-focus: "3 Dec: cc builds 9281, the Molt half (hv decision 71). The cut, the Molt-matts pushes and the upgrades each wait for hv's word. e01d waits for hv."
+focus: "3 Dec: cc builds 9281, the Molt half (hv decision 71). The cut, the Molt-matts pushes and the upgrades each wait for hv's word. e01d is kept for later (hv decision 72)."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ claims: []
 
 ## TODO
 
-- ST29c4320/e01d: hv asked on 3 Dec what the sandbox sizing is and who asked for it. The Desk asked (its message of 06:33:04Z), not hv. vc answered in its window. Wait for hv's word: keep it for later, or cancel e01d. The sizing is ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md. (edited)
+_(none)_
 
 ## Holds
 
-_(none)_
+- ST29c4320/e01d, the sandbox sizing, is kept for later (hv decision 72). Released when hv asks for the sandbox again (a pilot, a rollout, or the other way: secrets off disk). Keep the page ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md until then.
 
 ## Watch-outs
 
