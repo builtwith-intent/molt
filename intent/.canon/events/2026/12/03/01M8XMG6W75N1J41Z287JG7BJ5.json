@@ -1,0 +1,15 @@
+{
+  "id": "01M8XMG6W75N1J41Z287JG7BJ5",
+  "ts": "2026-12-03T09:41:51.111Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 09:40:50Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 09:41:51Z by date -u. hv's words, on the Desk's plan for the forward clean of decision 67: 'Leave them (Recommended)' and 'Yes (Recommended)'. The options' wording is gladstone-desk's, and the details stay outside every repository (decision 67). For Molt: each scan before a push reads the shared word list, which is outside every repository, and Molt's one edit is made. No push before that scan."
+  }
+}

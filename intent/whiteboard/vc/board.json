@@ -759,10 +759,11 @@
       "node": "vc",
       "kind": "decision",
       "seq": 19,
-      "text": "**hv, 26 Oct: a verblock carries the doc's version and one short line, never prose and never history.** hv: \"THE VERBLOCK IS NOT A REPLACEMENT FOR VERSION CONTROL. DO NOT STORE PROSE IN THE VERBLOCK.\" hv gave the same rule on 12 Oct (\"NEVER DO THIS ... That is what version control is for!\"), but it was saved only in the memories of the projects where it was said (Geodica, zeop; Lamplight and Baize earlier), so no session in these seven projects loaded it. It goes into Intent as a rule (hv), placed by intent-vc. Each VC culls its own project one file at a time, each checked, never in bulk (hv, 12 Oct). Molt's cull: 2fcdb1a.",
+      "text": "**hv, 26 Oct: a verblock carries the doc's version and one short line, never prose and never history.** hv: \"THE VERBLOCK IS NOT A REPLACEMENT FOR VERSION CONTROL. DO NOT STORE PROSE IN THE VERBLOCK.\" hv gave the same rule on 12 Oct (\"NEVER DO THIS ... That is what version control is for!\"), but it was saved only in the memories of the projects where it was said (Geodica; Lamplight and Baize earlier), so no session in these seven projects loaded it. It goes into Intent as a rule (hv), placed by intent-vc. Each VC culls its own project one file at a time, each checked, never in bulk (hv, 12 Oct). Molt's cull: 2fcdb1a.",
       "state": "archived",
       "archived_at": "2026-10-27T12:52:11.492Z",
-      "recorded_at": "2026-10-26T06:15:47.444Z"
+      "recorded_at": "2026-10-26T06:15:47.444Z",
+      "edited_at": "2026-12-03T09:41:38.297Z"
     },
     {
       "node": "vc",
@@ -1869,10 +1870,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 72,
-      "text": "hv decision 67: the Desk plans a forward clean. Its details, and Molt's part (XS), stay outside every repository: with the Desk, and in vc's scratch notes. Change nothing before the Desk's plan, and push nothing before its word.",
+      "text": "hv decisions 67 and 68: Molt's one edit is made. The Desk sends the command that reads the shared word list, outside every repository. Scan every unpushed line with it, then push to upstream and local under the standing rules, and only on the Desk's word. Until then push nothing. The details stay outside every repository.",
       "state": "live",
       "recorded_at": "2026-12-03T09:11:32.081Z",
-      "edited_at": "2026-12-03T09:12:31.037Z"
+      "edited_at": "2026-12-03T09:41:51.285Z"
     }
   ],
   "sent": [

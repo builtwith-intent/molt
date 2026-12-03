@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - ST29c4320/e01d: the sandbox-on sizing is written (L; no-sandbox recommended) in ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md, and the Desk has the pointer. Put it to hv with A, then mark e01d done. (edited)
-- hv decision 67: the Desk plans a forward clean. Its details, and Molt's part (XS), stay outside every repository: with the Desk, and in vc's scratch notes. Change nothing before the Desk's plan, and push nothing before its word. (edited)
+- hv decisions 67 and 68: Molt's one edit is made. The Desk sends the command that reads the shared word list, outside every repository. Scan every unpushed line with it, then push to upstream and local under the standing rules, and only on the Desk's word. Until then push nothing. The details stay outside every repository. (edited)
 
 ## Holds
 

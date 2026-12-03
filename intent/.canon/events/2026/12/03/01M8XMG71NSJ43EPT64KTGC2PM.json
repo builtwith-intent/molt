@@ -1,0 +1,16 @@
+{
+  "id": "01M8XMG71NSJ43EPT64KTGC2PM",
+  "ts": "2026-12-03T09:41:51.285Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 72,
+    "text": "hv decisions 67 and 68: Molt's one edit is made. The Desk sends the command that reads the shared word list, outside every repository. Scan every unpushed line with it, then push to upstream and local under the standing rules, and only on the Desk's word. Until then push nothing. The details stay outside every repository."
+  }
+}
