@@ -1,0 +1,15 @@
+{
+  "id": "01M8XXT7BB8H7VDGTCSP6B34CS",
+  "ts": "2026-12-03T12:24:36.459Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 3 Dec 2026, in gladstone-desk's window, read 12:15:31Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 12:15:45Z by date -u. hv's words: 'push Intent's batch and the 7 molt commits'. For Molt: the 7 commits 1b0d54cb..52b85393 go to both remotes after a clean scan, be27cd48 among them, which touches intent/wip.md and intent/restart.md. Done: the scan read 0 hits, and upstream main and local main read back 52b85393 by 12:16:20Z by date -u. The branch st29-9281-floor, Molt-matts and every cut are outside this word (the Desk's wording)."
+  }
+}

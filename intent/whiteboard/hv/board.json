@@ -687,6 +687,15 @@
       "text": "hv, 3 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54) and read by molt-vc by 12:03:36Z by date -u. The Desk's message gave no clock time for hv's answer. hv's words: '4: Keep it'. Item 4 of the Desk's list was: 'Sandbox sizing (e01d): keep it for later or cancel. I recommend that you keep it.' e01d is kept for later. No pilot, no rollout and no build.",
       "state": "live",
       "recorded_at": "2026-12-03T12:03:36.776Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 73,
+      "text": "hv, 3 Dec 2026, in gladstone-desk's window, read 12:15:31Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 12:15:45Z by date -u. hv's words: 'push Intent's batch and the 7 molt commits'. For Molt: the 7 commits 1b0d54cb..52b85393 go to both remotes after a clean scan, be27cd48 among them, which touches intent/wip.md and intent/restart.md. Done: the scan read 0 hits, and upstream main and local main read back 52b85393 by 12:16:20Z by date -u. The branch st29-9281-floor, Molt-matts and every cut are outside this word (the Desk's wording).",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:24:39.916Z",
+      "recorded_at": "2026-12-03T12:24:36.459Z"
     }
   ],
   "sent": [],
