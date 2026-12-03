@@ -1,0 +1,9 @@
+{
+  "id": "AC-030c5964.1",
+  "text": "Molt-matts' managed floor (config/agents/roles/sysadm/floor.json) lists one set of Read denies for secret files, at any depth, and names no project. The sysadm contract template says so.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "Molt-matts main c2be67d, on upstream and local since 3 Dec 2026: floor.json holds 18 denies (2 home paths, 16 patterns), and AGENTS.md.tmpl:12 names them"
+  }
+}

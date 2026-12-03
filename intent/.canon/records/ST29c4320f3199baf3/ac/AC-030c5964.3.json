@@ -1,0 +1,9 @@
+{
+  "id": "AC-030c5964.3",
+  "text": "Claude Code's Read refuses a listed path, in running sessions too, and a file that is not listed still reads.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "cc's probe of 3 Dec 2026 (floor-verdict.tsv in ~/Devel/scratch/molt-cc/20261203-secrets-floor): 24 listed paths refused, 2 control paths not refused; a Read of an absent .env path in a running session was refused"
+  }
+}

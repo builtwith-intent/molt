@@ -2,14 +2,14 @@
 wp_id: WP-030c
 title: B: the deny list in Molt-matts' sysadm floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-030c: B: the deny list in Molt-matts' sysadm floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs
 
 ## Objective
 
-_(not yet written)_
+Add one list of Read denies for a project's secret files to Molt-matts' sysadm floor.json, and render it with molt upgrade on rhadamanth, gyges and kovacs, so no Claude session reads them into model context (hv decisions 63 and 64, issue I889a7ad).
 
 ## Acceptance
 

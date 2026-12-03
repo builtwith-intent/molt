@@ -1,0 +1,16 @@
+{
+  "id": "01M8XJQMJV8BW7Z866EA6H1S6M",
+  "ts": "2026-12-03T09:10:57.372Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "st.cancel",
+  "subject": {
+    "type": "thread",
+    "id": "ST46aca38c800fd205"
+  },
+  "payload": {
+    "from": "wip",
+    "reason": "hv decision 67 (3 Dec 2026): no history rewrite anywhere. The name is the other estate's remote name, and hv does not need it removed. The dry run at a52fc9cc and the rehearsal passed, and block 0 only read. Nothing was pushed and no ref moved.",
+    "to": "cancelled"
+  }
+}

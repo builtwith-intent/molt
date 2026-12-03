@@ -1,0 +1,15 @@
+{
+  "id": "01M8XJRPFHE3C9Y08KGS2C1W64",
+  "ts": "2026-12-03T09:11:32.081Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "hv decision 67: the Desk plans a forward clean. Its details, and Molt's part (XS), stay outside every repository: with the Desk, and in vc's scratch notes. Change nothing before the Desk's plan, and push nothing before its word."
+  }
+}

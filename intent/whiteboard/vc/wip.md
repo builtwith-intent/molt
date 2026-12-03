@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 06:34Z
+heartbeat_at: 2026-12-03 09:12Z
 status: active
-focus: "3 Dec: settled after fold 35. The Desk puts Molt's 0.1.39 plan and ST46aca38's GO to hv; cc dry-runs the rewrite in a scratch clone."
+focus: "3 Dec: ST46aca38 is cancelled on hv's word (decision 67), and nothing was pushed. The secret floor is on the three sleeves, and 030c is done. vc waits for the Desk's plan and for its word on a push."
 claims: []
 ---
 
@@ -13,16 +13,16 @@ claims: []
 
 ## DOING
 
-- ST46aca38 (hv decision 66): vc prepares the act's blocks with cc on the frozen tip of main: a fresh dry run, the block file with a check and a way back for each block, and a rehearsal on scratch remotes. hv pastes the push and reset blocks. vc then asks the Desk the light slot and reads the result back.
+_(none)_
 
 ## TODO
 
 - ST29c4320/e01d: the sandbox-on sizing is written (L; no-sandbox recommended) in ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md, and the Desk has the pointer. Put it to hv with A, then mark e01d done. (edited)
+- hv decision 67: the Desk plans a forward clean. Its details, and Molt's part (XS), stay outside every repository: with the Desk, and in vc's scratch notes. Change nothing before the Desk's plan, and push nothing before its word. (edited)
 
 ## Holds
 
-- Molt's push of main to local, cdaea8cb (hv decisions 65 and 66): the session's permission check refused it, so hv runs git -C ~/Devel/prj/Molt push local cdaea8cb9dc54d1641f1041464802b26f2c8b73b:refs/heads/main. Upstream is at cdaea8cb. Released when local reads cdaea8cb. ST46aca38's act waits on this. (edited)
-- ST29c4320/030c (hv decisions 64 and 66): B is landed. Molt-matts main is c2be67d on rhadamanth, and the permission check refused the push to upstream. hv runs the two push lines and molt upgrade on rhadamanth, gyges and kovacs (the Desk has all the lines). Released when molt doctor shows Checking managed floor... ✓ in place on the three sleeves. 9281 (A) waits for Molt's next release. (edited)
+_(none)_
 
 ## Watch-outs
 

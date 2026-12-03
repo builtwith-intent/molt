@@ -1,9 +1,10 @@
 ---
 st_id: ST46aca38
 title: Rewrite Molt's git history to remove a name on the deny list
-status: WIP
+status: Cancelled
+status_reason: hv decision 67 (3 Dec 2026): no history rewrite anywhere. The name is the other estate's remote name, and hv does not need it removed. The dry run at a52fc9cc and the rehearsal passed, and block 0 only read. Nothing was pushed and no ref moved.
 created: 2026-11-28
-completed:
+completed: 2026-12-03
 ---
 
 # ST46aca38: Rewrite Molt's git history to remove a name on the deny list

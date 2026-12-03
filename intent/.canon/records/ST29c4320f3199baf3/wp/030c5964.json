@@ -3,8 +3,8 @@
   "origin": "01M8XA0H35NN0PKEZNNW7GY5VE",
   "title": "B: the deny list in Molt-matts' sysadm floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs",
   "scope": "XS",
-  "status": "wip",
-  "objective": "",
+  "status": "done",
+  "objective": "Add one list of Read denies for a project's secret files to Molt-matts' sysadm floor.json, and render it with molt upgrade on rhadamanth, gyges and kovacs, so no Claude session reads them into model context (hv decisions 63 and 64, issue I889a7ad).",
   "body": "",
   "preamble": ""
 }

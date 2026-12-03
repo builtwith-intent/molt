@@ -1,0 +1,9 @@
+{
+  "id": "AC-030c5964.2",
+  "text": "The same floor is installed on rhadamanth, gyges and kovacs, by molt upgrade.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "molt doctor on each sleeve on 3 Dec 2026: 'Checking managed floor... in place'; the installed file's digest starts abc0e4e5227b8e159120 on rhadamanth and gyges, and kovacs's doctor compares the bytes"
+  }
+}

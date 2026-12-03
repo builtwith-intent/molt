@@ -1,0 +1,14 @@
+{
+  "id": "01M8XJSK3SEB0N7RCA3S4ZM5NT",
+  "ts": "2026-12-03T09:12:01.401Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST29c4320f3199baf3/AC-030c5964.3"
+  },
+  "payload": {
+    "evidence": "cc's probe of 3 Dec 2026 (floor-verdict.tsv in ~/Devel/scratch/molt-cc/20261203-secrets-floor): 24 listed paths refused, 2 control paths not refused; a Read of an absent .env path in a running session was refused"
+  }
+}
