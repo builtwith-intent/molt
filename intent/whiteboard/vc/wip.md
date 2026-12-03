@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 13:53Z
+heartbeat_at: 2026-12-03 14:12Z
 status: active
-focus: "3 Dec: 9281's Molt half is on both remotes (hv decision 74). Its release half and 013f wait for hv's word."
+focus: "3 Dec, fold 39: nothing is in flight. 9281's Molt half is on both remotes at ddfe69e9 (hv decision 74). 9281's release half and 013f wait for hv's word."
 claims: []
 ---
 
@@ -17,7 +17,8 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- After the bounce of fold 39: main is past both remotes (ddfe69e9) by records commits only, in intent/whiteboard/, intent/.canon/ and intent/st/. They go up with the next push, after a clean scan (hv decisions 56, 57 and 59). A push of them alone is not needed.
+- Ask hv, with the next question, if ~/Devel/scratch/molt-vc/wsl2-proof/molt-wsl2-proof.tar (971 MB, 5 Nov) goes. RESULT.md, proof.log and run-proof.sh beside it stay: they hold the proof, and the script makes the tar again.
 
 ## Holds
 
