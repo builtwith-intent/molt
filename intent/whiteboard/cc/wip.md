@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 8dda8dec-0b60-4b30-a116-a7531746eb79
-heartbeat_at: 2026-12-04 14:13Z
+heartbeat_at: 2026-12-04 15:47Z
 status: active
-focus: "4 Dec 14:13Z: the floor probe passed on rhadamanth, and AC-9281239d.8 is satisfied. Hold 20 waits for the herdrtool window. Nothing runs until vc's word."
+focus: "4 Dec 15:47Z: hold 20 is released. B's worktree and C's clone are removed, and branch herdrtool-b is deleted. cc has no live item, and nothing runs until vc's word."
 claims: [ST29c4320f3199baf3/9281239d]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Herdrtool B and C (hv decisions 76 and 79). Released when vc says B and C are on main and pushed in the herdrtool window. Then I remove B's worktree ($TMPDIR/molt-wt/herdrtool-b) and the clone ~/Devel/scratch/molt-cc/20261204-herdrtool. B is 109306eb on herdrtool-b, and it goes onto main by replay only, never a merge, since the branch holds the four pre-rebuild commits. C is a52bf974 on branch herdrtool in the clone.
+_(none)_
 
 ## Watch-outs
 
