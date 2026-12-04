@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: af5544a3-9dc1-4468-a64c-8ed203f139d0
-heartbeat_at: 2026-12-04 02:42Z
+heartbeat_at: 2026-12-04 03:00Z
 status: active
-focus: "4 Dec: hv decision 75. vc lands Molt-matts commit 1, pushes it after doctor, and cuts Molt v1.5.4. Then rhadamanth upgrades with hv's sudo password. gyges, kovacs and commit 2 wait for hv."
+focus: "4 Dec, fold 40: Molt v1.5.4 is out (hv decision 75). Next: rhadamanth's molt upgrade (hv, sudo), then doctor and cc's end-to-end run. gyges, kovacs and commit 2 wait for hv."
 claims: []
 ---
 
@@ -13,11 +13,12 @@ claims: []
 
 ## DOING
 
-- ST29c4320/9281's release half, on hv decision 75 (4 Dec, 02:40Z): Molt-matts commit 1 (d085f0f5) lands, molt doctor 1.5.3 on rhadamanth, then its push; the v1.5.4 cut; then molt upgrade on rhadamanth with hv's sudo password, its doctor and the end-to-end run (cc, on vc's go). gyges, kovacs and Molt-matts commit 2 (4a5ea79a) each wait for hv's word. The order and the proofs are in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, sections 3 and 6. AC-9281239d.6 to .8 and issue I889a7ad close with it.
+- ST29c4320/9281's release half (hv decision 75): v1.5.4 is cut and Molt-matts commit 1 is pushed. Next: rhadamanth's molt upgrade (hv, sudo), then doctor and cc's end-to-end run. gyges, kovacs and commit 2 (4a5ea79a) wait for hv. (edited)
 
 ## TODO
 
 - Ask hv, with the next question, if ~/Devel/scratch/molt-vc/wsl2-proof/molt-wsl2-proof.tar (971 MB, 5 Nov) goes. RESULT.md, proof.log and run-proof.sh beside it stay: they hold the proof, and the script makes the tar again.
+- After the v1.5.4 cut, tell zeop-sc that the release is out, with its tag and sha (hv decision 49). Hold it while hv's word of 3 Dec (read by 15:32Z, through gladstone-desk) to leave the other estate's work stands; send it when hv lifts that word.
 
 ## Holds
 

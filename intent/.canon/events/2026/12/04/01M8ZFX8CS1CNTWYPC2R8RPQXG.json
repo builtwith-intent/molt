@@ -1,0 +1,16 @@
+{
+  "id": "01M8ZFX8CS1CNTWYPC2R8RPQXG",
+  "ts": "2026-12-04T03:00:04.633Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 29,
+    "text": "ST29c4320/9281's release half (hv decision 75): v1.5.4 is cut and Molt-matts commit 1 is pushed. Next: rhadamanth's molt upgrade (hv, sudo), then doctor and cc's end-to-end run. gyges, kovacs and commit 2 (4a5ea79a) wait for hv."
+  }
+}

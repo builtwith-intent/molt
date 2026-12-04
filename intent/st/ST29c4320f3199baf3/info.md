@@ -12,9 +12,9 @@ completed:
 
 No Claude session on rhadamanth, gyges or kovacs reads a project's secret files into model context (hv decisions 63 and 64, issue I889a7ad). One list of `Read(...)` denies, in Molt-matts' managed floor, covers Claude Code's file tools and feeds the sandbox's read denies. No project is named in it.
 
-Package 030c (B, XS, config only) is done: the list is in the floor that the sysadm role installs, on the three sleeves. Package 9281 (A, S) moves the floor to `config/claude/floor.json`, so it no longer depends on a sysadm agent. Its Molt half is on main at 2435c04f (hv decision 71). Its release half is two Molt-matts commits, the cut, three upgrades and the end-to-end run, with the next release that has another reason. Package e01d (XS), the sandbox sizing, is kept for later (hv decision 72).
+Package 030c (B, XS, config only) is done: the list is in the floor that the sysadm role installs, on the three sleeves. Package 9281 (A, S) moves the floor to `config/claude/floor.json`, so it no longer depends on a sysadm agent. Its Molt half shipped in Molt 1.5.4, and Molt-matts commit 1 is on both remotes (hv decision 75). Still to do: the three upgrades (rhadamanth first, with hv's sudo password), the end-to-end run, and Molt-matts commit 2, in that order. Package e01d (XS), the sandbox sizing, is kept for later (hv decision 72).
 
-The plan is ~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md. The plan of 9281 is ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, and what was built is AS-BUILT.md beside it. The cut, the two Molt-matts pushes and each sleeve's `molt upgrade` each need hv's word at the time.
+The plan is ~/Devel/scratch/molt-vc/20261203/secrets-floor-plan.md. The plan of 9281 is ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, and what was built is AS-BUILT.md beside it. Each sleeve's `molt upgrade` and the push of Molt-matts commit 2 each need hv's word at the time.
 
 ## Context
 
