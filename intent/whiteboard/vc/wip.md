@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 82). rhadamanth, gyges and kovacs run Molt 1.5.4, and all three have the floor in place. cc's floor probe is green on rhadamanth (AC-9281239d.8), and molt doctor reads the floor as in place on gyges and kovacs. The herdrtool window is open (hv decision 81): vc pushed Molt main 594875e9 (B) and Molt-matts main 6232553 (C) at 15:43Z. Next, through the Desk: hv runs the herdrtool brew swap, one molt upgrade on rhadamanth (no sudo prompt expected) and rm ~/.config/hrdrcfg. Then vc runs molt doctor there in one light slot, the last part of AC-9281239d.7. Then vc puts Molt-matts commit 2 (4a5ea79a) to hv, and it goes last. (edited)
+_(none)_
 
 ## TODO
 

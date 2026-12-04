@@ -1,0 +1,14 @@
+{
+  "id": "01M914WEYNEYS1KFVC6GQFYK6F",
+  "ts": "2026-12-04T18:25:53.110Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST29c4320f3199baf3/AC-9281239d.7"
+  },
+  "payload": {
+    "evidence": "molt doctor reads the floor in place on all three sleeves: rhadamanth, molt-vc in Desk slot 01M914NHPA7AWE9JYPYSKMQM4A by 18:25Z (molt 1.5.5, exit 0, managed-settings.d holds only molt-floor.json and its sidecar); gyges, gyges-sysadm 14:49Z (All checks passed; molt-sysadm.json and its sidecar gone); kovacs, kovacs-sysadm 15:16:52Z (molt-sysadm.json and its sidecar gone; doctor exit 1 on the env check only, outside the floor)"
+  }
+}

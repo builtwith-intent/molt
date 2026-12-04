@@ -3,6 +3,7 @@
   "text": "Molt-matts holds the list once, in config/claude/floor.json, with the 18 denies of c2be67d. No role template holds a copy of a deny, and no contract text speaks of the old floor.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "Molt-matts main d81fcfd, cc's 4a5ea79a replayed with the same patch id, pushed to local and upstream after a clean scan (hv decision 83). config/claude/floor.json holds the 18 denies of c2be67d byte for byte and is the tree's only floor.json. No template under config/agents holds a permissions deny (only the docs and ops sandbox blocks' mode deny). No contract text names the old floor."
   }
 }

@@ -1,0 +1,15 @@
+{
+  "id": "01M915BYY5DRCD28Y8GH2JFDN6",
+  "ts": "2026-12-04T18:34:20.998Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7a3acc2dda5a4a3c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Remove the old floor's removal step from Molt when one more release has gone out (ST29c4320/9281, A5)"
+  }
+}

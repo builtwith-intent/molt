@@ -1,0 +1,14 @@
+{
+  "id": "01M91584GBJM62MVY9PCAF3AQN",
+  "ts": "2026-12-04T18:32:15.627Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST29c4320f3199baf3/AC-9281239d.6"
+  },
+  "payload": {
+    "evidence": "Molt-matts main d81fcfd, cc's 4a5ea79a replayed with the same patch id, pushed to local and upstream after a clean scan (hv decision 83). config/claude/floor.json holds the 18 denies of c2be67d byte for byte and is the tree's only floor.json. No template under config/agents holds a permissions deny (only the docs and ops sandbox blocks' mode deny). No contract text names the old floor."
+  }
+}

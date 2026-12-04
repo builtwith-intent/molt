@@ -2,7 +2,7 @@
 wp_id: WP-9281
 title: A: the floor moves to Molt-matts' config/claude/floor.json, and the claude liberator installs it on every sleeve with Claude Code
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-9281: A: the floor moves to Molt-matts' config/claude/floor.json, and the claude liberator installs it on every sleeve with Claude Code

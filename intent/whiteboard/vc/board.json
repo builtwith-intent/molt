@@ -1935,10 +1935,11 @@
       "node": "vc",
       "kind": "doing",
       "seq": 29,
-      "text": "ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 82). rhadamanth, gyges and kovacs run Molt 1.5.4, and all three have the floor in place. cc's floor probe is green on rhadamanth (AC-9281239d.8), and molt doctor reads the floor as in place on gyges and kovacs. The herdrtool window is open (hv decision 81): vc pushed Molt main 594875e9 (B) and Molt-matts main 6232553 (C) at 15:43Z. Next, through the Desk: hv runs the herdrtool brew swap, one molt upgrade on rhadamanth (no sudo prompt expected) and rm ~/.config/hrdrcfg. Then vc runs molt doctor there in one light slot, the last part of AC-9281239d.7. Then vc puts Molt-matts commit 2 (4a5ea79a) to hv, and it goes last.",
-      "state": "live",
+      "text": "ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 83): done by 18:34Z. B (594875e9) and C (6232553) were pushed in the window. hv's molt upgrade took rhadamanth to 1.5.5, and vc's molt doctor read the floor in place there. Molt-matts commit 2 is d81fcfd, pushed, and rhadamanth's four agent homes are re-rendered. AC-9281239d.6 and .7 are satisfied, WP 9281 is done, I889a7ad is closed, and I7a3acc2 (A5) is open for later.",
+      "state": "archived",
+      "archived_at": "2026-12-04T18:34:58.727Z",
       "recorded_at": "2026-12-04T02:42:32.352Z",
-      "edited_at": "2026-12-04T15:44:01.702Z"
+      "edited_at": "2026-12-04T18:34:58.641Z"
     },
     {
       "node": "vc",

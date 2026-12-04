@@ -1,0 +1,16 @@
+{
+  "id": "01M915D3PHP1D5SSMBE3HTHMX4",
+  "ts": "2026-12-04T18:34:58.641Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 29,
+    "text": "ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 83): done by 18:34Z. B (594875e9) and C (6232553) were pushed in the window. hv's molt upgrade took rhadamanth to 1.5.5, and vc's molt doctor read the floor in place there. Molt-matts commit 2 is d81fcfd, pushed, and rhadamanth's four agent homes are re-rendered. AC-9281239d.6 and .7 are satisfied, WP 9281 is done, I889a7ad is closed, and I7a3acc2 (A5) is open for later."
+  }
+}
