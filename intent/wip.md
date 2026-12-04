@@ -5,7 +5,7 @@
 
 ## DOING
 
-- **ST29c4320/9281, the release half, and Molt's part of the herdrtool cut-over (hv decisions 75 to 79):** Molt v1.5.5 is out. rhadamanth runs Molt 1.5.4 since 09:27Z, from hv's brew upgrade, and its floor is in place. cc's floor probe ran green there at 14:10Z (AC-9281239d.8). In the herdrtool window, vc lands and pushes Molt commit B and Molt-matts commit C. Then hv runs the herdrtool brew swap and one `molt upgrade` on rhadamanth (no sudo prompt expected). Then vc runs `molt doctor`. gyges, kovacs and Molt-matts commit 2 each wait for hv's word. Issue I889a7ad closes with it.
+- **ST29c4320/9281, the release half, and Molt's part of the herdrtool cut-over (hv decisions 75 to 82):** Molt v1.5.5 is out. rhadamanth, gyges and kovacs run Molt 1.5.4, and all three have the floor in place. cc's floor probe ran green on rhadamanth (AC-9281239d.8), and `molt doctor` reads the floor as in place on gyges and kovacs. In the herdrtool window, vc pushed Molt commit B (594875e9) and Molt-matts commit C (6232553). Next, hv runs the herdrtool brew swap and one `molt upgrade` on rhadamanth (no sudo prompt expected). Then vc runs `molt doctor` there. Molt-matts commit 2 goes last, on hv's word. Issue I889a7ad closes with it.
 
 ## TODO
 

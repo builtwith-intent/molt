@@ -1,0 +1,15 @@
+{
+  "id": "01M90VKYQPFGN222ERVSPNGW0H",
+  "ts": "2026-12-04T15:43:57.174Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 15:43Z by molt-vc's date -u, and in gladstone-desk's window at 15:40Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54). hv's words: 'Push C as it is (Recommended)' in molt-vc's window, and 'Push C as it is' in the Desk's window. The options' wording is vc's. The client-name scan stopped the push of Molt-matts commit C with 2 hits. Both hits are in 2 lines that upstream already held, and C moved them to a new path without a change. C's own edit scanned clean. vc pushed C (6232553: the tree of cc's a52bf974, with one sentence of its message corrected) to local and upstream. Molt commit B is 594875e9 on Molt main, pushed after a clean scan (Herdrtool ST35d95d8, ST29c4320/9281)."
+  }
+}
