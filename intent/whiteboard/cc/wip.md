@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 2e2945c2-7dfc-4281-a2d9-01157210fd55
-heartbeat_at: 2026-12-04 05:00Z
+heartbeat_at: 2026-12-04 10:30Z
 status: active
-focus: "4 Dec, fold 40: v1.5.4 is cut. Next: hv's molt upgrade on rhadamanth, then doctor and my end-to-end run on vc's go (hold 19)."
+focus: "4 Dec: herdrtool cut-over, Molt's part (hv decision 76). A, A2, B and C are built, and A2's run is green. vc lands them. Hold 19 waits for the window."
 claims: [ST29c4320f3199baf3/9281239d]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST29c4320f3199baf3/9281239d]
 
 ## DOING
 
-_(none)_
+- Herdrtool cut-over, Molt's part (hv decision 76; brief ~/Devel/scratch/molt-vc/20261204/herdrtool-brief.md). For 1.5.5, on herdrtool-a: A 9f8da3d0 (herdr liberator, bats, README, MODULES, CHANGELOG) and A2 5fdca479 (the SC2337 fix in lib/molt.sh). For the window: B 109306eb on herdrtool-b (Molt's .herdrtool/dft.herdrtool), and C a52bf974 on branch herdrtool in ~/Devel/scratch/molt-cc/20261204-herdrtool/Molt-matts (the Molt-matts rename). A2's run is green: check all, then herdr and ../install under both bashes. vc lands each commit. I remove each worktree in $TMPDIR/molt-wt when its commit is on main.
 
 ## TODO
 
