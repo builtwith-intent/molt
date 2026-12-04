@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 and 76). cc builds Molt commit A (the herdr liberator, lands before the cut), Molt commit B (Molt's own space file, lands in the window) and Molt-matts commit C (lands in the window). vc lands A and cuts Molt 1.5.5 after devbin's cut. In the window, hv runs molt upgrade once on rhadamanth (sudo once), then vc runs molt doctor and cc runs its probe. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) wait for hv's word. (edited)
+- ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 78). Molt v1.5.5 is cut at ccf2a94c and published, with A (the herdr liberator) and A2 (the SC2337 fix). Next is the herdrtool window: Molt commit B and Molt-matts commit C land after step 1. Then hv runs the herdrtool brew swap and one molt upgrade on rhadamanth (sudo once), and removes ~/.config/hrdrcfg. Then vc runs molt doctor and cc runs its probe. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) wait for hv's word. (edited)
 
 ## TODO
 

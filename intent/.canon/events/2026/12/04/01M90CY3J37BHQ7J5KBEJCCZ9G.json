@@ -1,0 +1,15 @@
+{
+  "id": "01M90CY3J37BHQ7J5KBEJCCZ9G",
+  "ts": "2026-12-04T11:27:21.155Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 4 Dec 2026, in gladstone-desk's window, read by 11:25Z by gladstone-desk's date -u and confirmed at 11:27Z, relayed verbatim by gladstone-desk (decision 54). The Desk asked: 'Molt 1.5.5 order: 1, cut after Laksa's run (I recommend this), or 2, wait for devbin's cut.' hv's words: '1: agree'. The options' wording is the Desk's. Molt's 1.5.5 cut goes next on heavy, after laksa-dc's run ends and before devbin's refile. This changes the order in decision 76, which put the cut after devbin's cut. devbin's cut had gone red at 10:17Z on ShellCheck 0.12.0."
+  }
+}
