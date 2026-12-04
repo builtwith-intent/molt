@@ -2,8 +2,8 @@
 node: cc
 name: Control Claude
 role: control
-session_id: a79fdb7f-99b5-41c5-ba39-511c535d043b
-heartbeat_at: 2026-12-04 03:00Z
+session_id: 2e2945c2-7dfc-4281-a2d9-01157210fd55
+heartbeat_at: 2026-12-04 05:00Z
 status: active
 focus: "4 Dec, fold 40: v1.5.4 is cut. Next: hv's molt upgrade on rhadamanth, then doctor and my end-to-end run on vc's go (hold 19)."
 claims: [ST29c4320f3199baf3/9281239d]
