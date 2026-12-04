@@ -753,6 +753,14 @@
       "text": "hv, 4 Dec 2026, in gladstone-desk's window, read by 14:31Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 14:33Z by date -u. The Desk asked: 'may molt-vc upgrade gyges and kovacs to Molt 1.5.5? 1. Gyges now, kovacs after the cut (I recommend this). 2. Both after the cut. 3. Not today.' hv's words: '1'. The options' wording is the Desk's. gyges-sysadm upgrades gyges to Molt 1.5.5 now and runs molt upgrade and molt doctor there, and hv types the sudo password on gyges. kovacs waits until devbin's cut ends (about 15:15Z, by the Desk's estimate), because kovacs runs a leg of that cut. The Desk says when. Molt-matts commit 2 goes last, after all three sleeves read the floor as in place (ST29c4320/9281).",
       "state": "live",
       "recorded_at": "2026-12-04T14:33:13.108Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 81,
+      "text": "hv, 4 Dec 2026, in gladstone-desk's window, read by 15:28Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 15:29Z by date -u. The Desk asked: 'herdrtool's cut-over window: open it now, or later today?' hv's words: 'now'. The window opens. herdrtool-vc records hrdrcfg ls first (step 1). molt-vc lands and pushes Molt commit B and Molt-matts commit C only after the Desk says that step 1 is recorded (decision 79), in light slots that it asks for then. Then hv runs the herdrtool brew swap and one molt upgrade on rhadamanth (Herdrtool ST35d95d8, ST29c4320/9281).",
+      "state": "live",
+      "recorded_at": "2026-12-04T15:30:05.599Z"
     }
   ],
   "sent": [],
