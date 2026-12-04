@@ -1,0 +1,16 @@
+{
+  "id": "01M90RG36PT474G73SR6BDJY33",
+  "ts": "2026-12-04T14:49:24.950Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 29,
+    "text": "ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 80). Molt v1.5.5 is out (ccf2a94c, tag CI green). rhadamanth and gyges run Molt 1.5.4 since about 09:28Z, and both have the floor in place. cc's floor probe ran green on rhadamanth at 14:10Z, and vc accepted it at 14:12Z (AC-9281239d.8). gyges needs only one molt doctor, with no upgrade and no sudo, when the Desk relays hv's words to gyges-sysadm. kovacs goes after devbin's cut, and vc reads its state first. In the herdrtool window, after step 1, vc lands and pushes Molt commit B and Molt-matts commit C. Then hv runs the herdrtool brew swap and one molt upgrade on rhadamanth (no sudo prompt expected), and removes ~/.config/hrdrcfg. Then vc runs molt doctor there (AC-9281239d.7). Molt-matts commit 2 (4a5ea79a) goes last."
+  }
+}
