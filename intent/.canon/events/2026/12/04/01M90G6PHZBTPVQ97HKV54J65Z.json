@@ -1,0 +1,16 @@
+{
+  "id": "01M90G6PHZBTPVQ97HKV54J65Z",
+  "ts": "2026-12-04T12:24:28.479Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 19,
+    "text": "ST29c4320/9281 (A), the release half. Released when rhadamanth runs v1.5.5 (it upgrades in the herdrtool window, hv decision 76), molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Then run probe/floor-probe.sh in ~/Devel/scratch/molt-cc/20261203-release-half/ with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge (AC-9281239d.8). It exits 1 on a wrong row or count. NOTE.md in the same folder says what was checked, and the clone there holds Molt-matts commit 2 (4a5ea79a, branch floor-2). After the run, gyges, kovacs and commit 2 each wait for hv, and commit 2 goes last (AC-9281239d.6 and .7). I889a7ad closes with 9281, and the _claude_floor removal step goes one release later (A5)."
+  }
+}

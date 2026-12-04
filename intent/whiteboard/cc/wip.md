@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 2e2945c2-7dfc-4281-a2d9-01157210fd55
-heartbeat_at: 2026-12-04 11:38Z
+heartbeat_at: 2026-12-04 12:24Z
 status: active
-focus: "4 Dec: v1.5.5 is out with the herdrtool liberator. B and C wait for the herdrtool window, and hold 19 waits for rhadamanth's 1.5.5."
+focus: "4 Dec, quiesce on hv's word (11:59Z): cc is folded, and nothing runs. Holds 19 and 20 wait for the herdrtool window."
 claims: [ST29c4320f3199baf3/9281239d]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST29c4320f3199baf3/9281239d]
 
 ## DOING
 
-- Herdrtool cut-over, Molt's part (hv decision 76; brief ~/Devel/scratch/molt-vc/20261204/herdrtool-brief.md). A (herdr liberator, bats, README, MODULES, CHANGELOG) and A2 (the SC2337 fix in lib/molt.sh) are on main as 01723dbd and f5e4b587, and ship in v1.5.5 (ccf2a94c). Their worktree and branch are gone. For the window: B 109306eb on herdrtool-b (Molt's .herdrtool/dft.herdrtool, worktree $TMPDIR/molt-wt/herdrtool-b), and C a52bf974 on branch herdrtool in ~/Devel/scratch/molt-cc/20261204-herdrtool/Molt-matts (the Molt-matts rename). herdrtool-b holds the four pre-rebuild commits under B, so B goes onto main by replay only. I remove B's worktree when B is on main. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-- ST29c4320/9281 (A), the release half. Molt-matts commit 1 (d085f0f5) is on both remotes. v1.5.4 is cut at 51805c4b and carries merge 2435c04f (hv decision 75). v1.5.5 is tagged at ccf2a94c, and rhadamanth goes straight from 1.5.3 to 1.5.5 in the herdrtool cut-over window (hv decision 76). There, after the herdrtool brew swap, hv runs molt upgrade once on rhadamanth, with sudo once. Then vc runs molt doctor, and I run my end-to-end probe on vc's go (AC-9281239d.8). The run is released when rhadamanth runs v1.5.5, molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Run ~/Devel/scratch/molt-cc/20261203-release-half/probe/floor-probe.sh with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge. It exits 1 on a wrong row or count. NOTE.md in ~/Devel/scratch/molt-cc/20261203-release-half/ says what was checked. gyges, kovacs and commit 2 wait for hv. Commit 2 is 4a5ea79a, branch floor-2 in the clone ~/Devel/scratch/molt-cc/20261203-release-half/Molt-matts. Keep both branches there. Commit 2 goes after gyges and kovacs upgrade and molt doctor says the floor is in place on the three (AC-9281239d.6 and .7). Issue I889a7ad closes with 9281. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5). (edited)
+- ST29c4320/9281 (A), the release half. Released when rhadamanth runs v1.5.5 (it upgrades in the herdrtool window, hv decision 76), molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Then run probe/floor-probe.sh in ~/Devel/scratch/molt-cc/20261203-release-half/ with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge (AC-9281239d.8). It exits 1 on a wrong row or count. NOTE.md in the same folder says what was checked, and the clone there holds Molt-matts commit 2 (4a5ea79a, branch floor-2). After the run, gyges, kovacs and commit 2 each wait for hv, and commit 2 goes last (AC-9281239d.6 and .7). I889a7ad closes with 9281, and the _claude_floor removal step goes one release later (A5). (edited)
+- Herdrtool B and C (hv decisions 76 and 79). Released when vc says B and C are on main and pushed in the herdrtool window. Then I remove B's worktree ($TMPDIR/molt-wt/herdrtool-b) and the clone ~/Devel/scratch/molt-cc/20261204-herdrtool. B is 109306eb on herdrtool-b, and it goes onto main by replay only, never a merge, since the branch holds the four pre-rebuild commits. C is a52bf974 on branch herdrtool in the clone.
 
 ## Watch-outs
 

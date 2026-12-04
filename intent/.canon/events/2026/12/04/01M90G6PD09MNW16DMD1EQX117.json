@@ -1,0 +1,15 @@
+{
+  "id": "01M90G6PD09MNW16DMD1EQX117",
+  "ts": "2026-12-04T12:24:28.320Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Herdrtool B and C (hv decisions 76 and 79). Released when vc says B and C are on main and pushed in the herdrtool window. Then I remove B's worktree ($TMPDIR/molt-wt/herdrtool-b) and the clone ~/Devel/scratch/molt-cc/20261204-herdrtool. B is 109306eb on herdrtool-b, and it goes onto main by replay only, never a merge, since the branch holds the four pre-rebuild commits. C is a52bf974 on branch herdrtool in the clone."
+  }
+}
