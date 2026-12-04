@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "1e9584cf-f026-4854-97d7-4e5ca01596ef",
-    "heartbeat_at": "2026-12-03T14:14:17.267Z",
+    "session_id": "a79fdb7f-99b5-41c5-ba39-511c535d043b",
+    "heartbeat_at": "2026-12-04T03:00:55.651Z",
     "status": "active",
-    "focus": "3 Dec: ST29c4320/9281 (A): the Molt half is on main (2435c04f), rows green. The rest waits for the release, on hv's word.",
+    "focus": "4 Dec, fold 40: v1.5.4 is cut. Next: hv's molt upgrade on rhadamanth, then doctor and my end-to-end run on vc's go (hold 19).",
     "claims": [
       "ST29c4320f3199baf3/9281239d"
     ],
@@ -614,10 +614,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 19,
-      "text": "ST29c4320/9281 (A): the rest waits until hv gives the word for the Molt release that carries merge 2435c04f. The Molt half is on main at 2435c04f (branch tip 5b75e70f). Rows AT-9281239d.1 to .7 are green (13d3edf9), and vc satisfied AC-9281239d.5 (ddfe69e9). Open: AC-9281239d.6, .7 and .8, and issue I889a7ad. Read first, in ~/Devel/scratch/molt-cc/20261203-floor-a: PLAN.md parts 1 (the files), 3 (the order of release), 4 (the removal) and 6 (the tests and the end-to-end run), then AS-BUILT.md (the differences and the runs, with the outputs in runs/). Each step is on vc's go, and hv gives each push and the cut. (1) Molt-matts commit 1, just before the cut: git mv of config/agents/roles/sysadm/floor.json to config/claude/floor.json, byte for byte, and at the old path a link to ../../../claude/floor.json. Before its push, molt doctor 1.5.3 on rhadamanth must still say \"Checking managed floor... ✓ in place\". (2) The Molt cut. (3) molt upgrade on rhadamanth, then gyges, then kovacs. (4) molt doctor on the three (AC .7), then one end-to-end run on rhadamanth (AC .8), when molt-sysadm.json is gone there. (5) Molt-matts commit 2 (AC .6), when the three say \"✓ in place\". The list must not change from commit 1 until then. The end-to-end script is 030c's floor-probe.sh, in ~/Devel/scratch/molt-cc/20261203-secrets-floor, with floor-verdict.tsv, floor-paths.tsv and floor-prompt.txt (its record: 26 paths, all ok). Copy the script to a new folder first, because it writes beside itself and would overwrite that record. It takes three changes: six names for the secrets files in place of one, the folders of the two projects (Molt and Utilz), and no list in the session's folder. Its counts come from floor.json and the folders, so no count is written in it (vc). floor-fault.sh is a record only: it calls names that 2435c04f removed. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5).",
+      "text": "ST29c4320/9281 (A), the release half. Molt-matts commit 1 (d085f0f5) is on both remotes. v1.5.4 is cut at 51805c4b and carries merge 2435c04f (hv decision 75). The next step is rhadamanth's molt upgrade, which hv runs because it needs sudo. Then molt doctor, and my end-to-end run on vc's go (AC-9281239d.8). The run is released when rhadamanth runs v1.5.4, molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Run ~/Devel/scratch/molt-cc/20261203-release-half/probe/floor-probe.sh with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge. It exits 1 on a wrong row or count. NOTE.md beside it says what was checked. gyges, kovacs and commit 2 wait for hv. Commit 2 is 4a5ea79a, branch floor-2 in the clone ~/Devel/scratch/molt-cc/20261203-release-half/Molt-matts. Keep both branches there. Commit 2 goes after gyges and kovacs upgrade and molt doctor says the floor is in place on the three (AC-9281239d.6 and .7). Issue I889a7ad closes with 9281. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5).",
       "state": "live",
       "recorded_at": "2026-12-03T13:50:05.576Z",
-      "edited_at": "2026-12-03T14:14:09.422Z"
+      "edited_at": "2026-12-04T03:00:55.502Z"
     }
   ],
   "sent": [
