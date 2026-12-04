@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 701939b6-b7fc-47e1-8616-d0e7f46a1e4c
-heartbeat_at: 2026-12-04 12:26Z
+session_id: 098e4199-bd6b-4a98-85c7-0d73d92efd49
+heartbeat_at: 2026-12-04 14:05Z
 status: active
-focus: "4 Dec, quiesce on hv's word (11:59Z): Molt v1.5.5 is out, tag CI green (run 47326843588). vc is folded, and nothing runs. On return: the herdrtool window (vc pushes B and C, hv decision 79), hv's brew swap and one molt upgrade, then doctor and cc's probe."
+focus: "4 Dec 14:04Z: the Desk's bounce (hv back, hold released 14:02Z). Molt holds for the herdrtool window, which opens after devbin's cut on the Desk's word. B replays clean onto main, and C fast-forwards Molt-matts. In the window: land and push B and C, hv's brew swap and one molt upgrade, then doctor and cc's probe."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 78). Molt v1.5.5 is cut at ccf2a94c and published, with A (the herdr liberator) and A2 (the SC2337 fix). Next is the herdrtool window: Molt commit B and Molt-matts commit C land after step 1. Then hv runs the herdrtool brew swap and one molt upgrade on rhadamanth (sudo once), and removes ~/.config/hrdrcfg. Then vc runs molt doctor and cc runs its probe. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) wait for hv's word. (edited)
+- ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 to 79). Molt v1.5.5 is out (ccf2a94c, tag CI green). rhadamanth runs Molt 1.5.4 since 09:27Z, from hv's brew upgrade, and its floor is in place. So cc's floor probe runs before the window, on vc's GO of 14:08Z, in a light slot that cc asks for. In the herdrtool window, after step 1, vc lands and pushes Molt commit B and Molt-matts commit C. Then hv runs the herdrtool brew swap and one molt upgrade on rhadamanth (no sudo prompt expected), and removes ~/.config/hrdrcfg. Then vc runs molt doctor (AC-9281239d.7). gyges, kovacs and Molt-matts commit 2 (4a5ea79a) wait for hv's word. (edited)
 
 ## TODO
 
