@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: af5544a3-9dc1-4468-a64c-8ed203f139d0
-heartbeat_at: 2026-12-04 03:00Z
+session_id: 701939b6-b7fc-47e1-8616-d0e7f46a1e4c
+heartbeat_at: 2026-12-04 05:03Z
 status: active
-focus: "4 Dec, fold 40: Molt v1.5.4 is out (hv decision 75). Next: rhadamanth's molt upgrade (hv, sudo), then doctor and cc's end-to-end run. gyges, kovacs and commit 2 wait for hv."
+focus: "4 Dec, after fold 40: v1.5.4 is out, tag CI green (run 47255583069). The team holds for hv's instructions (hv, through the Desk, read by 04:59Z). Then: rhadamanth's molt upgrade (hv, sudo), doctor, cc's probe."
 claims: []
 ---
 
@@ -13,12 +13,11 @@ claims: []
 
 ## DOING
 
-- ST29c4320/9281's release half (hv decision 75): v1.5.4 is cut and Molt-matts commit 1 is pushed. Next: rhadamanth's molt upgrade (hv, sudo), then doctor and cc's end-to-end run. gyges, kovacs and commit 2 (4a5ea79a) wait for hv. (edited)
+- ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 and 76). cc builds Molt commit A (the herdr liberator, lands before the cut), Molt commit B (Molt's own space file, lands in the window) and Molt-matts commit C (lands in the window). vc lands A and cuts Molt 1.5.5 after devbin's cut. In the window, hv runs molt upgrade once on rhadamanth (sudo once), then vc runs molt doctor and cc runs its probe. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) wait for hv's word. (edited)
 
 ## TODO
 
-- Ask hv, with the next question, if ~/Devel/scratch/molt-vc/wsl2-proof/molt-wsl2-proof.tar (971 MB, 5 Nov) goes. RESULT.md, proof.log and run-proof.sh beside it stay: they hold the proof, and the script makes the tar again.
-- After the v1.5.4 cut, tell zeop-sc that the release is out, with its tag and sha (hv decision 49). Hold it while hv's word of 3 Dec (read by 15:32Z, through gladstone-desk) to leave the other estate's work stands; send it when hv lifts that word.
+_(none)_
 
 ## Holds
 

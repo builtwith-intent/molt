@@ -1,0 +1,16 @@
+{
+  "id": "01M908QCZSYJ1DNWYNX3CQH5F9",
+  "ts": "2026-12-04T10:13:47.129Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 29,
+    "text": "ST29c4320/9281's release half and Molt's part of the herdrtool cut-over (hv decisions 75 and 76). cc builds Molt commit A (the herdr liberator, lands before the cut), Molt commit B (Molt's own space file, lands in the window) and Molt-matts commit C (lands in the window). vc lands A and cuts Molt 1.5.5 after devbin's cut. In the window, hv runs molt upgrade once on rhadamanth (sudo once), then vc runs molt doctor and cc runs its probe. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) wait for hv's word."
+  }
+}
