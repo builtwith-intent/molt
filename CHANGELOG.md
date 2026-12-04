@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The `herdr` liberator links `~/.config/herdrtool`, herdrtool's defaults and spaces, to the user repo's `config/herdrtool/`, as the whole directory. It no longer links `~/.config/hrdrcfg`. From version 0.4.0, hrdrcfg has the name herdrtool, and herdrtool reads only the new names. To move a user repo, run `git mv config/hrdrcfg config/herdrtool`, and change the suffix of each space file from `.hrdrcfg` to `.herdrtool`. Until the user repo moves, the liberator makes no herdrtool link. Molt does not remove an older `~/.config/hrdrcfg` link: remove it by hand when the user repo moves (hv decision 76).
+
 ## [1.5.4] - 2026-12-04
 
 ### Changed

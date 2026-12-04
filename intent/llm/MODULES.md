@@ -53,7 +53,7 @@
 | env            | `liberators/env.sh`            | Sleeve variables for shells and GUI apps                                                        |
 | agents         | `liberators/agents.sh`         | A home for each sleeve agent, from its role                                                     |
 | backup         | `liberators/backup.sh`         | Checks the SuperDuper NAS backup; observes only (macos)                                         |
-| herdr          | `liberators/herdr.sh`          | Herdr keys.json and hrdrcfg directory linking (macos)                                           |
+| herdr          | `liberators/herdr.sh`          | Herdr keys.json and herdrtool directory linking (macos)                                         |
 | arngz          | `liberators/arngz.sh`          | arngz desks directory linking (macos)                                                           |
 | menuz          | `liberators/menuz.sh`          | menuz menu and bin/ directory linking (macos)                                                   |
 | hammerspoon    | `liberators/hammerspoon.sh`    | Hammerspoon init.lua linking, arngz's hs CLI (macos)                                            |

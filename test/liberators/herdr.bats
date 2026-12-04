@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 # herdr.bats — Tests for the herdr liberator: keys.json linked as a file, the
-# hrdrcfg directory linked whole, on macOS only (issue 0074).
+# herdrtool directory linked whole, on macOS only (issue 0074).
 
 load "../test_helper.bash"
 
@@ -9,29 +9,29 @@ _herdr_env() {
     local root="$BATS_TEST_TMPDIR"
     export HOME="$root/home"
     HERDR_REPO="$root/repo"
-    mkdir -p "$HOME" "$HERDR_REPO/config/herdr-app" "$HERDR_REPO/config/hrdrcfg/spaces"
+    mkdir -p "$HOME" "$HERDR_REPO/config/herdr-app" "$HERDR_REPO/config/herdrtool/spaces"
     printf '{"global": {}}\n' > "$HERDR_REPO/config/herdr-app/keys.json"
-    printf 'roots: []\n' > "$HERDR_REPO/config/hrdrcfg/config.yaml"
-    printf 'name: estate\n' > "$HERDR_REPO/config/hrdrcfg/spaces/estate.hrdrcfg"
+    printf 'roots: []\n' > "$HERDR_REPO/config/herdrtool/config.yaml"
+    printf 'name: estate\n' > "$HERDR_REPO/config/herdrtool/spaces/estate.herdrtool"
     MOLT_USER_REPO_SEARCH_PATHS=("$HERDR_REPO")
     molt_platform() { echo "macos"; }
 }
 
-@test "herdr_check flags keys.json and hrdrcfg before install" {
+@test "herdr_check flags keys.json and herdrtool before install" {
     _herdr_env
     run herdr_check
     assert_failure
     assert_output_contains "herdr: ~/.config/herdr-app/keys.json is missing"
-    assert_output_contains "herdr: ~/.config/hrdrcfg is missing"
+    assert_output_contains "herdr: ~/.config/herdrtool is missing"
 }
 
-@test "herdr_install links keys.json as a file and hrdrcfg as a directory, then check and verify pass" {
+@test "herdr_install links keys.json as a file and herdrtool as a directory, then check and verify pass" {
     require_command jq "reading keys.json needs jq"
     _herdr_env
     run herdr_install
     assert_success
     [ "$(readlink "$HOME/.config/herdr-app/keys.json")" = "$HERDR_REPO/config/herdr-app/keys.json" ]
-    [ "$(readlink "$HOME/.config/hrdrcfg")" = "$HERDR_REPO/config/hrdrcfg" ]
+    [ "$(readlink "$HOME/.config/herdrtool")" = "$HERDR_REPO/config/herdrtool" ]
     [ ! -L "$HOME/.config/herdr-app" ]
     run herdr_check
     assert_success
@@ -39,11 +39,11 @@ _herdr_env() {
     assert_success
 }
 
-@test "a space hrdrcfg writes after install lands in the repo" {
+@test "a space herdrtool writes after install lands in the repo" {
     _herdr_env
     herdr_install
-    printf 'name: new\n' > "$HOME/.config/hrdrcfg/spaces/new.hrdrcfg"
-    [ "$(cat "$HERDR_REPO/config/hrdrcfg/spaces/new.hrdrcfg")" = "name: new" ]
+    printf 'name: new\n' > "$HOME/.config/herdrtool/spaces/new.herdrtool"
+    [ "$(cat "$HERDR_REPO/config/herdrtool/spaces/new.herdrtool")" = "name: new" ]
 }
 
 @test "herdr_install backs up a plain keys.json and leaves the app's other files alone" {
@@ -113,12 +113,12 @@ _herdr_env() {
 
 @test "herdr links nothing for a repo without its config" {
     _herdr_env
-    rm -r "$HERDR_REPO/config/herdr-app" "$HERDR_REPO/config/hrdrcfg"
+    rm -r "$HERDR_REPO/config/herdr-app" "$HERDR_REPO/config/herdrtool"
     run herdr_check
     assert_success
     run herdr_install
     assert_success
-    [ ! -e "$HOME/.config/hrdrcfg" ]
+    [ ! -e "$HOME/.config/herdrtool" ]
     [ ! -e "$HOME/.config/herdr-app" ]
 }
 
@@ -131,6 +131,6 @@ _herdr_env() {
     assert_success
     run herdr_verify
     assert_success
-    [ ! -e "$HOME/.config/hrdrcfg" ]
+    [ ! -e "$HOME/.config/herdrtool" ]
     [ ! -e "$HOME/.config/herdr-app" ]
 }

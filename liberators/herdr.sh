@@ -9,9 +9,9 @@
 #     ~/.config/herdr-app is the app's own state (sockets, window and view json,
 #     telemetry), and its settings.json stays the sleeve's. Herdr reloads the
 #     bindings when the file is saved, and writes only keys.error beside it.
-#   - ~/.config/hrdrcfg, hrdrcfg's defaults and spaces, as the whole directory:
-#     `hrdrcfg discover` rewrites space files there and adds new ones, and they
-#     land in the repo only through a directory link.
+#   - ~/.config/herdrtool, herdrtool's defaults and spaces, as the whole
+#     directory: `herdrtool cfg discover` rewrites space files there and adds
+#     new ones, and they land in the repo only through a directory link.
 #
 # macOS only: Herdr.app runs on the Macs.
 
@@ -22,8 +22,8 @@ _herdr_links() {
   if [[ -f "$user_repo/config/herdr-app/keys.json" ]]; then
     printf '%s\t%s\n' "$user_repo/config/herdr-app/keys.json" "$HOME/.config/herdr-app/keys.json"
   fi
-  if [[ -d "$user_repo/config/hrdrcfg" ]]; then
-    printf '%s\t%s\n' "$user_repo/config/hrdrcfg" "$HOME/.config/hrdrcfg"
+  if [[ -d "$user_repo/config/herdrtool" ]]; then
+    printf '%s\t%s\n' "$user_repo/config/herdrtool" "$HOME/.config/herdrtool"
   fi
 }
 
