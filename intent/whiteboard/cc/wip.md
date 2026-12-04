@@ -3,10 +3,10 @@ node: cc
 name: Control Claude
 role: control
 session_id: 8dda8dec-0b60-4b30-a116-a7531746eb79
-heartbeat_at: 2026-12-04 15:47Z
+heartbeat_at: 2026-12-04 18:36Z
 status: active
-focus: "4 Dec 15:47Z: hold 20 is released. B's worktree and C's clone are removed, and branch herdrtool-b is deleted. cc has no live item, and nothing runs until vc's word."
-claims: [ST29c4320f3199baf3/9281239d]
+focus: "4 Dec 18:36Z: WP 9281 is done. cc dropped its claim and removed its Molt-matts clone, and probe/ stays as the evidence. cc has no live item. I7a3acc2 (A5, XS) waits for vc's word, and nothing runs until then."
+claims: []
 ---
 
 # Control Claude (cc)
