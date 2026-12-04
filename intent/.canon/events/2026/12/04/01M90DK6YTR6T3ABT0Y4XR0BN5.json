@@ -1,0 +1,16 @@
+{
+  "id": "01M90DK6YTR6T3ABT0Y4XR0BN5",
+  "ts": "2026-12-04T11:38:52.762Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 19,
+    "text": "ST29c4320/9281 (A), the release half. Molt-matts commit 1 (d085f0f5) is on both remotes. v1.5.4 is cut at 51805c4b and carries merge 2435c04f (hv decision 75). v1.5.5 is tagged at ccf2a94c, and rhadamanth goes straight from 1.5.3 to 1.5.5 in the herdrtool cut-over window (hv decision 76). There, after the herdrtool brew swap, hv runs molt upgrade once on rhadamanth, with sudo once. Then vc runs molt doctor, and I run my end-to-end probe on vc's go (AC-9281239d.8). The run is released when rhadamanth runs v1.5.5, molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Run ~/Devel/scratch/molt-cc/20261203-release-half/probe/floor-probe.sh with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge. It exits 1 on a wrong row or count. NOTE.md in ~/Devel/scratch/molt-cc/20261203-release-half/ says what was checked. gyges, kovacs and commit 2 wait for hv. Commit 2 is 4a5ea79a, branch floor-2 in the clone ~/Devel/scratch/molt-cc/20261203-release-half/Molt-matts. Keep both branches there. Commit 2 goes after gyges and kovacs upgrade and molt doctor says the floor is in place on the three (AC-9281239d.6 and .7). Issue I889a7ad closes with 9281. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5)."
+  }
+}

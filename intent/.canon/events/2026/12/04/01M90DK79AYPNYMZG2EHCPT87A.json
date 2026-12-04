@@ -1,0 +1,16 @@
+{
+  "id": "01M90DK79AYPNYMZG2EHCPT87A",
+  "ts": "2026-12-04T11:38:53.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 24,
+    "text": "Herdrtool cut-over, Molt's part (hv decision 76; brief ~/Devel/scratch/molt-vc/20261204/herdrtool-brief.md). A (herdr liberator, bats, README, MODULES, CHANGELOG) and A2 (the SC2337 fix in lib/molt.sh) are on main as 01723dbd and f5e4b587, and ship in v1.5.5 (ccf2a94c). Their worktree and branch are gone. For the window: B 109306eb on herdrtool-b (Molt's .herdrtool/dft.herdrtool, worktree $TMPDIR/molt-wt/herdrtool-b), and C a52bf974 on branch herdrtool in ~/Devel/scratch/molt-cc/20261204-herdrtool/Molt-matts (the Molt-matts rename). herdrtool-b holds the four pre-rebuild commits under B, so B goes onto main by replay only. I remove B's worktree when B is on main."
+  }
+}

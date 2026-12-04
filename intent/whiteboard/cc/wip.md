@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 2e2945c2-7dfc-4281-a2d9-01157210fd55
-heartbeat_at: 2026-12-04 10:30Z
+heartbeat_at: 2026-12-04 11:38Z
 status: active
-focus: "4 Dec: herdrtool cut-over, Molt's part (hv decision 76). A, A2, B and C are built, and A2's run is green. vc lands them. Hold 19 waits for the window."
+focus: "4 Dec: v1.5.5 is out with the herdrtool liberator. B and C wait for the herdrtool window, and hold 19 waits for rhadamanth's 1.5.5."
 claims: [ST29c4320f3199baf3/9281239d]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST29c4320f3199baf3/9281239d]
 
 ## DOING
 
-- Herdrtool cut-over, Molt's part (hv decision 76; brief ~/Devel/scratch/molt-vc/20261204/herdrtool-brief.md). For 1.5.5, on herdrtool-a: A 9f8da3d0 (herdr liberator, bats, README, MODULES, CHANGELOG) and A2 5fdca479 (the SC2337 fix in lib/molt.sh). For the window: B 109306eb on herdrtool-b (Molt's .herdrtool/dft.herdrtool), and C a52bf974 on branch herdrtool in ~/Devel/scratch/molt-cc/20261204-herdrtool/Molt-matts (the Molt-matts rename). A2's run is green: check all, then herdr and ../install under both bashes. vc lands each commit. I remove each worktree in $TMPDIR/molt-wt when its commit is on main.
+- Herdrtool cut-over, Molt's part (hv decision 76; brief ~/Devel/scratch/molt-vc/20261204/herdrtool-brief.md). A (herdr liberator, bats, README, MODULES, CHANGELOG) and A2 (the SC2337 fix in lib/molt.sh) are on main as 01723dbd and f5e4b587, and ship in v1.5.5 (ccf2a94c). Their worktree and branch are gone. For the window: B 109306eb on herdrtool-b (Molt's .herdrtool/dft.herdrtool, worktree $TMPDIR/molt-wt/herdrtool-b), and C a52bf974 on branch herdrtool in ~/Devel/scratch/molt-cc/20261204-herdrtool/Molt-matts (the Molt-matts rename). herdrtool-b holds the four pre-rebuild commits under B, so B goes onto main by replay only. I remove B's worktree when B is on main. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST29c4320/9281 (A), the release half. Molt-matts commit 1 (d085f0f5) is on both remotes. v1.5.4 is cut at 51805c4b and carries merge 2435c04f (hv decision 75). The next step is rhadamanth's molt upgrade, which hv runs because it needs sudo. Then molt doctor, and my end-to-end run on vc's go (AC-9281239d.8). The run is released when rhadamanth runs v1.5.4, molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Run ~/Devel/scratch/molt-cc/20261203-release-half/probe/floor-probe.sh with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge. It exits 1 on a wrong row or count. NOTE.md beside it says what was checked. gyges, kovacs and commit 2 wait for hv. Commit 2 is 4a5ea79a, branch floor-2 in the clone ~/Devel/scratch/molt-cc/20261203-release-half/Molt-matts. Keep both branches there. Commit 2 goes after gyges and kovacs upgrade and molt doctor says the floor is in place on the three (AC-9281239d.6 and .7). Issue I889a7ad closes with 9281. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5). (edited)
+- ST29c4320/9281 (A), the release half. Molt-matts commit 1 (d085f0f5) is on both remotes. v1.5.4 is cut at 51805c4b and carries merge 2435c04f (hv decision 75). v1.5.5 is tagged at ccf2a94c, and rhadamanth goes straight from 1.5.3 to 1.5.5 in the herdrtool cut-over window (hv decision 76). There, after the herdrtool brew swap, hv runs molt upgrade once on rhadamanth, with sudo once. Then vc runs molt doctor, and I run my end-to-end probe on vc's go (AC-9281239d.8). The run is released when rhadamanth runs v1.5.5, molt-sysadm.json is gone from its managed-settings.d, and vc sends the GO and the slot. Run ~/Devel/scratch/molt-cc/20261203-release-half/probe/floor-probe.sh with FLOOR=~/Devel/cfg/Molt-matts/config/claude/floor.json: setup, run, then judge. It exits 1 on a wrong row or count. NOTE.md in ~/Devel/scratch/molt-cc/20261203-release-half/ says what was checked. gyges, kovacs and commit 2 wait for hv. Commit 2 is 4a5ea79a, branch floor-2 in the clone ~/Devel/scratch/molt-cc/20261203-release-half/Molt-matts. Keep both branches there. Commit 2 goes after gyges and kovacs upgrade and molt doctor says the floor is in place on the three (AC-9281239d.6 and .7). Issue I889a7ad closes with 9281. The removal step in _claude_floor goes one release later, under an issue that 9281's close opens (A5). (edited)
 
 ## Watch-outs
 
