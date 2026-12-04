@@ -3281,7 +3281,7 @@ _upgrade_brew_framework() {
     molt_info "Framework: $MOLT_BREW_FORMULA is current."
     return 0
   fi
-  if [[ "$status" -ne 1 ]] || ! printf '%s\n' "$out" | grep -qxE "(${MOLT_BREW_FORMULA%/*}/)?molt"; then
+  if [[ "$status" -ne 1 ]] || ! grep -qxE "(${MOLT_BREW_FORMULA%/*}/)?molt" <<<"$out"; then
     molt_error "brew outdated could not say whether $MOLT_BREW_FORMULA is current (exit $status):"
     { printf '%s\n' "$out"; cat "$err"; } | sed 's/^/    /' >&2
     rm -f "$err"
