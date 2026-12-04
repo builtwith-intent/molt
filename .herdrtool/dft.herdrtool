@@ -1,4 +1,4 @@
-# hrdrcfg: this project's Herdr space (see hrdrcfg --help)
+# herdrtool cfg: this project's Herdr space (see herdrtool cfg --help)
 space: devel/molt
 # Matt's roles for Molt, in place of the whiteboard's: no ac, and an ic.
 roles_cmd: printf '%s\n' vc dc ic cc
