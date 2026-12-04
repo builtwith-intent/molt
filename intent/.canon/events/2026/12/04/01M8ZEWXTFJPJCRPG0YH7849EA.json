@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZEWXTFJPJCRPG0YH7849EA",
+  "ts": "2026-12-04T02:42:25.231Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 02:40Z by molt-vc's date -u. hv's words: 'Push, cut, upgrade (Recommended)'. The option's wording is vc's: vc brings Molt-matts commit 1 (d085f0f5) into rhadamanth's checkout, runs molt doctor 1.5.3 there, and pushes the commit only if doctor still says that the floor is in place. Then vc cuts Molt v1.5.4 from main 2d8e1c77 and one CHANGELOG heading commit. The cut pushes main and the tag to local and upstream and publishes the formula. Then rhadamanth runs molt upgrade, and hv types the sudo password once. The premise is that hv's aim of 3 Dec, relayed by gladstone-desk and read by 15:32Z, is the release reason that decision 71 waited for. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) each wait for hv's word (ST29c4320/9281)."
+  }
+}

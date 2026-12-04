@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZEX4S00DTE6AN812WKAH2S",
+  "ts": "2026-12-04T02:42:32.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST29c4320/9281's release half, on hv decision 75 (4 Dec, 02:40Z): Molt-matts commit 1 (d085f0f5) lands, molt doctor 1.5.3 on rhadamanth, then its push; the v1.5.4 cut; then molt upgrade on rhadamanth with hv's sudo password, its doctor and the end-to-end run (cc, on vc's go). gyges, kovacs and Molt-matts commit 2 (4a5ea79a) each wait for hv's word. The order and the proofs are in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, sections 3 and 6. AC-9281239d.6 to .8 and issue I889a7ad close with it."
+  }
+}

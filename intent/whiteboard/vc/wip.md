@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: ae9ec1c9-2c3a-4329-a282-da188a3b112b
-heartbeat_at: 2026-12-03 14:12Z
+session_id: af5544a3-9dc1-4468-a64c-8ed203f139d0
+heartbeat_at: 2026-12-04 02:42Z
 status: active
-focus: "3 Dec, fold 39: nothing is in flight. 9281's Molt half is on both remotes at ddfe69e9 (hv decision 74). 9281's release half and 013f wait for hv's word."
+focus: "4 Dec: hv decision 75. vc lands Molt-matts commit 1, pushes it after doctor, and cuts Molt v1.5.4. Then rhadamanth upgrades with hv's sudo password. gyges, kovacs and commit 2 wait for hv."
 claims: []
 ---
 
@@ -13,17 +13,15 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST29c4320/9281's release half, on hv decision 75 (4 Dec, 02:40Z): Molt-matts commit 1 (d085f0f5) lands, molt doctor 1.5.3 on rhadamanth, then its push; the v1.5.4 cut; then molt upgrade on rhadamanth with hv's sudo password, its doctor and the end-to-end run (cc, on vc's go). gyges, kovacs and Molt-matts commit 2 (4a5ea79a) each wait for hv's word. The order and the proofs are in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, sections 3 and 6. AC-9281239d.6 to .8 and issue I889a7ad close with it.
 
 ## TODO
 
-- After the bounce of fold 39: main is past both remotes (ddfe69e9) by records commits only, in intent/whiteboard/, intent/.canon/ and intent/st/. They go up with the next push, after a clean scan (hv decisions 56, 57 and 59). A push of them alone is not needed.
 - Ask hv, with the next question, if ~/Devel/scratch/molt-vc/wsl2-proof/molt-wsl2-proof.tar (971 MB, 5 Nov) goes. RESULT.md, proof.log and run-proof.sh beside it stay: they hold the proof, and the script makes the tar again.
 
 ## Holds
 
 - ST29c4320/e01d, the sandbox sizing, is kept for later (hv decision 72). Released when hv asks for the sandbox again (a pilot, a rollout, or the other way: secrets off disk). Keep the page ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md until then.
-- ST29c4320/9281's release half: Molt-matts commit 1 and its push, the cut, three upgrades and their doctor, the end-to-end run on rhadamanth, then Molt-matts commit 2 and its push. The order and the proofs are in ~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md, sections 3 and 6. Released when hv orders a Molt release. Each step needs hv's word at the time (hv decision 71). AC-9281239d.6 to .8 and issue I889a7ad close with it.
 
 ## Watch-outs
 
