@@ -3,6 +3,7 @@
   "text": "On rhadamanth, with the managed file as the only source, Claude Code refuses one Read of an absent path for each pattern, in Molt's folder and in one other project's folder, and finds a control path in each folder absent.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "floor-probe.sh (sha256 b237c6a3) ran once on rhadamanth, on molt-vc's GO of 14:08Z, in the Desk's light slot 01M90P7EHE0YY69P4R7ERHDZ3R. Its run went from 2026-12-04 14:10:21Z to 14:10:40Z: one headless claude -p, with --setting-sources project, in an empty folder. So the only source of denies was the managed drop-in: brew Molt 1.5.4's molt-floor.json, rendered 09:27:46Z from config/claude/floor.json (digest abc0e4e5). molt-sysadm.json was gone. The judge exited 0. Refused by rule: 34 of 34, the 2 home entries and the 16 patterns in each of Molt's and Utilz's folders. Plainly absent: 2 of 2 controls. Rows not ok: 0. The rows are in ~/Devel/scratch/molt-cc/20261203-release-half/probe/floor-verdict.tsv. vc accepted it by reading at 14:12Z."
   }
 }
