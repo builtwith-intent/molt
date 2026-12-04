@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 701939b6-b7fc-47e1-8616-d0e7f46a1e4c
-heartbeat_at: 2026-12-04 05:03Z
+heartbeat_at: 2026-12-04 12:26Z
 status: active
-focus: "4 Dec, after fold 40: v1.5.4 is out, tag CI green (run 47255583069). The team holds for hv's instructions (hv, through the Desk, read by 04:59Z). Then: rhadamanth's molt upgrade (hv, sudo), doctor, cc's probe."
+focus: "4 Dec, quiesce on hv's word (11:59Z): Molt v1.5.5 is out, tag CI green (run 47326843588). vc is folded, and nothing runs. On return: the herdrtool window (vc pushes B and C, hv decision 79), hv's brew swap and one molt upgrade, then doctor and cc's probe."
 claims: []
 ---
 
