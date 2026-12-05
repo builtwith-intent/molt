@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 8dda8dec-0b60-4b30-a116-a7531746eb79
-heartbeat_at: 2026-12-04 18:36Z
+heartbeat_at: 2026-12-05 04:19Z
 status: active
-focus: "4 Dec 18:36Z: WP 9281 is done. cc dropped its claim and removed its Molt-matts clone, and probe/ stays as the evidence. cc has no live item. I7a3acc2 (A5, XS) waits for vc's word, and nothing runs until then."
+focus: "5 Dec 04:19Z: fold 41 (full). cc has no DOING. TODO 20 is I7a3acc2 (A5, XS), which waits for one more Molt release. cc holds for vc's word."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- I7a3acc2 (A5, XS): remove the claude liberator's step that deletes the retired drop-in molt-sysadm.json. It waits for one more Molt release after 1.5.5, then for vc's word.
 
 ## Holds
 

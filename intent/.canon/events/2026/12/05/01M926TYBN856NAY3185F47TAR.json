@@ -1,0 +1,15 @@
+{
+  "id": "01M926TYBN856NAY3185F47TAR",
+  "ts": "2026-12-05T04:19:14.933Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I7a3acc2 (A5, XS): remove the claude liberator's step that deletes the retired drop-in molt-sysadm.json. It waits for one more Molt release after 1.5.5, then for vc's word."
+  }
+}
