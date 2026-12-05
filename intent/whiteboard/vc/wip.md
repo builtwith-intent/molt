@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 098e4199-bd6b-4a98-85c7-0d73d92efd49
-heartbeat_at: 2026-12-05 11:40Z
+heartbeat_at: 2026-12-05 17:13Z
 status: active
-focus: "5 Dec 11:40Z by date -u: fold 43 (quick, Desk held). Nothing in flight. Done today: Herdrtool AC-01947802.3 exclude list, Molt-matts 2998590 (local, push waits hv). Molt unpushed: 4f7176fc, f4b6f9ab, 414efec8, ccd2713e. Open: I7a3acc2 (waits a release), e01d hold, Ib390f16 (waits hv)."
+focus: "5 Dec 17:13Z by date -u: fold 44 (quick, close-down, Desk held). Nothing in flight. Done today: Herdrtool exclude list (Molt-matts 2998590, local); cleanup 1 freed about 6.5M of Molt run logs. Open: cleanup round 2 (about 89M of old Intent backups) was refused by the permission check, waits hv. Molt unpushed: 4f7176fc to 88ef34c9 and this fold; pushes wait hv. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv."
 claims: []
 ---
 
