@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 098e4199-bd6b-4a98-85c7-0d73d92efd49
-heartbeat_at: 2026-12-04 14:05Z
+heartbeat_at: 2026-12-05 04:19Z
 status: active
-focus: "4 Dec 14:04Z: the Desk's bounce (hv back, hold released 14:02Z). Molt holds for the herdrtool window, which opens after devbin's cut on the Desk's word. B replays clean onto main, and C fast-forwards Molt-matts. In the window: land and push B and C, hv's brew swap and one molt upgrade, then doctor and cc's probe."
+focus: "5 Dec 04:19Z by date -u: fold 41 (Desk held). Nothing in flight. Open: I7a3acc2 (XS, waits one more Molt release), e01d hold (hv decision 72), Ib390f16 (waits hv: print)."
 claims: []
 ---
 
