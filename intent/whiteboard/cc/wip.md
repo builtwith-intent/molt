@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 8dda8dec-0b60-4b30-a116-a7531746eb79
-heartbeat_at: 2026-12-05 04:19Z
+heartbeat_at: 2026-12-05 08:36Z
 status: active
-focus: "5 Dec 04:19Z: fold 41 (full). cc has no DOING. TODO 20 is I7a3acc2 (A5, XS), which waits for one more Molt release. cc holds for vc's word."
+focus: "5 Dec 08:36Z: fold 42 (quick), new network, exit and resume. cc has no DOING. TODO 20 is I7a3acc2 (A5, XS), which waits for one more Molt release. After the resume, cc holds for hv's next word."
 claims: []
 ---
 
