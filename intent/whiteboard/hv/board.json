@@ -777,6 +777,14 @@
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 18:31Z by molt-vc's date -u. hv's words: 'Push and re-render (Recommended)' and 'Push at the close (Recommended)'. The options' wording is vc's. (1) vc cherry-picks Molt-matts commit 2 (cc's 4a5ea79a: the sysadm floor link and the four role templates' duplicate denies go, three contract texts change) onto Molt-matts main, scans it and pushes it to local and upstream. Then, in one light slot, vc runs molt upgrade --no-pull agents once on rhadamanth, which re-renders only the four agent homes, with no brew and no sudo. gyges and kovacs get it at their next routine upgrade. (2) When WP 9281 closes, vc scans Molt main and pushes all its record commits, intent/wip.md and intent/restart.md included, to local and upstream in one push (ST29c4320/9281, AC-9281239d.6).",
       "state": "live",
       "recorded_at": "2026-12-04T18:31:09.870Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 84,
+      "text": "hv, 6 Dec 2026, live in molt-vc's window by its question dialog, read by 05:06Z by molt-vc's date -u. hv's words: 'Push both (Recommended)' and 'Remove, keep newest 2 (Recommended)'. The options' wording is vc's. (1) vc pushes Molt main 905a8381 (the board commits of folds 41 to 44; one of them also changes intent/restart.md) and Molt-matts 2998590 (herdrtool's exclude list for the estate's own windows) to local and upstream, after clean client-name scans. (2) Molt's part of cleanup round 2, the Desk's estate cleanup of 5 Dec: vc removes the older Intent store snapshots in Molt and Molt-matts and keeps the newest 2 of each. vc also removes the April to August upgrade backups in both .backup dirs and Molt-matts' AGENTS.md.bak. That is about 90M, and git tracks none of it. The permission check refused this removal on 5 Dec.",
+      "state": "live",
+      "recorded_at": "2026-12-06T05:06:24.154Z"
     }
   ],
   "sent": [],
