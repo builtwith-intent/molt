@@ -1,7 +1,8 @@
 ---
 st_id: ST29c4320
 title: One secret-file deny for every Claude session, in Molt-matts' managed floor
-status: WIP
+status: On Hold
+status_reason: Its one open package, e01d (size the sandbox-on option for project seats), is kept for later (hv decision 72). Released when hv asks for the sandbox again. 030c and 9281 are done. Issue I7a3acc2 holds the removal step, which waits for the next Molt release.
 created: 2026-12-03
 completed:
 ---

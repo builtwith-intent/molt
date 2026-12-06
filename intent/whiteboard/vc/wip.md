@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 8a79e6a0-02e8-4dc8-a57c-6989e0bbb2e8
-heartbeat_at: 2026-12-06 05:04Z
+heartbeat_at: 2026-12-06 05:07Z
 status: active
-focus: "6 Dec 05:03Z by date -u: up after the Desk's bounce. Nothing in flight; cc holds. With hv: push Molt main 905a8381 and Molt-matts 2998590 (both scans clean), and cleanup round 2 (about 90M of old backups). I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv."
+focus: "6 Dec 05:07Z by date -u: up after the Desk's bounce. hv decision 84 done: Molt main fcf8225b and Molt-matts 2998590 pushed to upstream and local; cleanup round 2 freed about 90M. Nothing in flight; cc holds. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv."
 claims: []
 ---
 
