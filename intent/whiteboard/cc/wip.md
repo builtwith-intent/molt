@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 8dda8dec-0b60-4b30-a116-a7531746eb79
-heartbeat_at: 2026-12-05 17:13Z
+session_id: d0dd1c9d-3844-4d43-83b8-4c2a1247d31a
+heartbeat_at: 2026-12-06 14:48Z
 status: active
-focus: "5 Dec 17:13Z: fold 44 (quick, close-down for the day), Desk held. cc has no DOING. TODO 20 is I7a3acc2 (A5, XS), which waits for one more Molt release. cc holds for vc's word."
+focus: "6 Dec 14:48Z by date -u: fold 45 (quick), Desk held. cc has no DOING. TODO 20 is I7a3acc2 (A5, XS), which waits for a Molt release after 1.5.5. cc holds for vc's word."
 claims: []
 ---
 
