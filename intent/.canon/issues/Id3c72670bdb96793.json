@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id3c72670bdb96793",
+  "origin": "01M97MG49RMKX4B94GTZQFRGHQ",
+  "slug": "herdrtool-ctl-answers-claude-code-s-remote-contr",
+  "title": "herdrtool ctl answers Claude Code's Remote Control dialog: a dialogs entry in Molt-matts",
+  "status": "closed",
+  "severity": "low",
+  "created": "2026-12-07",
+  "closed": "2026-12-07",
+  "reporter": "Matthew Sinclair",
+  "body": "herdrtool-vc asked Molt on 7 Dec 2026 for one entry in Molt-matts' config/herdrtool/config.yaml, so that herdrtool ctl can answer Claude Code's Remote Control dialog. It is hv's plan item of 7 Dec (the Remote Control dialog capture). hv gave the dialog's text by screenshot in herdrtool-vc's window: \"Disconnect this session\", \"Show QR code\" and \"Continue\", with Continue selected.\n\nThe ask: a dialogs list with one entry (name `remote control`, match `Disconnect this session`, keys `[enter]`), and line 2's stale comment fixed. Enter picks Continue. ctl answers a dialog only after an act of its own, and never answers a permission prompt.\n\n## As built (cc, 7 Dec 2026; landed by vc at Molt-matts 53da934)\n\ncc built it in a Molt-matts worktree off main 50b992b, in one file. Line 2 now says that Molt links ~/.config/herdrtool to this folder on each sleeve that enables the herdr liberator. vc read it and landed it by fast-forward. herdrtool-vc's one ctl run on a scratch Claude passed at 06:11:26Z: ctl answered the dialog, Claude took it, and the screen showed no dialog after it. vc pushed it to local and upstream on hv decision 88.\n\nResolution: Landed at Molt-matts 53da934 and proven by herdrtool-vc's one ctl run at 06:11:26Z; pushed on hv decision 88."
+}

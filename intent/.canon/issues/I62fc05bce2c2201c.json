@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I62fc05bce2c2201c",
+  "origin": "01M97MG4AF31DQS5GN3F3ZY75X",
+  "slug": "the-desk-role-may-run-intent-estate-control-take",
+  "title": "The desk role may run intent estate control take, hold and unhold",
+  "status": "closed",
+  "severity": "medium",
+  "created": "2026-12-07",
+  "closed": "2026-12-07",
+  "reporter": "Matthew Sinclair",
+  "body": "On 7 Dec 2026 the permission check refused the Desk's `intent estate control take --hv \"<hv's words>\"` as Destructive, after the Desk's session restarted. The Desk relayed hv's order \"Ok, do A and B now.\" (06:21:48Z). A widens a permission check, so molt-vc confirmed it with hv in its own window: hv decision 86, \"Allow all three (Recommended)\".\n\nThe ask: allow rules for `intent estate control take`, `hold` and `unhold` in the desk role's Claude settings in Molt-matts (config/agents/roles/desk/settings.json.tmpl), for the role and not one host or session. On a take, Intent's `--hv` guard is then the only check.\n\n## As built (cc, 7 Dec 2026; landed by vc at Molt-matts 76a80b5)\n\ncc built it in a Molt-matts worktree off main 53da934, in one file: the template's permissions.allow list holds the three Bash rules in Claude Code's prefix form. cc read that the agents liberator keeps a role's keys beside autoMemoryDirectory and the guard's hook. vc landed it by fast-forward and ran `molt upgrade --no-pull agents` once in a light Desk slot (01M97JZRBDF3X7NR00X36ERQ2T, exit 0), which rendered only gladstone-desk/.claude/settings.json. The Desk restarted and took control at 06:31:00Z with no refusal. vc pushed it to local and upstream on hv decision 88. B, Remote Control in the sysadm windows, needed no Molt change (hv decision 87).\n\nResolution: Landed at Molt-matts 76a80b5 and rendered into the Desk's home; the Desk's take at 06:31:00Z went through; pushed on hv decision 88."
+}
