@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 95a6d7ea-9943-4b7f-a048-13a763a841dd
-heartbeat_at: 2026-12-07 12:31Z
+session_id: 4791fe22-6ef8-47df-ae82-5774f04111ff
+heartbeat_at: 2026-12-07 14:01Z
 status: active
-focus: "7 Dec 12:31Z by date -u: fold 46 (quick), Desk held, no push. Molt main 0f110067 is on local and upstream; the fold commit stays local. cc folds; dc, ac and ic have no session. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
+focus: "7 Dec 14:00Z by date -u: the Desk bounced fold 46 at 13:59:46Z. Molt has nothing in flight and no slot; cc holds. The kovacs env warning is with hv as the Desk's item 6 (A, B or C); a logout does not clear it, and Molt backs A. I7a3acc2 waits a release; e01d hold; Ib390f16 and 013f wait hv. Fold commits 37deea42 and 4ce2b568 are local."
 claims: []
 ---
 

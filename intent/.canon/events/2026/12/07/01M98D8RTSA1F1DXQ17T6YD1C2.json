@@ -1,0 +1,15 @@
+{
+  "id": "01M98D8RTSA1F1DXQ17T6YD1C2",
+  "ts": "2026-12-07T14:07:06.073Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 14:06:21Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 14:07Z by date -u. hv's words: 'Grant the devbin purge, and go with A for kovacs'. The options' wording is kovacs-sysadm's, put to hv as the Desk's item 6. A: purge Cybri's apt Nix (/usr/lib/environment.d/nix-daemon.conf) when Cybri is done. That file adds two Nix dirs to the systemd user manager's PATH at every login, so molt doctor on kovacs warns until the file is gone, and a logout does not clear it. No Molt work. The kovacs desktop logout of decision 85 is part of this item, so hv does not log out for it. kovacs-sysadm gets the same relay. The devbin purge in the same words is devbin's matter."
+  }
+}
