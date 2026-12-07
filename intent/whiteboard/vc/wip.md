@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 8a79e6a0-02e8-4dc8-a57c-6989e0bbb2e8
-heartbeat_at: 2026-12-06 14:47Z
+session_id: 95a6d7ea-9943-4b7f-a048-13a763a841dd
+heartbeat_at: 2026-12-07 06:01Z
 status: active
-focus: "6 Dec 14:47Z by date -u: fold 45 (quick, close-down, Desk held). Nothing in flight; cc holds. Done today: hv decision 84 (both pushes; cleanup round 2 freed about 90M); ST29c4320 on hold; SYNC sent. Main is ahead of upstream by record commits only: push them after a scan when the Desk lifts no-push. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv."
+focus: "7 Dec 06:01Z by date -u: the Desk bounced Molt at 04:49:48Z. hv decision 85: Molt waits for a reason to cut; gyges and kovacs already run 1.5.5. Now: scan, then push the record commits (hv decisions 56, 57, 59). cc holds; nothing in flight. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
 claims: []
 ---
 

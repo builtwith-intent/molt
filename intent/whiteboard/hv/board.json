@@ -785,6 +785,14 @@
       "text": "hv, 6 Dec 2026, live in molt-vc's window by its question dialog, read by 05:06Z by molt-vc's date -u. hv's words: 'Push both (Recommended)' and 'Remove, keep newest 2 (Recommended)'. The options' wording is vc's. (1) vc pushes Molt main 905a8381 (the board commits of folds 41 to 44; one of them also changes intent/restart.md) and Molt-matts 2998590 (herdrtool's exclude list for the estate's own windows) to local and upstream, after clean client-name scans. (2) Molt's part of cleanup round 2, the Desk's estate cleanup of 5 Dec: vc removes the older Intent store snapshots in Molt and Molt-matts and keeps the newest 2 of each. vc also removes the April to August upgrade backups in both .backup dirs and Molt-matts' AGENTS.md.bak. That is about 90M, and git tracks none of it. The permission check refused this removal on 5 Dec.",
       "state": "live",
       "recorded_at": "2026-12-06T05:06:24.154Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 85,
+      "text": "hv, 7 Dec 2026, live in molt-vc's window by its question dialog, read by 06:00Z by molt-vc's date -u, after the Desk's bounce of 04:49:48Z (hv's words there: 'Plan looks ok, bounce the teams with it.'). (1) When Molt cuts next, hv's words: 'Wait for a reason (Recommended)'. The option's wording is vc's: no cut now. Molt cuts when a change that the sleeves need lands, and issue I7a3acc2 waits for that release. (2) When gyges and kovacs take Molt 1.5.5 and the agent homes of Molt-matts d81fcfd, hv's words: 'They both already have it:', with molt --version on each host, each 'molt 1.5.5 (brew, ccf2a94c9ec1)'. vc's premise that both ran 1.5.4 was out of date, so the upgrade item closes. The kovacs desktop logout stays on hv's list until a molt doctor on kovacs shows that the env warning is gone.",
+      "state": "live",
+      "recorded_at": "2026-12-07T06:01:05.304Z"
     }
   ],
   "sent": [],
