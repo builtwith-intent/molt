@@ -833,6 +833,14 @@
       "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 14:06:21Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 14:07Z by date -u. hv's words: 'Grant the devbin purge, and go with A for kovacs'. The options' wording is kovacs-sysadm's, put to hv as the Desk's item 6. A: purge Cybri's apt Nix (/usr/lib/environment.d/nix-daemon.conf) when Cybri is done. That file adds two Nix dirs to the systemd user manager's PATH at every login, so molt doctor on kovacs warns until the file is gone, and a logout does not clear it. No Molt work. The kovacs desktop logout of decision 85 is part of this item, so hv does not log out for it. kovacs-sysadm gets the same relay. The devbin purge in the same words is devbin's matter.",
       "state": "live",
       "recorded_at": "2026-12-07T14:07:06.073Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 2,
+      "text": "hv, 7 Dec 2026, first-hand in intent-vc's window (Intent hv directive 4), read by 18:55Z, relayed estate-wide by gladstone-desk at 18:56:26Z by its date -u; molt-vc read it by 18:57Z by date -u. hv's words: 'it is _critical_ that Claudes use this index for all source code forms.' The index is Intent's tree-sitter source index. The Desk's reading, for every Claude: (1) load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact; (2) search source code with the index first: kind def with the name for a definition, context with the name for its definition and callers, outline with a file for its symbols; (3) use grep only where the index says that it is not complete, or for text that is not source. molt-vc's reading for Molt: on 7 Dec intent_index_status reads 'shell: no-grammar', so the index holds no symbols for Molt's shell. Each seat reads the status at session start. While shell has no grammar, grep is the tool for shell symbols, and the index serves text searches across threads, issues, docs and source.",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:57:28.703Z"
     }
   ],
   "sent": [],

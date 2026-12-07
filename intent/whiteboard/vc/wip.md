@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4791fe22-6ef8-47df-ae82-5774f04111ff
-heartbeat_at: 2026-12-07 14:01Z
+heartbeat_at: 2026-12-07 18:32Z
 status: active
-focus: "7 Dec 14:00Z by date -u: the Desk bounced fold 46 at 13:59:46Z. Molt has nothing in flight and no slot; cc holds. The kovacs env warning is with hv as the Desk's item 6 (A, B or C); a logout does not clear it, and Molt backs A. I7a3acc2 waits a release; e01d hold; Ib390f16 and 013f wait hv. Fold commits 37deea42 and 4ce2b568 are local."
+focus: "7 Dec 18:32Z by date -u: Molt has nothing in flight and no slot ask; cc holds. Brew is frozen on rhadamanth until devbin 0.1.41's cut ends. Molt main d2f619c5 (Intent 3.6.3) is on local and upstream, pushed on hv's word by the Desk's relay. hv chose A for the kovacs env warning (hv decision 90): no Molt work. I7a3acc2 waits a release; e01d hold; Ib390f16 and 013f wait hv."
 claims: []
 ---
 
