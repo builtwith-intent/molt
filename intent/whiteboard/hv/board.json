@@ -809,6 +809,14 @@
       "text": "hv, 7 Dec 2026, in herdrtool-vc's window, by 06:25Z by herdrtool-vc's account, relayed by herdrtool-vc to molt-vc. On the Desk's order B (Remote Control in the sysadm windows, after the permission check refused the Desk's raw keys for /rc), hv's words: 'I have already done that'. hv typed /rc in the two sysadm windows by hand. Molt changes no exclude glob in config/herdrtool/config.yaml and adds no allow rule for B.",
       "state": "live",
       "recorded_at": "2026-12-07T06:28:53.715Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 88,
+      "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 06:32:33Z by gladstone-desk's date -u and relayed by gladstone-desk (decision 54), then confirmed live in molt-vc's window by its question dialog, read by 06:34Z by molt-vc's date -u. hv's words: 'Push Molt and Molt-matts now' in the Desk's window, and 'Push both now (Recommended)' in molt-vc's window. The option's wording is vc's. The permission check had refused molt-vc's git push at 06:01Z, so vc confirmed the relayed word in its own window before it pushed. vc pushed Molt main 5fe7aeab and Molt-matts main 76a80b5 to local and upstream after clean scans, and read both tips back from upstream.",
+      "state": "live",
+      "recorded_at": "2026-12-07T06:34:51.918Z"
     }
   ],
   "sent": [],

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95a6d7ea-9943-4b7f-a048-13a763a841dd
-heartbeat_at: 2026-12-07 06:28Z
+heartbeat_at: 2026-12-07 06:34Z
 status: active
-focus: "7 Dec 06:28Z by date -u: hv decisions 85 to 87 recorded. A landed on Molt-matts main (76a80b5) and rendered into the Desk's home; the Desk restarts at a quiet moment. B needed no Molt change. The pushes wait for hv's one typed command: Molt main and Molt-matts main 76a80b5, both scanned clean. cc holds; nothing in flight."
+focus: "7 Dec 06:34Z by date -u: hv decisions 85 to 88 recorded. Molt main 5fe7aeab and Molt-matts main 76a80b5 are on local and upstream. The Desk restarts with its three allow rules (A). cc holds; nothing in flight. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
 claims: []
 ---
 
