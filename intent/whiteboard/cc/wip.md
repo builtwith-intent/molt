@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: d0dd1c9d-3844-4d43-83b8-4c2a1247d31a
-heartbeat_at: 2026-12-06 14:48Z
+session_id: dd7dd6e5-3485-46c8-b083-ffce301a5c41
+heartbeat_at: 2026-12-07 12:31Z
 status: active
-focus: "6 Dec 14:48Z by date -u: fold 45 (quick), Desk held. cc has no DOING. TODO 20 is I7a3acc2 (A5, XS), which waits for a Molt release after 1.5.5. cc holds for vc's word."
+focus: "7 Dec 12:31Z by date -u: fold 46 (quick), Desk held. cc has no DOING. Today cc built two Molt-matts units, and vc landed both: 53da934 (herdrtool's RC dialog) and 76a80b5 (the desk role's allow rules, hv decision 86). Both worktrees are removed. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word."
 claims: []
 ---
 
