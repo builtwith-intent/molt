@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95a6d7ea-9943-4b7f-a048-13a763a841dd
-heartbeat_at: 2026-12-07 08:06Z
+heartbeat_at: 2026-12-07 12:31Z
 status: active
-focus: "7 Dec 08:06Z by date -u: hv decision 89: Molt main 67d134da pushed; rhadamanth's auto mode line now lets a mediator seat push main after a clean scan on hv's word or the Desk's verbatim relay. hv decisions 85 to 89 recorded. cc holds; nothing in flight. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
+focus: "7 Dec 12:31Z by date -u: fold 46 (quick), Desk held, no push. Molt main 0f110067 is on local and upstream; the fold commit stays local. cc folds; dc, ac and ic have no session. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
 claims: []
 ---
 
