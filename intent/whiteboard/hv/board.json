@@ -801,6 +801,14 @@
       "text": "hv, 7 Dec 2026, live in molt-vc's window by its question dialog, read by 06:25Z by molt-vc's date -u. The Desk had relayed hv's order 'Ok, do A and B now.' (read by 06:21:48Z by gladstone-desk's date -u). A widens a permission check, so vc confirmed it in its own window. hv's words: 'Allow all three (Recommended)'. The option's wording is vc's: cc adds allow rules for intent estate control take, hold and unhold to the desk role's Claude settings in Molt-matts (config/agents/roles/desk/settings.json.tmpl), for the role and not one host or session. vc lands and scans it, then runs molt upgrade --no-pull agents in one light slot (no brew, no sudo). hv types the push. Then the Desk restarts. On a take, Intent's --hv guard is then the only check. B, Remote Control in the sysadm windows, goes to hv in herdrtool-vc's window.",
       "state": "live",
       "recorded_at": "2026-12-07T06:25:17.797Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 87,
+      "text": "hv, 7 Dec 2026, in herdrtool-vc's window, by 06:25Z by herdrtool-vc's account, relayed by herdrtool-vc to molt-vc. On the Desk's order B (Remote Control in the sysadm windows, after the permission check refused the Desk's raw keys for /rc), hv's words: 'I have already done that'. hv typed /rc in the two sysadm windows by hand. Molt changes no exclude glob in config/herdrtool/config.yaml and adds no allow rule for B.",
+      "state": "live",
+      "recorded_at": "2026-12-07T06:28:53.715Z"
     }
   ],
   "sent": [],

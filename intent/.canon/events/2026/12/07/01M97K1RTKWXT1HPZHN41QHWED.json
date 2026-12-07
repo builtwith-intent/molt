@@ -1,0 +1,15 @@
+{
+  "id": "01M97K1RTKWXT1HPZHN41QHWED",
+  "ts": "2026-12-07T06:28:53.715Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 7 Dec 2026, in herdrtool-vc's window, by 06:25Z by herdrtool-vc's account, relayed by herdrtool-vc to molt-vc. On the Desk's order B (Remote Control in the sysadm windows, after the permission check refused the Desk's raw keys for /rc), hv's words: 'I have already done that'. hv typed /rc in the two sysadm windows by hand. Molt changes no exclude glob in config/herdrtool/config.yaml and adds no allow rule for B."
+  }
+}
