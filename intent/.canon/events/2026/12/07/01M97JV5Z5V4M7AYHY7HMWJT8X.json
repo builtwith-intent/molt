@@ -1,0 +1,15 @@
+{
+  "id": "01M97JV5Z5V4M7AYHY7HMWJT8X",
+  "ts": "2026-12-07T06:25:17.797Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 7 Dec 2026, live in molt-vc's window by its question dialog, read by 06:25Z by molt-vc's date -u. The Desk had relayed hv's order 'Ok, do A and B now.' (read by 06:21:48Z by gladstone-desk's date -u). A widens a permission check, so vc confirmed it in its own window. hv's words: 'Allow all three (Recommended)'. The option's wording is vc's: cc adds allow rules for intent estate control take, hold and unhold to the desk role's Claude settings in Molt-matts (config/agents/roles/desk/settings.json.tmpl), for the role and not one host or session. vc lands and scans it, then runs molt upgrade --no-pull agents in one light slot (no brew, no sudo). hv types the push. Then the Desk restarts. On a take, Intent's --hv guard is then the only check. B, Remote Control in the sysadm windows, goes to hv in herdrtool-vc's window."
+  }
+}
