@@ -1,0 +1,15 @@
+{
+  "id": "01M97RMEZ1QWG5X8EE0SPKRR98",
+  "ts": "2026-12-07T08:06:29.089Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 07:32:57Z by gladstone-desk's date -u and relayed by gladstone-desk (decision 54): 'Push away' and 'Yes', the second to the Desk's question whether the vc seats may push on a relayed word. B changes the permission check of every seat, molt-vc's own included, so vc confirmed both live in its own window by its question dialog, read by 08:06Z by molt-vc's date -u. hv's words: 'Push now (Recommended)' and 'Change the auto mode line (Recommended)'. The options' wording is vc's. The Desk's premise, a rule for vc seats only, did not hold: every seat on rhadamanth runs on the same user settings and its project's settings. The refusals came from one line of the auto mode text in rhadamanth's ~/.config/claude/settings.json, which Molt does not manage. (1) vc pushed Molt main 67d134da to local and upstream after a clean scan. (2) vc changed that line: the human owns pushes, with one exception. A project's mediator seat may push main to its configured remotes after a clean client-name scan, on the human's word in that session or the human's words relayed verbatim by the Desk. No force push, no tag push, no branch delete and no release. The check still judges each push. Sessions read the line at the latest at their next start. No Molt-matts change and no release."
+  }
+}

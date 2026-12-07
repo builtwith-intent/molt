@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95a6d7ea-9943-4b7f-a048-13a763a841dd
-heartbeat_at: 2026-12-07 06:34Z
+heartbeat_at: 2026-12-07 08:06Z
 status: active
-focus: "7 Dec 06:34Z by date -u: hv decisions 85 to 88 recorded. Molt main 5fe7aeab and Molt-matts main 76a80b5 are on local and upstream. The Desk restarts with its three allow rules (A). cc holds; nothing in flight. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
+focus: "7 Dec 08:06Z by date -u: hv decision 89: Molt main 67d134da pushed; rhadamanth's auto mode line now lets a mediator seat push main after a clean scan on hv's word or the Desk's verbatim relay. hv decisions 85 to 89 recorded. cc holds; nothing in flight. I7a3acc2 waits a release; e01d hold; Ib390f16 waits hv; the kovacs logout stays on hv's list."
 claims: []
 ---
 

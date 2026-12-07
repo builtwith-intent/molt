@@ -817,6 +817,14 @@
       "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 06:32:33Z by gladstone-desk's date -u and relayed by gladstone-desk (decision 54), then confirmed live in molt-vc's window by its question dialog, read by 06:34Z by molt-vc's date -u. hv's words: 'Push Molt and Molt-matts now' in the Desk's window, and 'Push both now (Recommended)' in molt-vc's window. The option's wording is vc's. The permission check had refused molt-vc's git push at 06:01Z, so vc confirmed the relayed word in its own window before it pushed. vc pushed Molt main 5fe7aeab and Molt-matts main 76a80b5 to local and upstream after clean scans, and read both tips back from upstream.",
       "state": "live",
       "recorded_at": "2026-12-07T06:34:51.918Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 89,
+      "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 07:32:57Z by gladstone-desk's date -u and relayed by gladstone-desk (decision 54): 'Push away' and 'Yes', the second to the Desk's question whether the vc seats may push on a relayed word. B changes the permission check of every seat, molt-vc's own included, so vc confirmed both live in its own window by its question dialog, read by 08:06Z by molt-vc's date -u. hv's words: 'Push now (Recommended)' and 'Change the auto mode line (Recommended)'. The options' wording is vc's. The Desk's premise, a rule for vc seats only, did not hold: every seat on rhadamanth runs on the same user settings and its project's settings. The refusals came from one line of the auto mode text in rhadamanth's ~/.config/claude/settings.json, which Molt does not manage. (1) vc pushed Molt main 67d134da to local and upstream after a clean scan. (2) vc changed that line: the human owns pushes, with one exception. A project's mediator seat may push main to its configured remotes after a clean client-name scan, on the human's word in that session or the human's words relayed verbatim by the Desk. No force push, no tag push, no branch delete and no release. The check still judges each push. Sessions read the line at the latest at their next start. No Molt-matts change and no release.",
+      "state": "live",
+      "recorded_at": "2026-12-07T08:06:29.089Z"
     }
   ],
   "sent": [],
