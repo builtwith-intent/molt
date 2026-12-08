@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3CYJHFEAPSDC80BHADCQF",
+  "ts": "2026-12-08T15:12:20.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 8 Dec 2026, live in molt-vc's window by its question dialog, read by 15:12:13Z by molt-vc's date -u. hv's words: 'Push now (Recommended)'. The option's wording is vc's: vc records the word, scans again and pushes main to local and upstream, with this record. The push carries the fold 48 and fold 49 board commits of vc and cc (0610c08f..bb63931b), and 57e21ad4 also changes intent/restart.md. No CI run and no release. Molt stays quiesced (decision 92)."
+  }
+}
