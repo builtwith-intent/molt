@@ -1,0 +1,15 @@
+{
+  "id": "01M9A0BJQ2XNA59J3XJ2ZSYCXE",
+  "ts": "2026-12-08T04:59:55.491Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I0cd7694183910893"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Size the sandbox-on option for project seats, once for the estate (kept for later, hv decision 72)"
+  }
+}

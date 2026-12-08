@@ -1,0 +1,15 @@
+{
+  "id": "01M9A0B9MPV1KFQNWQPF5PM4AC",
+  "ts": "2026-12-08T04:59:46.198Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 8 Dec 2026, live in molt-vc's window by its question dialog, read by 04:59Z by molt-vc's date -u, on vc's list of what is open in Molt and what can close. hv's words: 'Archive all 17 (Recommended)', 'Move to issues, close (Recommended)' and 'Remove both (Recommended)'. The options' wording is vc's. (1) vc archives hv decisions 55, 64, 71, 75 to 84, 86, 87, 88 and 91, each carried out in full and checked against its artefact. (2) vc moves ST29c4320/e01d (the sandbox sizing, still kept as decision 72 says) and STeb98aaf/013f (gyges Spotlight) to issues, cancels both packages with that reason, closes ST29c4320 and STeb98aaf, and archives vc hold 18. (3) vc removes the two empty .backup-probe folders of 9 Apr 2026 in Molt and Molt-matts. Records only, in one local commit, with no push. Molt stays quiesced (decision 92)."
+  }
+}

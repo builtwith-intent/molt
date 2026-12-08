@@ -537,7 +537,8 @@
       "kind": "decision",
       "seq": 55,
       "text": "hv, 2 Dec 2026, live in molt-vc's window, read by 08:11Z by date -u, choosing among vc's options (the wording is vc's), after gladstone-desk relayed hv's '3: Yes' (08:10:54Z) as an order to put decision 54's relay rule into Claude text and to let every vc run git push: 'Text only, Molt-matts'. The rule goes into Molt-matts' config/agents/AGENTS.md.tmpl, the shared preamble of every sleeve agent. No permission setting changes: a vc still asks hv when its check prompts for git push.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.562Z",
       "recorded_at": "2026-12-02T08:11:39.029Z"
     },
     {
@@ -615,7 +616,8 @@
       "kind": "decision",
       "seq": 64,
       "text": "hv, 3 Dec 2026, in gladstone-desk's window by its question dialog, read by 06:32:47Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 06:33Z by date -u. hv's words: 'B now, A later (Rec.)'. The options' wording is vc's, from the plan of 05:55Z. B (XS, config only): the secret-file deny list goes into Molt-matts' config/agents/roles/sysadm/floor.json, rendered by molt upgrade on rhadamanth, gyges and kovacs. cc builds it and vc lands it. Then A (S) in Molt's next release: the floor moves to config/claude/floor.json. The Desk's relay adds that the Molt-matts push and each sleeve's molt upgrade need hv's word, put as one question when the commit is ready. It adds that no settings level turns on the sandbox for seats (measured by another project's seat), so vc sizes the sandbox-on option once for the estate, with A.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.594Z",
       "recorded_at": "2026-12-03T06:33:35.905Z",
       "edited_at": "2026-12-03T06:36:35.562Z"
     },
@@ -677,7 +679,8 @@
       "kind": "decision",
       "seq": 71,
       "text": "hv, 3 Dec 2026, in molt-vc's window by its question dialog, read by 11:53:43Z by molt-vc's date -u. hv's words, on when ST29c4320/9281 (the second step of the secret-file deny) ships: 'Build now, next release (Recommended)'. The option's wording is vc's: cc builds it, vc reads and lands it on main, and it ships with the next release that has another reason. Nothing changes on hv's sleeves until then. The premise is that no sleeve loses its sysadm agent before that release. The cut, the two Molt-matts pushes and each sleeve's upgrade each need hv's word at the time. The sandbox sizing (e01d) that was put with it is not ruled. It was the Desk's request, not hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.627Z",
       "recorded_at": "2026-12-03T11:54:39.343Z"
     },
     {
@@ -711,7 +714,8 @@
       "kind": "decision",
       "seq": 75,
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 02:40Z by molt-vc's date -u. hv's words: 'Push, cut, upgrade (Recommended)'. The option's wording is vc's: vc brings Molt-matts commit 1 (d085f0f5) into rhadamanth's checkout, runs molt doctor 1.5.3 there, and pushes the commit only if doctor still says that the floor is in place. Then vc cuts Molt v1.5.4 from main 2d8e1c77 and one CHANGELOG heading commit. The cut pushes main and the tag to local and upstream and publishes the formula. Then rhadamanth runs molt upgrade, and hv types the sudo password once. The premise is that hv's aim of 3 Dec, relayed by gladstone-desk and read by 15:32Z, is the release reason that decision 71 waited for. gyges, kovacs and Molt-matts commit 2 (4a5ea79a) each wait for hv's word (ST29c4320/9281).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.660Z",
       "recorded_at": "2026-12-04T02:42:25.231Z"
     },
     {
@@ -719,7 +723,8 @@
       "kind": "decision",
       "seq": 76,
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 10:12Z by molt-vc's date -u. hv's words: 'Cut 1.5.5 first (Recommended)', 'Push after a scan (Recommended)' and 'Delete it (Recommended)'. The options' wording is vc's. (1) Molt's part of the herdrtool cut-over (Herdrtool ST35d95d8e3c3813ca, step 3): cc builds the Molt and Molt-matts changes now. After devbin's cut, vc lands Molt's liberator change and cuts Molt 1.5.5 (heavy, about 15 min), before Papillon 3.1. 1.5.5 makes the new link only when Molt-matts has config/herdrtool, which comes in the window. In the window, after the herdrtool brew swap, hv runs molt upgrade once: it makes the link and puts 1.5.4's floor in place (sudo once). rhadamanth skips a separate 1.5.4 upgrade. Then vc runs molt doctor and cc runs its probe (ST29c4320/9281). (2) vc pushes fold 40's two commits to local and upstream after a clean client-name scan. (3) vc deletes the 971 MB WSL2 proof tar. RESULT.md, proof.log and run-proof.sh stay. molt-cc had recommended a hand-made link in place of the cut, before it knew of the question. hv saw that option and did not choose it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.692Z",
       "recorded_at": "2026-12-04T10:12:46.830Z"
     },
     {
@@ -727,7 +732,8 @@
       "kind": "decision",
       "seq": 77,
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 10:25Z by molt-vc's date -u. hv's words: 'Rebuild 4 local commits (Recommended)'. The option's wording is vc's. The client-name scan stopped the push of decision 76: an earlier vc session had written the bare client word in fold 40's commit 5f7fa64f, in four places. That commit and the three after it were on no remote. vc rebuilt the four commits with the word replaced by 'the other estate's' and moved Molt's main from ccb74a8e to 460f528c. Authors, dates and messages are unchanged, and the trees differ only in the replaced phrase. No remote changed. Decision 67 stopped a rewrite of public history, and this edit touched local commits only.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.725Z",
       "recorded_at": "2026-12-04T10:26:16.882Z"
     },
     {
@@ -735,7 +741,8 @@
       "kind": "decision",
       "seq": 78,
       "text": "hv, 4 Dec 2026, in gladstone-desk's window, read by 11:25Z by gladstone-desk's date -u and confirmed at 11:27Z, relayed verbatim by gladstone-desk (decision 54). The Desk asked: 'Molt 1.5.5 order: 1, cut after Laksa's run (I recommend this), or 2, wait for devbin's cut.' hv's words: '1: agree'. The options' wording is the Desk's. Molt's 1.5.5 cut goes next on heavy, after laksa-dc's run ends and before devbin's refile. This changes the order in decision 76, which put the cut after devbin's cut. devbin's cut had gone red at 10:17Z on ShellCheck 0.12.0.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.758Z",
       "recorded_at": "2026-12-04T11:27:21.155Z"
     },
     {
@@ -743,7 +750,8 @@
       "kind": "decision",
       "seq": 79,
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 12:23Z by molt-vc's date -u. hv's words: 'Push B and C (Recommended)'. The option's wording is vc's: in the herdrtool cut-over window, after step 1, vc lands Molt commit B (Molt's own Herdr space file, .hrdrcfg to .herdrtool) and Molt-matts commit C (config/hrdrcfg to config/herdrtool, with its gitignore lines). vc scans each and pushes them to local and upstream before hv's molt upgrade on rhadamanth, so that molt upgrade pulls C cleanly. cc built both: B is 109306eb and C is a52bf974.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.791Z",
       "recorded_at": "2026-12-04T12:23:40.277Z"
     },
     {
@@ -751,7 +759,8 @@
       "kind": "decision",
       "seq": 80,
       "text": "hv, 4 Dec 2026, in gladstone-desk's window, read by 14:31Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 14:33Z by date -u. The Desk asked: 'may molt-vc upgrade gyges and kovacs to Molt 1.5.5? 1. Gyges now, kovacs after the cut (I recommend this). 2. Both after the cut. 3. Not today.' hv's words: '1'. The options' wording is the Desk's. gyges-sysadm upgrades gyges to Molt 1.5.5 now and runs molt upgrade and molt doctor there, and hv types the sudo password on gyges. kovacs waits until devbin's cut ends (about 15:15Z, by the Desk's estimate), because kovacs runs a leg of that cut. The Desk says when. Molt-matts commit 2 goes last, after all three sleeves read the floor as in place (ST29c4320/9281).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.824Z",
       "recorded_at": "2026-12-04T14:33:13.108Z"
     },
     {
@@ -759,7 +768,8 @@
       "kind": "decision",
       "seq": 81,
       "text": "hv, 4 Dec 2026, in gladstone-desk's window, read by 15:28Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 15:29Z by date -u. The Desk asked: 'herdrtool's cut-over window: open it now, or later today?' hv's words: 'now'. The window opens. herdrtool-vc records hrdrcfg ls first (step 1). molt-vc lands and pushes Molt commit B and Molt-matts commit C only after the Desk says that step 1 is recorded (decision 79), in light slots that it asks for then. Then hv runs the herdrtool brew swap and one molt upgrade on rhadamanth (Herdrtool ST35d95d8, ST29c4320/9281).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.859Z",
       "recorded_at": "2026-12-04T15:30:05.599Z"
     },
     {
@@ -767,7 +777,8 @@
       "kind": "decision",
       "seq": 82,
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 15:43Z by molt-vc's date -u, and in gladstone-desk's window at 15:40Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54). hv's words: 'Push C as it is (Recommended)' in molt-vc's window, and 'Push C as it is' in the Desk's window. The options' wording is vc's. The client-name scan stopped the push of Molt-matts commit C with 2 hits. Both hits are in 2 lines that upstream already held, and C moved them to a new path without a change. C's own edit scanned clean. vc pushed C (6232553: the tree of cc's a52bf974, with one sentence of its message corrected) to local and upstream. Molt commit B is 594875e9 on Molt main, pushed after a clean scan (Herdrtool ST35d95d8, ST29c4320/9281).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.894Z",
       "recorded_at": "2026-12-04T15:43:57.174Z"
     },
     {
@@ -775,7 +786,8 @@
       "kind": "decision",
       "seq": 83,
       "text": "hv, 4 Dec 2026, live in molt-vc's window by its question dialog, read by 18:31Z by molt-vc's date -u. hv's words: 'Push and re-render (Recommended)' and 'Push at the close (Recommended)'. The options' wording is vc's. (1) vc cherry-picks Molt-matts commit 2 (cc's 4a5ea79a: the sysadm floor link and the four role templates' duplicate denies go, three contract texts change) onto Molt-matts main, scans it and pushes it to local and upstream. Then, in one light slot, vc runs molt upgrade --no-pull agents once on rhadamanth, which re-renders only the four agent homes, with no brew and no sudo. gyges and kovacs get it at their next routine upgrade. (2) When WP 9281 closes, vc scans Molt main and pushes all its record commits, intent/wip.md and intent/restart.md included, to local and upstream in one push (ST29c4320/9281, AC-9281239d.6).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.929Z",
       "recorded_at": "2026-12-04T18:31:09.870Z"
     },
     {
@@ -783,7 +795,8 @@
       "kind": "decision",
       "seq": 84,
       "text": "hv, 6 Dec 2026, live in molt-vc's window by its question dialog, read by 05:06Z by molt-vc's date -u. hv's words: 'Push both (Recommended)' and 'Remove, keep newest 2 (Recommended)'. The options' wording is vc's. (1) vc pushes Molt main 905a8381 (the board commits of folds 41 to 44; one of them also changes intent/restart.md) and Molt-matts 2998590 (herdrtool's exclude list for the estate's own windows) to local and upstream, after clean client-name scans. (2) Molt's part of cleanup round 2, the Desk's estate cleanup of 5 Dec: vc removes the older Intent store snapshots in Molt and Molt-matts and keeps the newest 2 of each. vc also removes the April to August upgrade backups in both .backup dirs and Molt-matts' AGENTS.md.bak. That is about 90M, and git tracks none of it. The permission check refused this removal on 5 Dec.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:29.965Z",
       "recorded_at": "2026-12-06T05:06:24.154Z"
     },
     {
@@ -799,7 +812,8 @@
       "kind": "decision",
       "seq": 86,
       "text": "hv, 7 Dec 2026, live in molt-vc's window by its question dialog, read by 06:25Z by molt-vc's date -u. The Desk had relayed hv's order 'Ok, do A and B now.' (read by 06:21:48Z by gladstone-desk's date -u). A widens a permission check, so vc confirmed it in its own window. hv's words: 'Allow all three (Recommended)'. The option's wording is vc's: cc adds allow rules for intent estate control take, hold and unhold to the desk role's Claude settings in Molt-matts (config/agents/roles/desk/settings.json.tmpl), for the role and not one host or session. vc lands and scans it, then runs molt upgrade --no-pull agents in one light slot (no brew, no sudo). hv types the push. Then the Desk restarts. On a take, Intent's --hv guard is then the only check. B, Remote Control in the sysadm windows, goes to hv in herdrtool-vc's window.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:30.000Z",
       "recorded_at": "2026-12-07T06:25:17.797Z"
     },
     {
@@ -807,7 +821,8 @@
       "kind": "decision",
       "seq": 87,
       "text": "hv, 7 Dec 2026, in herdrtool-vc's window, by 06:25Z by herdrtool-vc's account, relayed by herdrtool-vc to molt-vc. On the Desk's order B (Remote Control in the sysadm windows, after the permission check refused the Desk's raw keys for /rc), hv's words: 'I have already done that'. hv typed /rc in the two sysadm windows by hand. Molt changes no exclude glob in config/herdrtool/config.yaml and adds no allow rule for B.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:30.034Z",
       "recorded_at": "2026-12-07T06:28:53.715Z"
     },
     {
@@ -815,7 +830,8 @@
       "kind": "decision",
       "seq": 88,
       "text": "hv, 7 Dec 2026, in gladstone-desk's window, read by 06:32:33Z by gladstone-desk's date -u and relayed by gladstone-desk (decision 54), then confirmed live in molt-vc's window by its question dialog, read by 06:34Z by molt-vc's date -u. hv's words: 'Push Molt and Molt-matts now' in the Desk's window, and 'Push both now (Recommended)' in molt-vc's window. The option's wording is vc's. The permission check had refused molt-vc's git push at 06:01Z, so vc confirmed the relayed word in its own window before it pushed. vc pushed Molt main 5fe7aeab and Molt-matts main 76a80b5 to local and upstream after clean scans, and read both tips back from upstream.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:30.068Z",
       "recorded_at": "2026-12-07T06:34:51.918Z"
     },
     {
@@ -848,7 +864,8 @@
       "kind": "decision",
       "seq": 91,
       "text": "hv, 8 Dec 2026, live in molt-vc's window by its question dialog, read by 04:31Z by molt-vc's date -u. hv's words: 'Push both now (Recommended)'. The option's wording is vc's. The Desk's bounce after fold 47 had listed this push as waiting for hv. vc pushed Molt main 3b219271 (fold 47's two board-only commits, a9faa269 and 3b219271) to local and upstream after a clean client-name scan (dlscan exit 0, 0 hits), and read both tips back at 04:31Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:00:30.103Z",
       "recorded_at": "2026-12-08T04:31:49.957Z"
     },
     {
@@ -858,6 +875,14 @@
       "text": "hv, 8 Dec 2026, in gladstone-desk's window, read by 04:33:53Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 04:34:44Z by date -u. hv's words: '...Then I am hoping we can quiesce molt and devbin now and just focus on Intent properly using it's index, and getting the latest devvm shipped.' The reading is the Desk's: Molt quiesces. It starts no new work, asks for no slot, and holds until hv's next word. No Molt part of the devbin fleet upgrade is open: the sweep commit 655f26ef is on local and upstream.",
       "state": "live",
       "recorded_at": "2026-12-08T04:34:59.765Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 93,
+      "text": "hv, 8 Dec 2026, live in molt-vc's window by its question dialog, read by 04:59Z by molt-vc's date -u, on vc's list of what is open in Molt and what can close. hv's words: 'Archive all 17 (Recommended)', 'Move to issues, close (Recommended)' and 'Remove both (Recommended)'. The options' wording is vc's. (1) vc archives hv decisions 55, 64, 71, 75 to 84, 86, 87, 88 and 91, each carried out in full and checked against its artefact. (2) vc moves ST29c4320/e01d (the sandbox sizing, still kept as decision 72 says) and STeb98aaf/013f (gyges Spotlight) to issues, cancels both packages with that reason, closes ST29c4320 and STeb98aaf, and archives vc hold 18. (3) vc removes the two empty .backup-probe folders of 9 Apr 2026 in Molt and Molt-matts. Records only, in one local commit, with no push. Molt stays quiesced (decision 92).",
+      "state": "live",
+      "recorded_at": "2026-12-08T04:59:46.198Z"
     }
   ],
   "sent": [],

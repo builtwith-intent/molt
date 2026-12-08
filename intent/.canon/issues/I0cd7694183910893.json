@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0cd7694183910893",
+  "origin": "01M9A0BJQ2XNA59J3XJ2ZSYCXE",
+  "realised": true,
+  "slug": "size-the-sandbox-on-option-for-project-seats-onc",
+  "title": "Size the sandbox-on option for project seats, once for the estate (kept for later, hv decision 72)",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-08",
+  "reporter": "Matthew Sinclair",
+  "body": "Moved from work package ST29c4320/e01d on hv's word of 8 Dec 2026 (hv decision 93), so that ST29c4320 can close and `intent outstanding` lists this item.\n\nOn 3 Dec 2026 the Desk asked for one sizing of the sandbox-on option for project seats, for the whole estate (hv decision 64). No settings level turns on the sandbox for seats. On 3 Dec hv kept the sizing for later (hv decision 72, \"4: Keep it\"): no pilot, no rollout and no build.\n\nTrigger: hv asks for the sandbox again, eg a pilot, a rollout, or the other way: secrets off disk. Until then there is nothing to do.\n\nvc's notes are in `~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md`. Keep that page until this issue closes. Size XS, vc.\n"
+}

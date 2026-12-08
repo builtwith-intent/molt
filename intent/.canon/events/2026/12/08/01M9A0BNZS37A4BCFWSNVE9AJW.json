@@ -1,0 +1,16 @@
+{
+  "id": "01M9A0BNZS37A4BCFWSNVE9AJW",
+  "ts": "2026-12-08T04:59:58.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wp.cancel",
+  "subject": {
+    "type": "wp",
+    "id": "STeb98aaf9f941745e/013fe519"
+  },
+  "payload": {
+    "from": "not-started",
+    "reason": "Moved to issue I7e037b9 on hv's word (hv decision 93). hv does it by hand when next at gyges.",
+    "to": "cancelled"
+  }
+}

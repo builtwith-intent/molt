@@ -3,7 +3,8 @@
   "origin": "01M8XA0HFFKQSWASTXG0PQFHA6",
   "title": "Size the sandbox-on option for project seats, once for the estate, for hv",
   "scope": "XS",
-  "status": "not-started",
+  "status": "cancelled",
+  "status_reason": "Moved to issue I0cd7694 on hv's word (hv decision 93). The sizing stays kept for later, as hv decision 72 says.",
   "objective": "",
   "body": "",
   "preamble": ""

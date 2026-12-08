@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 41ca56c7-44fb-407c-9ad3-5038f728ee38
-heartbeat_at: 2026-12-08 04:35Z
+heartbeat_at: 2026-12-08 05:00Z
 status: active
-focus: "8 Dec 04:34Z by date -u: Molt is quiesced on hv's word (hv decision 92, the Desk's relay read by 04:33:53Z). vc hold 20 until hv's next word. Nothing runs, no slot ask, no claim. cc holds. Main 3b219271 is on upstream and local; the record commits stay local. I7a3acc2 waits a release; e01d hold; Ib390f16 and 013f wait hv."
+focus: "8 Dec 05:00Z by date -u: Molt is quiesced on hv's word (hv decision 92), vc hold 20 until hv's next word. hv decision 93: 17 done rulings archived; e01d and 013f moved to issues I0cd7694 and I7e037b9; ST29c4320 and STeb98aaf closed. Open: I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv), I0cd7694 (kept)."
 claims: []
 ---
 
@@ -21,7 +21,6 @@ _(none)_
 
 ## Holds
 
-- ST29c4320/e01d, the sandbox sizing, is kept for later (hv decision 72). Released when hv asks for the sandbox again (a pilot, a rollout, or the other way: secrets off disk). Keep the page ~/Devel/scratch/molt-vc/20261203/sandbox-on-sizing.md until then.
 - Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt its next word, live in vc's window or by the Desk's verbatim relay. Until then no seat starts work or asks for a slot.
 
 ## Watch-outs
