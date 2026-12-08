@@ -2,7 +2,7 @@
 
 ## DOING
 
-_(none)_
+- Molt is quiesced on hv's word (hv decision 92, vc hold 20). No seat starts work or asks for a slot until hv gives Molt work again.
 
 ## TODO
 

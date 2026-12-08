@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f9f404c-ca6f-4caa-92d7-52c9c22a2d6d
-heartbeat_at: 2026-12-08 07:11Z
+heartbeat_at: 2026-12-08 11:35Z
 status: active
-focus: "8 Dec 05:00Z by date -u: Molt is quiesced on hv's word (hv decision 92), vc hold 20 until hv's next word. hv decision 93: 17 done rulings archived; e01d and 013f moved to issues I0cd7694 and I7e037b9; ST29c4320 and STeb98aaf closed. Open: I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv), I0cd7694 (kept)."
+focus: "8 Dec 11:35Z by date -u: fold 48 (quick) done. vc holds for the bounce. Molt is quiesced (hv decision 92, vc hold 20). Open: issues I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv's), I0cd7694 (kept for later)."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt its next word, live in vc's window or by the Desk's verbatim relay. Until then no seat starts work or asks for a slot.
+- Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt work again, live in vc's window or by the Desk's verbatim relay. hv's push word of 8 Dec (decision 94) does not release it. Until then no seat starts work or asks for a slot. (edited)
 
 ## Watch-outs
 

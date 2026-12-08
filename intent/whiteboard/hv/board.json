@@ -881,7 +881,8 @@
       "kind": "decision",
       "seq": 93,
       "text": "hv, 8 Dec 2026, live in molt-vc's window by its question dialog, read by 04:59Z by molt-vc's date -u, on vc's list of what is open in Molt and what can close. hv's words: 'Archive all 17 (Recommended)', 'Move to issues, close (Recommended)' and 'Remove both (Recommended)'. The options' wording is vc's. (1) vc archives hv decisions 55, 64, 71, 75 to 84, 86, 87, 88 and 91, each carried out in full and checked against its artefact. (2) vc moves ST29c4320/e01d (the sandbox sizing, still kept as decision 72 says) and STeb98aaf/013f (gyges Spotlight) to issues, cancels both packages with that reason, closes ST29c4320 and STeb98aaf, and archives vc hold 18. (3) vc removes the two empty .backup-probe folders of 9 Apr 2026 in Molt and Molt-matts. Records only, in one local commit, with no push. Molt stays quiesced (decision 92).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T11:35:43.091Z",
       "recorded_at": "2026-12-08T04:59:46.198Z"
     },
     {
@@ -889,7 +890,8 @@
       "kind": "decision",
       "seq": 94,
       "text": "hv, 8 Dec 2026, in gladstone-desk's window, read by 08:25:10Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54), on the Desk's list of pushes that wait for hv: 'They can all be pushed.' For Molt the list named a9faa269 and 3b219271, which were on local and upstream from 04:31:33Z (decision 91). So vc put the three later record commits to hv live in molt-vc's window by its question dialog, read by 08:29:16Z by molt-vc's date -u. hv's words: 'Push all three (Recommended)'. The options' wording is vc's. vc records this word, scans, and pushes main to local and upstream with no force: the records of decisions 91, 92 and 93, and this record. Issues Ib390f16 and I7e037b9 are not pushes and still wait for hv. Molt stays quiesced (decision 92).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T11:35:43.129Z",
       "recorded_at": "2026-12-08T08:29:20.344Z"
     }
   ],
