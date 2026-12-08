@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f9f404c-ca6f-4caa-92d7-52c9c22a2d6d
-heartbeat_at: 2026-12-08 11:35Z
+heartbeat_at: 2026-12-08 13:51Z
 status: active
-focus: "8 Dec 11:35Z by date -u: fold 48 (quick) done. vc holds for the bounce. Molt is quiesced (hv decision 92, vc hold 20). Open: issues I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv's), I0cd7694 (kept for later)."
+focus: "8 Dec 13:51Z by date -u: fold 49 (quick) for hv's move. vc holds for the bounce. Molt is quiesced (hv decision 92, vc hold 20). Open: issues I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv's), I0cd7694 (kept for later)."
 claims: []
 ---
 
