@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "dd7dd6e5-3485-46c8-b083-ffce301a5c41",
-    "heartbeat_at": "2026-12-07T12:31:24.112Z",
+    "session_id": "ecca3384-2b74-4707-a8bb-0d067a929969",
+    "heartbeat_at": "2026-12-08T02:29:56.589Z",
     "status": "active",
-    "focus": "7 Dec 12:31Z by date -u: fold 46 (quick), Desk held. cc has no DOING. Today cc built two Molt-matts units, and vc landed both: 53da934 (herdrtool's RC dialog) and 76a80b5 (the desk role's allow rules, hv decision 86). Both worktrees are removed. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word.",
+    "focus": "8 Dec 02:29Z by date -u: fold 47 (close-down). cc has no DOING, no claims and no worktree. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word.",
     "claims": [],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
