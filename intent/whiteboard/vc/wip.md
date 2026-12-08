@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 4791fe22-6ef8-47df-ae82-5774f04111ff
-heartbeat_at: 2026-12-08 02:29Z
+session_id: 41ca56c7-44fb-407c-9ad3-5038f728ee38
+heartbeat_at: 2026-12-08 04:31Z
 status: active
-focus: "8 Dec 02:29Z by date -u: fold 47 (close-down), hv's order relayed by the Desk and read by 02:27:12Z by its date -u. Molt has nothing in flight and no slot ask. Main 655f26ef went to upstream and local at 02:03Z, read back from both. At restart: /in-session and pickup as vc, and hv directive 2 (index first, grep for shell names). I7a3acc2 waits a release; e01d hold; Ib390f16 and 013f wait hv."
+focus: "8 Dec 04:31Z by date -u: Desk bounce after fold 47 read. Molt has nothing in flight and no slot ask. Main 3b219271 is on upstream and local, read back from both (hv decision 91). cc holds. I7a3acc2 waits a release; e01d hold; Ib390f16 and 013f wait hv."
 claims: []
 ---
 
