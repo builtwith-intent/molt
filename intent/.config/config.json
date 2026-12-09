@@ -7,7 +7,7 @@
   "formatters": [
     "markdown"
   ],
-  "intent_version": "3.6.3",
+  "intent_version": "3.7.0",
   "languages": [
     "shell"
   ],
