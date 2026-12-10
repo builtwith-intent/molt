@@ -1,6 +1,12 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-10 05:39Z)
+
+Your next work, on hv's word (hv decision 96): issue I3343a98 (S). Read the issue with intent issues show I3343a98: it is the spec.
+Build the Molt part and the Molt-matts part in worktrees under ~/Devel/scratch/molt-cc/, never in ~/Devel/prj. Keep the client's name out of every file and commit.
+Before the run, send vc your plan. Then ask the Desk for one heavy slot for bin/devbin test all, and start it only on the grant and vc's GO.
+Report READY with the run's result and both branch heads. vc lands it, and the cut waits for hv's word.
+Use Intent's index for source first. Grep shell names until Intent 3.7.1 ships.
 
 ---
 

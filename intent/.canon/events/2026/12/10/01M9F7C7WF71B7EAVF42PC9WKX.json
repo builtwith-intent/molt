@@ -1,0 +1,15 @@
+{
+  "id": "01M9F7C7WF71B7EAVF42PC9WKX",
+  "ts": "2026-12-10T05:38:49.359Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Issue I3343a98 (S, hv decision 96): molt-cc builds the settings writer in worktrees, one booked run (bin/devbin test all, heavy), vc lands, Molt 1.5.6 cut on hv's word. Then vc removes the local autoMode.allow and ~/Devel/scratch copies from rhadamanth's settings.json."
+  }
+}

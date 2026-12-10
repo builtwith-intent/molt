@@ -1,0 +1,15 @@
+{
+  "id": "01M9F7C7VHE81XP0EXA3ZZBND9",
+  "ts": "2026-12-10T05:38:49.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Floor render on rhadamanth (hv decision 96): hv runs molt resleeve in a terminal (sudo). Then vc checks that the managed drop-in is current and removes the 14 git push denies from ~/.config/claude/settings.json."
+  }
+}

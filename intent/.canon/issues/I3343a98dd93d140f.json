@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I3343a98dd93d140f",
+  "origin": "01M9F7BFPJR6QTG0M9CB1MRTW6",
+  "realised": true,
+  "slug": "claude-liberator-write-automode-allow-and-additi",
+  "title": "claude liberator: write autoMode.allow and additionalDirectories from the user repo",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-10",
+  "reporter": "Matthew Sinclair",
+  "body": "## What hv asked\n\nhv, 10 Dec 2026: move the Claude Code settings that were edited by hand in rhadamanth's user settings.json into Molt-matts, so that Molt renders them. The 14 git push denies went to the managed floor (Molt-matts 962b6c3). Molt has no home for the other two settings, so this issue adds one. hv chose to build it and then cut Molt 1.5.6.\n\n## The change in Molt\n\n1. The claude liberator writes `.autoMode.allow` into the user settings.json from one new file in the user repo's `config/claude/`, as it writes `statusLine` and `attribution`. It leaves `.autoMode.environment` and every other key as it is.\n2. The claude liberator adds each directory that the user repo declares in one new file in `config/claude/` to `.permissions.additionalDirectories`. It keeps each entry that the sleeve has of its own, and it never removes one. rhadamanth keeps one host-local entry that the user repo must not name.\n3. `check` and `doctor` report a missing value or a missing entry, as they do for `statusLine` and `attribution`.\n4. In `lib/molt.sh`, the floor's comment says that the floor holds \"the Read denies\". The floor now holds the git push denies too. Correct the comment.\n5. Tests in `test/liberators/claude.bats`, with a fixture user repo: each value is written when it is absent and left when it is current, the sleeve's own directory stays, and nothing is written through a linked settings.json.\n\n## The change in Molt-matts\n\n- The allow list from rhadamanth's settings.json: `$defaults` and the mediator push rule. In the rule, replace the session name of the client's supervisor seat with its role: \"the sc seat of a hub\". Do not write the client's name anywhere.\n- The directory list for every sleeve: `~/Devel/scratch`.\n\n## Order\n\n1. molt-cc builds both parts in worktrees.\n2. One booked run: `bin/devbin test all` (the suite and bash32, which books heavy).\n3. molt-vc reads the result and lands it.\n4. Molt 1.5.6 is cut on hv's word.\n5. After the brew upgrade and `molt resleeve` on rhadamanth, molt-vc removes the hand-made copies from rhadamanth's settings.json. gyges and kovacs take the change at their next molt upgrade.\n\n## Size\n\nS.\n"
+}

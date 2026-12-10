@@ -1,0 +1,15 @@
+{
+  "id": "01M9F7BFPJR6QTG0M9CB1MRTW6",
+  "ts": "2026-12-10T05:38:24.595Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3343a98dd93d140f"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "claude liberator: write autoMode.allow and additionalDirectories from the user repo"
+  }
+}

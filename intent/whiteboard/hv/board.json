@@ -902,6 +902,14 @@
       "state": "archived",
       "archived_at": "2026-12-08T16:57:47.186Z",
       "recorded_at": "2026-12-08T15:12:20.561Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 96,
+      "text": "hv, 10 Dec 2026, on three Claude Code settings that were edited by hand in rhadamanth's ~/.config/claude/settings.json: permissions.deny (14 git push rules), autoMode.allow and permissions.additionalDirectories. (1) In gladstone-desk's window, read by 05:28:01Z by its date -u and relayed verbatim (decision 54); molt-vc read it between its date -u reads of 05:28Z and 05:34Z. hv's words: 'yes, relay it to molt-vc', to the Desk's question whether these settings move into Molt-matts. (2) Typed in molt-vc's window, between the same two reads. hv's words: 'Yes, please fix as per The Desk's instruction.' (3) In molt-vc's question dialog, read by 05:36Z by molt-vc's date -u. hv's words: 'Build it, then cut (Recommended)' and 'Push both (Recommended)'. The options' wording is vc's. The 14 denies go to every Claude sleeve through the managed floor (Molt-matts 962b6c3). molt-cc builds a Molt writer for autoMode.allow and additionalDirectories (issue I3343a98, S), with the client seat's name cut from the rule. One booked test run follows, then Molt 1.5.6 is cut on hv's word, and then vc removes the local copies. The client's scratch path stays in rhadamanth's local file. This releases Molt's quiesce (decision 92) for this item only. vc pushed Molt main 91134df9 and Molt-matts 962b6c3 to local and upstream after clean scans.",
+      "state": "live",
+      "recorded_at": "2026-12-10T05:38:35.086Z"
     }
   ],
   "sent": [],

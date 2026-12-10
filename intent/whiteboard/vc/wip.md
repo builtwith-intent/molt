@@ -2,8 +2,8 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 32fd6bbe-9ef7-4f30-83ef-22e4211b2a5a
-heartbeat_at: 2026-12-08 16:57Z
+session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
+heartbeat_at: 2026-12-10 05:27Z
 status: active
 focus: "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). vc holds for tomorrow's bounce. Molt is quiesced (hv decision 92, vc hold 20). Open: issues I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv's), I0cd7694 (kept for later)."
 claims: []
@@ -17,11 +17,12 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- Floor render on rhadamanth (hv decision 96): hv runs molt resleeve in a terminal (sudo). Then vc checks that the managed drop-in is current and removes the 14 git push denies from ~/.config/claude/settings.json.
+- Issue I3343a98 (S, hv decision 96): molt-cc builds the settings writer in worktrees, one booked run (bin/devbin test all, heavy), vc lands, Molt 1.5.6 cut on hv's word. Then vc removes the local autoMode.allow and ~/Devel/scratch copies from rhadamanth's settings.json.
 
 ## Holds
 
-- Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt work again, live in vc's window or by the Desk's verbatim relay. hv's push word of 8 Dec (decision 94) does not release it. Until then no seat starts work or asks for a slot. (edited)
+- Molt is quiesced on hv's word (hv decision 92), except issue I3343a98 and the Molt 1.5.6 cut that ships it (hv decision 96). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
 
 ## Watch-outs
 

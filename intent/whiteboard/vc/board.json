@@ -4,8 +4,8 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "32fd6bbe-9ef7-4f30-83ef-22e4211b2a5a",
-    "heartbeat_at": "2026-12-08T16:57:55.116Z",
+    "session_id": "95f0b91b-ffef-415c-9adb-7ab92e7fbb03",
+    "heartbeat_at": "2026-12-10T05:27:35.333Z",
     "status": "active",
     "focus": "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). vc holds for tomorrow's bounce. Molt is quiesced (hv decision 92, vc hold 20). Open: issues I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv's), I0cd7694 (kept for later).",
     "claims": [],
@@ -1955,10 +1955,26 @@
       "node": "vc",
       "kind": "hold",
       "seq": 20,
-      "text": "Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt work again, live in vc's window or by the Desk's verbatim relay. hv's push word of 8 Dec (decision 94) does not release it. Until then no seat starts work or asks for a slot.",
+      "text": "Molt is quiesced on hv's word (hv decision 92), except issue I3343a98 and the Molt 1.5.6 cut that ships it (hv decision 96). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it.",
       "state": "live",
       "recorded_at": "2026-12-08T04:34:59.809Z",
-      "edited_at": "2026-12-08T11:35:43.370Z"
+      "edited_at": "2026-12-10T05:38:49.249Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 76,
+      "text": "Floor render on rhadamanth (hv decision 96): hv runs molt resleeve in a terminal (sudo). Then vc checks that the managed drop-in is current and removes the 14 git push denies from ~/.config/claude/settings.json.",
+      "state": "live",
+      "recorded_at": "2026-12-10T05:38:49.329Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 77,
+      "text": "Issue I3343a98 (S, hv decision 96): molt-cc builds the settings writer in worktrees, one booked run (bin/devbin test all, heavy), vc lands, Molt 1.5.6 cut on hv's word. Then vc removes the local autoMode.allow and ~/Devel/scratch copies from rhadamanth's settings.json.",
+      "state": "live",
+      "recorded_at": "2026-12-10T05:38:49.359Z"
     }
   ],
   "sent": [
@@ -2687,6 +2703,13 @@
       "fyi": false,
       "recorded_at": "2026-12-03T11:23:43.651Z",
       "archived_at": "2026-12-03T12:07:59.880Z"
+    },
+    {
+      "id": "01M9F7CKJKSTQZT8RY5X1EJV04",
+      "recipient": "cc",
+      "body": "Your next work, on hv's word (hv decision 96): issue I3343a98 (S). Read the issue with intent issues show I3343a98: it is the spec.\nBuild the Molt part and the Molt-matts part in worktrees under ~/Devel/scratch/molt-cc/, never in ~/Devel/prj. Keep the client's name out of every file and commit.\nBefore the run, send vc your plan. Then ask the Desk for one heavy slot for bin/devbin test all, and start it only on the grant and vc's GO.\nReport READY with the run's result and both branch heads. vc lands it, and the cut waits for hv's word.\nUse Intent's index for source first. Grep shell names until Intent 3.7.1 ships.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T05:39:01.331Z"
     }
   ],
   "handled": [
