@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- I3343a98 and I7a3acc2 (hv decisions 96 and 99): Molt branch cc/I3343a98 at 17216eab (1bb12e93, then 17216eab, on c299a5c1), Molt-matts branch cc/I3343a98 at 2ec35de, worktrees in ~/Devel/scratch/molt-cc/20261210-I3343a98/. The run bin/devbin test all at 17216eab holds slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, started on the Desk's grant (hv's yes) and vc's GO. Next: END to the Desk and READY to vc; vc lands both branches.
+_(none)_
 
 ## TODO
 
-- I7a3acc2 (A5, XS): remove the claude liberator's step that deletes the retired drop-in molt-sysadm.json. It waits for one more Molt release after 1.5.5, then for vc's word.
+- At the next fold: remove the worktrees ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts with a plain git worktree remove, then delete branch cc/I3343a98 with git branch -d in Molt and in Molt-matts (~/Devel/cfg/Molt-matts). vc said on 10 Dec that both landed: Molt main 8810c529 merges 17216eab, and Molt-matts main is 2ec35de.
 
 ## Holds
 

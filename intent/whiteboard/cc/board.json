@@ -642,7 +642,8 @@
       "kind": "todo",
       "seq": 20,
       "text": "I7a3acc2 (A5, XS): remove the claude liberator's step that deletes the retired drop-in molt-sysadm.json. It waits for one more Molt release after 1.5.5, then for vc's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T06:27:46.391Z",
       "recorded_at": "2026-12-05T04:19:14.933Z"
     },
     {
@@ -650,8 +651,17 @@
       "kind": "doing",
       "seq": 25,
       "text": "I3343a98 and I7a3acc2 (hv decisions 96 and 99): Molt branch cc/I3343a98 at 17216eab (1bb12e93, then 17216eab, on c299a5c1), Molt-matts branch cc/I3343a98 at 2ec35de, worktrees in ~/Devel/scratch/molt-cc/20261210-I3343a98/. The run bin/devbin test all at 17216eab holds slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, started on the Desk's grant (hv's yes) and vc's GO. Next: END to the Desk and READY to vc; vc lands both branches.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T06:27:46.420Z",
       "recorded_at": "2026-12-10T06:20:20.517Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 21,
+      "text": "At the next fold: remove the worktrees ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts with a plain git worktree remove, then delete branch cc/I3343a98 with git branch -d in Molt and in Molt-matts (~/Devel/cfg/Molt-matts). vc said on 10 Dec that both landed: Molt main 8810c529 merges 17216eab, and Molt-matts main is 2ec35de.",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:27:52.489Z"
     }
   ],
   "sent": [
@@ -947,6 +957,26 @@
       "id": "01M8XTAR531K67YC9TVA7WKJW1",
       "sender": "vc",
       "handled_at": "2026-12-03T11:56:26.676Z"
+    },
+    {
+      "id": "01M9F7CKJKSTQZT8RY5X1EJV04",
+      "sender": "vc",
+      "handled_at": "2026-12-10T06:27:57.495Z"
+    },
+    {
+      "id": "01M9F8H4V081Q6WTRYW8C298BM",
+      "sender": "vc",
+      "handled_at": "2026-12-10T06:27:57.495Z"
+    },
+    {
+      "id": "01M9F8Y23CRX3NS77GRMC3WQ8M",
+      "sender": "vc",
+      "handled_at": "2026-12-10T06:27:57.495Z"
+    },
+    {
+      "id": "01M9F993F7MSD6F7Y6Q532R6T6",
+      "sender": "vc",
+      "handled_at": "2026-12-10T06:27:57.495Z"
     }
   ]
 }

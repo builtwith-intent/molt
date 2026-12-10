@@ -1,0 +1,15 @@
+{
+  "id": "01M9FA6219HZN7CE7HBB7K2KWY",
+  "ts": "2026-12-10T06:27:52.489Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the next fold: remove the worktrees ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts with a plain git worktree remove, then delete branch cc/I3343a98 with git branch -d in Molt and in Molt-matts (~/Devel/cfg/Molt-matts). vc said on 10 Dec that both landed: Molt main 8810c529 merges 17216eab, and Molt-matts main is 2ec35de."
+  }
+}
