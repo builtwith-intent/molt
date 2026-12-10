@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
-heartbeat_at: 2026-12-10 05:27Z
+heartbeat_at: 2026-12-10 05:46Z
 status: active
-focus: "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). vc holds for tomorrow's bounce. Molt is quiesced (hv decision 92, vc hold 20). Open: issues I7a3acc2 (next release), Ib390f16 and I7e037b9 (hv's), I0cd7694 (kept for later)."
+focus: "10 Dec 05:46Z by date -u: hv decision 96 moves the hand-made Claude settings into Molt-matts. The managed floor holds the 14 push denies (Molt-matts 962b6c3, rendered on rhadamanth). Next: molt-cc builds issue I3343a98, then Molt 1.5.6 is cut on hv's word. Molt is otherwise quiesced (hold 20)."
 claims: []
 ---
 

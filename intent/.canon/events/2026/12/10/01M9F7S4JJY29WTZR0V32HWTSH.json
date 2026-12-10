@@ -1,0 +1,15 @@
+{
+  "id": "01M9F7S4JJY29WTZR0V32HWTSH",
+  "ts": "2026-12-10T05:45:51.954Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 9 Dec 2026, in gladstone-desk's window, relayed by gladstone-desk in its push-rule notice (hv's order to tell the vcs read by 18:11:24Z by gladstone-desk's date -u); molt-vc read it on 10 Dec by 05:28Z by date -u. hv's words: option 'a', then 'add the deny rules too'. The options' wording is gladstone-desk's. (1) autoMode.allow in rhadamanth's user settings: a mediator seat (vc, or a hub's sc seat) may push main of its own repo to its configured remotes, with git push or the project's push script, when the push is a fast-forward, the client-name scan ran clean on the range in the same session, and the session holds hv's approval, typed by hv in that session or relayed by the Desk as hv's exact words with a UTC time. It does not cover a force push, a tag push, a branch delete, a release, a deploy, or any other branch or repo. (2) permissions.deny blocks, for every session: git push --force, --force-with-lease, -f, a +refspec, --tags, --follow-tags, --delete, -d, and a :branch refspec. No word of hv's or the classifier's lifts a deny rule: if one of those pushes is needed, hv runs it. It adds to decision 89. Since decision 96, the deny rules are in Molt's managed floor, and the allow rule waits for issue I3343a98."
+  }
+}

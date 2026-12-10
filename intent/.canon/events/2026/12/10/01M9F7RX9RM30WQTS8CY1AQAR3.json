@@ -1,0 +1,15 @@
+{
+  "id": "01M9F7RX9RM30WQTS8CY1AQAR3",
+  "ts": "2026-12-10T05:45:44.504Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "text": "hv, 9 Dec 2026, in gladstone-desk's window at 12:46:33Z, relayed verbatim by gladstone-desk in its close order 53 (decision 54); molt-vc read it on 10 Dec by 05:28Z by date -u. hv's words: 'I need you to tell EVERY VC that they SHOULD NOT WRITE RANDOSHITE DIRECTORIES IN ~/Devel/prj. Use ~/Devel/scratch/{{prj}}-{{claudename}}/ to write out ephemeral gumpf. I noticed that Laksa had two or three RANDOSHITE dirs in prj/ earlier today, which I moved to scratch/' The Desk's reading: scratch files and worktrees go under ~/Devel/scratch/<project>-<seat>/. For Molt: each seat uses ~/Devel/scratch/molt-<seat>/ (eg ~/Devel/scratch/molt-cc/), never ~/Devel/prj. It replaces $TMPDIR/molt-wt for builder worktrees."
+  }
+}
