@@ -1,0 +1,16 @@
+{
+  "id": "01M9F99CDQCFVTNGP4JR992TXN",
+  "ts": "2026-12-10T06:12:12.856Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 77,
+    "text": "Issues I3343a98 and I7a3acc2 (hv decisions 96 and 99): molt-cc's one booked run (C312CY, bin/devbin test all), vc reads and lands the Molt and Molt-matts branches, Molt 1.5.6 is cut on hv's word, then brew upgrade and molt resleeve on rhadamanth. After that nothing local is left to remove: molt writes autoMode.allow whole and keeps the client path as the sleeve's own entry."
+  }
+}

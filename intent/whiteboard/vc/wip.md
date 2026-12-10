@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Issue I3343a98 (S, hv decision 96): molt-cc builds the settings writer in worktrees, one booked run (bin/devbin test all, heavy), vc lands, Molt 1.5.6 cut on hv's word. Then vc removes the local autoMode.allow and ~/Devel/scratch copies from rhadamanth's settings.json.
+- Issues I3343a98 and I7a3acc2 (hv decisions 96 and 99): molt-cc's one booked run (C312CY, bin/devbin test all), vc reads and lands the Molt and Molt-matts branches, Molt 1.5.6 is cut on hv's word, then brew upgrade and molt resleeve on rhadamanth. After that nothing local is left to remove: molt writes autoMode.allow whole and keeps the client path as the sleeve's own entry. (edited)
 
 ## Holds
 

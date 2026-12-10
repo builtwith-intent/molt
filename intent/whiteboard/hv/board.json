@@ -943,6 +943,14 @@
       "state": "live",
       "recorded_at": "2026-12-10T05:56:24.181Z",
       "edited_at": "2026-12-10T05:56:36.694Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 99,
+      "text": "hv, 10 Dec 2026, typed in molt-vc's window, read by molt-vc before its date -u read of 06:11:54Z. hv's words: 'I have already done this: I7e037b9 so it can be closed. Is there anything else there that can be done now and closed, or better still, closed because it's already done?' vc closed issue I7e037b9: hv excluded ~/Devel from Spotlight on gyges by hand. Then, in molt-vc's question dialog, read by 06:11:54Z by molt-vc's date -u, hv's words: 'Fold it into 1.5.6 (Recommended)' and 'Not yet: keep it'. The options' wording is vc's. (1) Issue I7a3acc2 joins Molt 1.5.6 and shares its one test run: molt-cc removes the step that deletes the old floor file, with its tests and doctor text. The premise: rhadamanth, gyges and kovacs read the new floor in place on 4 Dec and now run 1.5.5, so no known sleeve holds the old file. It replaces the 'one more release after 1.5.5' margin of decision 85. (2) Issue Ib390f16 stays open until hv says that bl0001 goes to print. Issue I0cd7694 stays kept for later (decisions 72 and 93).",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:12:03.719Z"
     }
   ],
   "sent": [],
