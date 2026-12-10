@@ -669,7 +669,8 @@
       "kind": "doing",
       "seq": 26,
       "text": "Ie66f55e (hv decision 101): the intent liberator installs Intent from builtwith-intent/intent. Branch cc/Ie66f55e at 1426df86 on main e795ee00, worktree ~/Devel/scratch/molt-cc/20261210-Ie66f55e/molt. Light slot 01M9FE4JT2YNFSCNP9YF5W8AD6 is asked for bin/devbin test suite intent. Next: the run on the grant, END to the Desk, READY to vc; vc lands and cuts 1.5.7.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T07:48:30.410Z",
       "recorded_at": "2026-12-10T07:37:10.279Z"
     }
   ],
