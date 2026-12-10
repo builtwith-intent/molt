@@ -1,0 +1,15 @@
+{
+  "id": "01M9FKJH5DREGB25QWXE41K6HD",
+  "ts": "2026-12-10T09:11:58.382Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 10 Dec 2026, in molt-vc's question dialog, read by 09:11:25Z by molt-vc's date -u. hv's words: 'Mask the PATH file (Recommended)'. The option's wording is vc's. Before it, hv asked: 'Are you sure? Isn't Cybri using Nix?'. cybri-vc then confirmed that Cybri needs the Nix daemon on kovacs for its next VM proof run, but not the two Nix folders in the desktop PATH. The ruling: kovacs-sysadm links /etc/environment.d/nix-daemon.conf to /dev/null, so the apt package nix-setup-systemd no longer puts ~/.nix-profile/bin and /nix/var/nix/profiles/default/bin into the PATH of the systemd user manager. Nix's packages, daemon, groups and store stay. Linger keeps the manager across logouts, so kovacs-sysadm resets the manager's PATH to molt.conf's. Then hv logs out of the kovacs desktop and back in. This clears the one warning in molt doctor on kovacs."
+  }
+}
