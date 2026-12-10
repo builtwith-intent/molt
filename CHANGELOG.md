@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- The `claude` liberator writes the list of rules that a user repo declares in `config/claude/automode-allow.json` into the `autoMode.allow` key of the user `settings.json`, whole, as it writes the statusLine and the attribution. It leaves `autoMode.environment` and every other key as they are. It also adds each directory that a user repo declares in `config/claude/additional-directories.json` to `permissions.additionalDirectories`. It keeps every entry that the sleeve has of its own, so a sleeve can keep a directory that the user repo must not name, and it never removes one. check and `molt doctor` name a list that is missing or different, and each directory that is missing. So no sleeve sets its auto mode rules or its shared directories by hand (hv decision 96, issue I3343a98).
+
+### Removed
+
+- The `claude` liberator no longer removes `managed-settings.d/molt-sysadm.json`, the floor that Molt wrote before 1.5.4, and `molt doctor` no longer names it. Molt 1.5.4 and 1.5.5 removed it once `molt-floor.json` was in place, and rhadamanth, gyges and kovacs read the new floor as in place on 4 Dec 2026. A sleeve that still has `molt-sysadm.json` with its sidecar `molt-sysadm.json.molt-rendered` keeps it, and it still binds: remove both by hand, through `sudo` (issue I7a3acc2, ST29c4320/9281).
+
+### Fixed
+
+- The `claude` liberator names its backup of `settings.json` with `_molt_backup_path`, which adds a suffix when the name is taken. Before, a second write in the same second put its backup over the first one, which held the file as it was before the run (issue I3343a98).
+
 ## [1.5.5] - 2026-12-04
 
 ### Changed

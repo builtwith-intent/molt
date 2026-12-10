@@ -1,8 +1,9 @@
 #!/usr/bin/env bats
 # claude.bats — claude liberator (keybindings, rules, skills, ccstatusline layout, the
-# pinned ccstatusline, statusLine, attribution, the managed floor; and, on a sleeve
-# that declares MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its
-# publication and the home guard: ST0006)
+# pinned ccstatusline, statusLine, attribution, auto mode's rules, the additional
+# directories, the managed floor; and, on a sleeve that declares
+# MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its publication and
+# the home guard: ST0006)
 
 load "../test_helper.bash"
 
@@ -276,6 +277,95 @@ JSON
     run claude_verify
     assert_failure
     assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has a different attribution"
+}
+
+# hv decision 96 (10 Dec 2026): the rules auto mode allows and the directories
+# every session may work in had been set by hand in a sleeve's settings.json
+# (issue I3343a98).
+# shellcheck disable=SC2016 # $defaults is Claude Code's, not the shell's
+AUTOMODE_ALLOW='["$defaults","Allow the action this test names"]'
+DIRECTORIES='["~/shared/scratch"]'
+
+# Puts the rules auto mode allows and the directories in the user repo.
+add_automode_and_directories() {
+    echo "$AUTOMODE_ALLOW" > "$TEST_USER_REPO/config/claude/automode-allow.json"
+    echo "$DIRECTORIES" > "$TEST_USER_REPO/config/claude/additional-directories.json"
+}
+
+@test "claude_install writes auto mode's rules and adds the directories, keeps every other key, the sleeve's own directory and the file as it was, and a second install writes nothing" {
+    setup_claude
+    add_automode_and_directories
+    cat > "$HOME/.claude/settings.json" <<'JSON'
+{
+  "permissions": { "allow": ["Bash(ls:*)"], "additionalDirectories": ["~/this-sleeve-only"] },
+  "autoMode": { "environment": ["The sleeve's own words"] },
+  "model": "opus"
+}
+JSON
+    local others sum written
+    others="$(jq -S 'del(.statusLine, .autoMode.allow, .permissions.additionalDirectories)' "$HOME/.claude/settings.json")"
+    sum="$(cksum < "$HOME/.claude/settings.json")"
+    run claude_install
+    assert_success
+    assert_output_contains "claude: autoMode.allow written into ~/.claude/settings.json"
+    assert_output_contains "claude: permissions.additionalDirectories written into ~/.claude/settings.json"
+    [ "$(jq -S 'del(.statusLine, .autoMode.allow, .permissions.additionalDirectories)' "$HOME/.claude/settings.json")" = "$others" ]
+    [ "$(jq -c .autoMode.allow "$HOME/.claude/settings.json")" = "$(jq -c . <<<"$AUTOMODE_ALLOW")" ]
+    [ "$(jq -c .permissions.additionalDirectories "$HOME/.claude/settings.json")" = '["~/this-sleeve-only","~/shared/scratch"]' ]
+    # Each write backs up the file it replaces, under a name no other backup
+    # holds, so the file as it was is still one of them.
+    run cksum "$HOME"/.claude/settings.json.molt-backup.*
+    assert_output_contains "$sum"
+    run claude_check
+    assert_success
+    written="$(cat "$HOME/.claude/settings.json")"
+    run claude_install
+    assert_success
+    refute_output_contains "written into"
+    [ "$(cat "$HOME/.claude/settings.json")" = "$written" ]
+}
+
+@test "claude_check and claude_verify name auto mode's rules when the settings lack them or hold others, and each directory the settings lack" {
+    setup_claude
+    add_automode_and_directories
+    echo "{\"statusLine\": $STATUSLINE, \"permissions\": {\"additionalDirectories\": [\"~/this-sleeve-only\"]}}" > "$HOME/.claude/settings.json"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude/settings.json has no autoMode.allow"
+    assert_output_contains "claude: ~/.claude/settings.json has no ~/shared/scratch in permissions.additionalDirectories"
+    run claude_verify
+    assert_failure
+    assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has no autoMode.allow"
+    assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has no ~/shared/scratch in permissions.additionalDirectories"
+    claude_install >/dev/null
+    jq '.autoMode.allow += ["A rule added by hand"]' "$HOME/.claude/settings.json" > "$BATS_TEST_TMPDIR/s.json"
+    mv "$BATS_TEST_TMPDIR/s.json" "$HOME/.claude/settings.json"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude/settings.json has a different autoMode.allow"
+    refute_output_contains "additionalDirectories"
+    run claude_verify
+    assert_failure
+    assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has a different autoMode.allow"
+}
+
+# Writing would replace the link with a copy, as for the statusLine.
+@test "claude_install writes neither auto mode's rules nor a directory through a settings.json that is a symlink" {
+    setup_claude
+    rm "$TEST_USER_REPO/config/claude/statusline.json"
+    add_automode_and_directories
+    mkdir -p "$BATS_TEST_TMPDIR/dotfiles"
+    echo '{"model": "opus"}' > "$BATS_TEST_TMPDIR/dotfiles/settings.json"
+    ln -s "$BATS_TEST_TMPDIR/dotfiles/settings.json" "$HOME/.claude/settings.json"
+    run claude_install
+    assert_failure
+    assert_output_contains "settings.json is a symlink to $BATS_TEST_TMPDIR/dotfiles/settings.json"
+    rm "$TEST_USER_REPO/config/claude/automode-allow.json"
+    run claude_install
+    assert_failure
+    assert_output_contains "settings.json is a symlink to $BATS_TEST_TMPDIR/dotfiles/settings.json"
+    [ -L "$HOME/.claude/settings.json" ]
+    [ "$(cat "$BATS_TEST_TMPDIR/dotfiles/settings.json")" = '{"model": "opus"}' ]
 }
 
 @test "claude_check and claude_verify flag a broken ccstatusline link" {
@@ -1500,18 +1590,10 @@ JSON
 # unless FAKE_SUDO_STATUS says otherwise, for a setup above.
 setup_floor() {
     FLOOR="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-floor.json"
-    OLDER="$BATS_TEST_TMPDIR/managed/managed-settings.d/molt-sysadm.json"
     FLOOR_JSON="$TEST_USER_REPO/config/claude/floor.json"
     SUDO_LOG="$BATS_TEST_TMPDIR/sudo.log"
     printf '%s\n' '{' '  "permissions": { "deny": ["Read(~/.ssh/id_*)", "Read(**/.env)"] }' '}' > "$FLOOR_JSON"
     install_fake_sudo
-}
-
-# The drop-in an older molt wrote, and its sidecar.
-add_older_floor() {
-    mkdir -p "$(dirname "$OLDER")"
-    printf '{"permissions": {"deny": ["Read(~/.ssh/id_*)"]}}\n' > "$OLDER"
-    echo "digest 0" > "$OLDER.molt-rendered"
 }
 
 # This sleeve's molt.toml, enabling the liberator named $1 and no other.
@@ -1630,13 +1712,9 @@ enable_only() {
     refute_output_contains "managed floor"
 }
 
-# AT-9281239d.4 (ST29c4320 AC-9281239d.2).
-@test "claude_install removes an older molt's molt-sysadm.json once molt-floor.json is in place and reads right, keeps it when sudo refuses or writes nothing, and leaves one molt did not write" {
+@test "claude_install fails, naming why, and leaves no floor when sudo refuses the install or installs nothing" {
     setup_claude
     setup_floor
-    add_older_floor
-    local older installed removed
-    older="$(cat "$OLDER")"
     FAKE_SUDO_STATUS=1 run claude_install
     assert_failure
     assert_output_contains "claude: managed floor: sudo could not install $FLOOR.molt-rendered"
@@ -1647,65 +1725,24 @@ enable_only() {
     PATH="$BATS_TEST_TMPDIR/idle:$PATH" run claude_install
     assert_failure
     assert_output_contains "claude: managed floor: after its install, $FLOOR is missing"
-    run grep "rm -f" "$SUDO_LOG"
-    assert_failure
     [ ! -e "$FLOOR" ]
-    [ "$(cat "$OLDER")" = "$older" ]
-    [ -f "$OLDER.molt-rendered" ]
-
-    rm "$SUDO_LOG"
-    run claude_install
-    assert_success
-    assert_output_contains "Removed the older floor: $OLDER"
-    cmp "$FLOOR_JSON" "$FLOOR"
-    [ ! -e "$OLDER" ]
-    [ ! -e "$OLDER.molt-rendered" ]
-    installed="$(grep -n "^sudo install -m 644 .* $FLOOR\$" "$SUDO_LOG" | cut -d: -f1)"
-    removed="$(grep -n "^sudo rm -f $OLDER $OLDER.molt-rendered\$" "$SUDO_LOG" | cut -d: -f1)"
-    [ "$installed" -lt "$removed" ]
-    run claude_check
-    assert_success
-
-    # One beside a floor that is right already is named until it goes.
-    add_older_floor
-    run claude_check
-    assert_failure
-    assert_output_contains "claude: managed floor: $OLDER is an older molt's floor, which $FLOOR replaces: molt upgrade removes it"
-    FAKE_SUDO_STATUS=1 run claude_install
-    assert_failure
-    assert_output_contains "claude: managed floor: sudo could not remove $OLDER $OLDER.molt-rendered"
-    cmp "$FLOOR_JSON" "$FLOOR"
-    [ "$(cat "$OLDER")" = "$older" ]
-
-    rm "$OLDER.molt-rendered"
-    run claude_check
-    assert_success
-    run claude_install
-    assert_success
-    [ "$(cat "$OLDER")" = "$older" ]
 }
 
 # AT-9281239d.5 (ST29c4320 AC-9281239d.3).
-@test "with no floor.json, check and install name the floor molt wrote, and the older molt's, each with what puts it right, and remove nothing" {
+@test "with no floor.json, check and install name the floor molt wrote, with what puts it right, and remove nothing" {
     setup_claude
     setup_floor
     claude_install >/dev/null
     rm "$FLOOR_JSON" "$SUDO_LOG"
-    add_older_floor
     local why="claude: managed floor: $FLOOR is molt's, and there is no $FLOOR_JSON: put the file back, or remove $FLOOR and its sidecar by hand"
-    local why_older="claude: managed floor: $OLDER is an older molt's floor, and there is no $FLOOR_JSON to replace it: pull the user repo, or move config/agents/roles/sysadm/floor.json there, then run molt upgrade"
     run claude_check
     assert_failure
     assert_output_contains "$why"
-    assert_output_contains "$why_older"
     run claude_install
     assert_success
     assert_output_contains "$why"
-    assert_output_contains "$why_older"
     [ -f "$FLOOR" ]
     [ -f "$FLOOR.molt-rendered" ]
-    [ -f "$OLDER" ]
-    [ -f "$OLDER.molt-rendered" ]
     [ ! -e "$SUDO_LOG" ]
 }
 
@@ -1713,7 +1750,6 @@ enable_only() {
 @test "a floor.json that is not one object holding only permissions.deny fails check and install naming it, writes and removes nothing, and stops nothing else of the install" {
     setup_claude
     setup_floor
-    add_older_floor
     local bad why="claude: managed floor: $FLOOR_JSON is not one object holding only permissions.deny, a list of strings"
     for bad in '' '[]' '"deny"' '{"permissions": {"deny": ["Read(x)"]}} {}' \
         '{"permissions": {"deny": ["Read(x)"], "allow": ["Bash(y)"]}}' \
@@ -1730,7 +1766,6 @@ enable_only() {
         refute_output_contains "Liberator complete: claude"
         assert_symlink_exists "$HOME/.claude/keybindings.json" "$TEST_USER_REPO/config/claude/keybindings.json"
         [ ! -e "$FLOOR" ]
-        [ -f "$OLDER" ]
         [ ! -e "$SUDO_LOG" ]
     done
 }
