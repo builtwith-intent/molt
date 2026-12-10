@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
-heartbeat_at: 2026-12-10 05:46Z
+heartbeat_at: 2026-12-10 06:37Z
 status: active
-focus: "10 Dec 05:46Z by date -u: hv decision 96 moves the hand-made Claude settings into Molt-matts. The managed floor holds the 14 push denies (Molt-matts 962b6c3, rendered on rhadamanth). Next: molt-cc builds issue I3343a98, then Molt 1.5.6 is cut on hv's word. Molt is otherwise quiesced (hold 20)."
+focus: "10 Dec 06:37Z by date -u: vc cuts Molt 1.5.6 on hv's word (hv decision 100). No commits in Molt's checkout from the slot ask until vc names the tag. Then vc pushes Molt-matts main, brew-upgrades molt and runs molt resleeve on rhadamanth."
 claims: []
 ---
 
