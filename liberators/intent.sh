@@ -4,7 +4,7 @@
 #
 # Intent comes from Homebrew, the way any user gets it:
 #
-#     brew install matthewsinclair/intent/intent
+#     brew install builtwith-intent/intent/intent
 #
 # No source checkout, and no link of Molt's own. Until ST0004 (2026-09-23) this
 # liberator found a checkout under MOLT_INTENT_HOME and linked its dispatcher
@@ -19,7 +19,7 @@
 # NOT ENABLED ON RHADAMANTH, deliberately. Intent is developed there, and hv
 # ruled that nothing about Intent on that machine is Molt's to touch.
 
-MOLT_INTENT_FORMULA="matthewsinclair/intent/intent"
+MOLT_INTENT_FORMULA="builtwith-intent/intent/intent"
 
 # The gate home, resolved the way Intent's pre-commit shim resolves it.
 _intent_home_file() {
