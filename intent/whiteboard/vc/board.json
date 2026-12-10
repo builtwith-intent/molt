@@ -1965,7 +1965,8 @@
       "kind": "todo",
       "seq": 76,
       "text": "Floor render on rhadamanth (hv decision 96): hv runs molt resleeve in a terminal (sudo). Then vc checks that the managed drop-in is current and removes the 14 git push denies from ~/.config/claude/settings.json.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T05:44:16.851Z",
       "recorded_at": "2026-12-10T05:38:49.329Z"
     },
     {

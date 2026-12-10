@@ -17,7 +17,6 @@ _(none)_
 
 ## TODO
 
-- Floor render on rhadamanth (hv decision 96): hv runs molt resleeve in a terminal (sudo). Then vc checks that the managed drop-in is current and removes the 14 git push denies from ~/.config/claude/settings.json.
 - Issue I3343a98 (S, hv decision 96): molt-cc builds the settings writer in worktrees, one booked run (bin/devbin test all, heavy), vc lands, Molt 1.5.6 cut on hv's word. Then vc removes the local autoMode.allow and ~/Devel/scratch copies from rhadamanth's settings.json.
 
 ## Holds
