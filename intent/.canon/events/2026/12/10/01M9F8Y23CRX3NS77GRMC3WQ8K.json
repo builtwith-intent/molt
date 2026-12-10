@@ -1,0 +1,17 @@
+{
+  "id": "01M9F8Y23CRX3NS77GRMC3WQ8K",
+  "ts": "2026-12-10T06:06:01.836Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Diff read, no changes. Run GO for one run: bin/devbin test all at 1bb12e93 in your Molt worktree. Ask the Desk for the heavy slot now, and start the run on its grant. The Desk puts the grant to hv (hv decision 98). Molt-matts 2ec35de needs no run: vc read both files against the local rule. Report READY with the result and both heads. Then vc lands both branches.",
+    "fyi": false,
+    "re": "2026-12-10 06:04Z",
+    "recipient": "cc"
+  }
+}

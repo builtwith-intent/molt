@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I7e037b99ace72771",
   "origin": "01M9A0BJQRJSXKVGQ9NXFF8Y80",
-  "realised": true,
   "slug": "gyges-exclude-devel-from-spotlight-by-hand-when",
   "title": "gyges: exclude ~/Devel from Spotlight, by hand when hv is next at gyges",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-08",
+  "closed": "2026-12-10",
   "reporter": "Matthew Sinclair",
-  "body": "Moved from work package STeb98aaf/013f on hv's word of 8 Dec 2026 (hv decision 93), so that STeb98aaf can close and `intent outstanding` lists this item.\n\nhv excludes `~/Devel` from Spotlight on gyges, by hand, when hv is next at gyges (hv decision 59). No Claude work. Size XS, hv.\n"
+  "body": "Moved from work package STeb98aaf/013f on hv's word of 8 Dec 2026 (hv decision 93), so that STeb98aaf can close and `intent outstanding` lists this item.\n\nhv excludes `~/Devel` from Spotlight on gyges, by hand, when hv is next at gyges (hv decision 59). No Claude work. Size XS, hv.\n\nResolution: Done by hv. hv excluded ~/Devel from Spotlight on gyges by hand, and said so in molt-vc's window on 10 Dec 2026: 'I have already done this: I7e037b9 so it can be closed.'"
 }
