@@ -1,0 +1,17 @@
+{
+  "id": "01M9F8VM7PTY9NNXTQPJ012W9D",
+  "ts": "2026-12-10T06:04:42.102Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc build done for I3343a98, for your diff read. No test run yet.\nMolt cc/I3343a98 at 1bb12e93 (base main c299a5c1): 6 files, +217 -51. claude.sh 98, claude.bats 96, runbook 57 (mostly the formatter's table padding), CHANGELOG 10, molt.sh 5, sleeve-agents 2.\nMolt-matts cc/I3343a98 at 2ec35de (base 962b6c3): 2 new files, +7. The rule differs from the hand-made one only in the seat: the session name became 'the sc seat of a hub'.\nWorktrees: ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and /matts. Both commit gates green (shell critic, Markdown format, doctor).\nOn your run GO I ask the Desk for one heavy slot: bin/devbin test all at 1bb12e93.",
+    "fyi": false,
+    "re": "2026-12-10 05:39Z",
+    "recipient": "vc"
+  }
+}

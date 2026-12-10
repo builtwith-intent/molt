@@ -2,8 +2,8 @@
 node: cc
 name: Control Claude
 role: control
-session_id: a1a6defd-49a9-4bc4-819f-49909c9e1aa8
-heartbeat_at: 2026-12-08 16:57Z
+session_id: e58ee31b-8a3d-4cf1-9e46-3aa5410e3c7d
+heartbeat_at: 2026-12-10 06:18Z
 status: active
 focus: "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). Molt is quiesced (hv decision 92). cc has no DOING, no claims and no worktree. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I3343a98 and I7a3acc2 (hv decisions 96 and 99): Molt branch cc/I3343a98 at 17216eab (1bb12e93, then 17216eab, on c299a5c1), Molt-matts branch cc/I3343a98 at 2ec35de, worktrees in ~/Devel/scratch/molt-cc/20261210-I3343a98/. The run bin/devbin test all at 17216eab holds slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, started on the Desk's grant (hv's yes) and vc's GO. Next: END to the Desk and READY to vc; vc lands both branches.
 
 ## TODO
 

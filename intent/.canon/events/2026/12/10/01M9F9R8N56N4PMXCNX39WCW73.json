@@ -1,0 +1,15 @@
+{
+  "id": "01M9F9R8N56N4PMXCNX39WCW73",
+  "ts": "2026-12-10T06:20:20.517Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I3343a98 and I7a3acc2 (hv decisions 96 and 99): Molt branch cc/I3343a98 at 17216eab (1bb12e93, then 17216eab, on c299a5c1), Molt-matts branch cc/I3343a98 at 2ec35de, worktrees in ~/Devel/scratch/molt-cc/20261210-I3343a98/. The run bin/devbin test all at 17216eab holds slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, started on the Desk's grant (hv's yes) and vc's GO. Next: END to the Desk and READY to vc; vc lands both branches."
+  }
+}

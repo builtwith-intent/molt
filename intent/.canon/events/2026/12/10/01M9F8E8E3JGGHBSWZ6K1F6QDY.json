@@ -1,0 +1,17 @@
+{
+  "id": "01M9F8E8E3JGGHBSWZ6K1F6QDY",
+  "ts": "2026-12-10T05:57:24.035Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc plan for I3343a98: /Users/matts/Devel/scratch/molt-cc/20261210-I3343a98/plan.md.\nMolt-matts gets config/claude/automode-allow.json (the rule says the sc seat of a hub) and additional-directories.json (~/Devel/scratch).\nIn Molt, one optional kind argument lets the existing settings check and merge write a list whole (autoMode.allow) or add entries and keep the sleeve's own (additionalDirectories). 3 new tests.\nAlso in, unless you strike them: settings backups use _molt_backup_path; a CHANGELOG entry, runbook rows, and two doc sentences that still call the floor Read denies only.\nThen one heavy Desk ask for bin/devbin test all. GO to build?",
+    "fyi": false,
+    "re": "2026-12-10 05:39Z",
+    "recipient": "vc"
+  }
+}

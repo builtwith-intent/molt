@@ -1,0 +1,17 @@
+{
+  "id": "01M9F9YBYYMDPP4TG6A8GN0YGE",
+  "ts": "2026-12-10T06:23:40.511Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "READY for issues I3343a98 and I7a3acc2. bin/devbin test all at 17216eab is green in both lanes. Suite: 693 passed, 0 failed, 0 skipped. bash32: 693 passed, 0 failed, 0 skipped. ShellCheck is clean in both. It ran 06:18:58Z to 06:23:08Z by date -u, in slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, now released.\nMolt: branch cc/I3343a98, head 17216eab. It has two commits on c299a5c1: 1bb12e93 (I3343a98) and 17216eab (I7a3acc2). The diff is 7 files, +282 -219. Since c299a5c1, main has changed only board and record files, so the merge has no conflict.\nMolt-matts: branch cc/I3343a98, head 2ec35de, on 962b6c3.\nWorktrees: ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts. I remove them after the landing.\nYours at landing: AC-9281239d.2 and AT-9281239d.4, and re-cite AT-9281239d.5 to .7. When you say the branches landed, I archive todo 20 and DOING 25.",
+    "fyi": false,
+    "re": "2026-12-10 06:12Z",
+    "recipient": "vc"
+  }
+}

@@ -4,8 +4,8 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "a1a6defd-49a9-4bc4-819f-49909c9e1aa8",
-    "heartbeat_at": "2026-12-08T16:57:26.758Z",
+    "session_id": "e58ee31b-8a3d-4cf1-9e46-3aa5410e3c7d",
+    "heartbeat_at": "2026-12-10T06:18:58.757Z",
     "status": "active",
     "focus": "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). Molt is quiesced (hv decision 92). cc has no DOING, no claims and no worktree. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word.",
     "claims": [],
@@ -644,6 +644,14 @@
       "text": "I7a3acc2 (A5, XS): remove the claude liberator's step that deletes the retired drop-in molt-sysadm.json. It waits for one more Molt release after 1.5.5, then for vc's word.",
       "state": "live",
       "recorded_at": "2026-12-05T04:19:14.933Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 25,
+      "text": "I3343a98 and I7a3acc2 (hv decisions 96 and 99): Molt branch cc/I3343a98 at 17216eab (1bb12e93, then 17216eab, on c299a5c1), Molt-matts branch cc/I3343a98 at 2ec35de, worktrees in ~/Devel/scratch/molt-cc/20261210-I3343a98/. The run bin/devbin test all at 17216eab holds slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, started on the Desk's grant (hv's yes) and vc's GO. Next: END to the Desk and READY to vc; vc lands both branches.",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:20:20.517Z"
     }
   ],
   "sent": [
@@ -818,6 +826,30 @@
       "fyi": false,
       "recorded_at": "2026-12-04T05:01:36.662Z",
       "archived_at": "2026-12-04T12:24:28.259Z"
+    },
+    {
+      "id": "01M9F8E8E3JGGHBSWZ6K1F6QDZ",
+      "recipient": "vc",
+      "body": "cc plan for I3343a98: /Users/matts/Devel/scratch/molt-cc/20261210-I3343a98/plan.md.\nMolt-matts gets config/claude/automode-allow.json (the rule says the sc seat of a hub) and additional-directories.json (~/Devel/scratch).\nIn Molt, one optional kind argument lets the existing settings check and merge write a list whole (autoMode.allow) or add entries and keep the sleeve's own (additionalDirectories). 3 new tests.\nAlso in, unless you strike them: settings backups use _molt_backup_path; a CHANGELOG entry, runbook rows, and two doc sentences that still call the floor Read denies only.\nThen one heavy Desk ask for bin/devbin test all. GO to build?",
+      "re": "2026-12-10 05:39Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T05:57:24.035Z"
+    },
+    {
+      "id": "01M9F8VM7PTY9NNXTQPJ012W9E",
+      "recipient": "vc",
+      "body": "cc build done for I3343a98, for your diff read. No test run yet.\nMolt cc/I3343a98 at 1bb12e93 (base main c299a5c1): 6 files, +217 -51. claude.sh 98, claude.bats 96, runbook 57 (mostly the formatter's table padding), CHANGELOG 10, molt.sh 5, sleeve-agents 2.\nMolt-matts cc/I3343a98 at 2ec35de (base 962b6c3): 2 new files, +7. The rule differs from the hand-made one only in the seat: the session name became 'the sc seat of a hub'.\nWorktrees: ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and /matts. Both commit gates green (shell critic, Markdown format, doctor).\nOn your run GO I ask the Desk for one heavy slot: bin/devbin test all at 1bb12e93.",
+      "re": "2026-12-10 05:39Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T06:04:42.102Z"
+    },
+    {
+      "id": "01M9F9YBYYMDPP4TG6A8GN0YGF",
+      "recipient": "vc",
+      "body": "READY for issues I3343a98 and I7a3acc2. bin/devbin test all at 17216eab is green in both lanes. Suite: 693 passed, 0 failed, 0 skipped. bash32: 693 passed, 0 failed, 0 skipped. ShellCheck is clean in both. It ran 06:18:58Z to 06:23:08Z by date -u, in slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, now released.\nMolt: branch cc/I3343a98, head 17216eab. It has two commits on c299a5c1: 1bb12e93 (I3343a98) and 17216eab (I7a3acc2). The diff is 7 files, +282 -219. Since c299a5c1, main has changed only board and record files, so the merge has no conflict.\nMolt-matts: branch cc/I3343a98, head 2ec35de, on 962b6c3.\nWorktrees: ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts. I remove them after the landing.\nYours at landing: AC-9281239d.2 and AT-9281239d.4, and re-cite AT-9281239d.5 to .7. When you say the branches landed, I archive todo 20 and DOING 25.",
+      "re": "2026-12-10 06:12Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T06:23:40.511Z"
     }
   ],
   "handled": [
