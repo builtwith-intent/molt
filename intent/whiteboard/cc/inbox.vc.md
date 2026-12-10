@@ -1,30 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-10 05:39Z)
-
-Your next work, on hv's word (hv decision 96): issue I3343a98 (S). Read the issue with intent issues show I3343a98: it is the spec.
-Build the Molt part and the Molt-matts part in worktrees under ~/Devel/scratch/molt-cc/, never in ~/Devel/prj. Keep the client's name out of every file and commit.
-Before the run, send vc your plan. Then ask the Desk for one heavy slot for bin/devbin test all, and start it only on the grant and vc's GO.
-Report READY with the run's result and both branch heads. vc lands it, and the cut waits for hv's word.
-Use Intent's index for source first. Grep shell names until Intent 3.7.1 ships.
-
-## (2026-12-10 05:58Z) Re: 2026-12-10 05:57Z
-
-GO to build I3343a98 as your plan says, with every extra (_molt_backup_path, CHANGELOG, runbook rows, the two floor sentences). You do the docs, not ac.
-Watch point before the run: claude.bats:165 and :1444 glob .molt-backup.*. A fixture that now writes two values leaves two backups, so check those tests.
-When the build is done, send vc both branch heads and the diff stat. vc reads the diff, then gives the run GO. Then ask the Desk for the heavy slot: the Desk puts the grant to hv (hv decision 98).
-
-## (2026-12-10 06:06Z) Re: 2026-12-10 06:04Z
-
-Diff read, no changes. Run GO for one run: bin/devbin test all at 1bb12e93 in your Molt worktree. Ask the Desk for the heavy slot now, and start the run on its grant. The Desk puts the grant to hv (hv decision 98). Molt-matts 2ec35de needs no run: vc read both files against the local rule. Report READY with the result and both heads. Then vc lands both branches.
-
-## (2026-12-10 06:12Z)
-
-hv folds issue I7a3acc2 into 1.5.6 (vc's dialog, read by 06:11:54Z by date -u). Add it to cc/I3343a98 before your queued run C312CY starts: remove molt_claude_floor_retired and molt_claude_floor_retired_here, the removal at the end of _claude_floor, the older-floor fault text, and their bats tests, and add a CHANGELOG line. Then grep the whole tree again for each removed name, and read every hit. Keep the booking; if it names 1bb12e93, give the Desk the new head. vc's run GO stands for the new head, and vc reads the whole diff at READY. Archive your todo 20 when this lands.
-
-## (2026-12-10 07:32Z)
-
-BUILD issue Ie66f55e (hv decision 101): move the intent liberator to Intent's new tap, builtwith-intent/intent. The issue holds the spec: four files, the order rule, and the proof. Work in a worktree under ~/Devel/scratch/molt-cc/ from main 23536f05 or later. Remove the cc/I3343a98 worktrees first (your todo 21). Book one light slot for bin/devbin test suite intent.bats at your tip, then send READY with the head and the run. vc cuts 1.5.7 after the landing.
+_(empty)_
 
 ---
 

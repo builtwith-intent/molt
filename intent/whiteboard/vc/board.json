@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "95f0b91b-ffef-415c-9adb-7ab92e7fbb03",
-    "heartbeat_at": "2026-12-10T07:48:27.530Z",
-    "status": "active",
-    "focus": "10 Dec 07:48Z by date -u: Molt 1.5.7 is released (tag v1.5.7 at b98d782c): the intent liberator installs Intent from builtwith-intent/intent. Molt is quiesced (hold 20). The Desk runs one round on each of gyges, rhadamanth and kovacs: brew upgrade molt, then Intent's tap move, then molt resleeve.",
+    "heartbeat_at": "2026-12-10T09:29:44.672Z",
+    "status": "paused",
+    "focus": "10 Dec 09:29Z by date -u: Molt closed on hv's word, relayed by the Desk (read by 09:27:08Z). Molt 1.5.7 runs on gyges, kovacs and rhadamanth, and every doctor passes. Molt is quiesced (hold 20). Open: issues I0cd7694 and Ib390f16, and Molt-flynn's AGENTS.md line that names Intent's old tap.",
     "claims": [],
     "recorded_at": "2026-09-21T15:40:50.518Z",
     "authored_at": "2026-09-15T13:58Z",
@@ -2721,7 +2721,8 @@
       "recipient": "cc",
       "body": "Your next work, on hv's word (hv decision 96): issue I3343a98 (S). Read the issue with intent issues show I3343a98: it is the spec.\nBuild the Molt part and the Molt-matts part in worktrees under ~/Devel/scratch/molt-cc/, never in ~/Devel/prj. Keep the client's name out of every file and commit.\nBefore the run, send vc your plan. Then ask the Desk for one heavy slot for bin/devbin test all, and start it only on the grant and vc's GO.\nReport READY with the run's result and both branch heads. vc lands it, and the cut waits for hv's word.\nUse Intent's index for source first. Grep shell names until Intent 3.7.1 ships.",
       "fyi": false,
-      "recorded_at": "2026-12-10T05:39:01.331Z"
+      "recorded_at": "2026-12-10T05:39:01.331Z",
+      "archived_at": "2026-12-10T09:29:34.970Z"
     },
     {
       "id": "01M9F8H4V081Q6WTRYW8C298BM",
@@ -2729,7 +2730,8 @@
       "body": "GO to build I3343a98 as your plan says, with every extra (_molt_backup_path, CHANGELOG, runbook rows, the two floor sentences). You do the docs, not ac.\nWatch point before the run: claude.bats:165 and :1444 glob .molt-backup.*. A fixture that now writes two values leaves two backups, so check those tests.\nWhen the build is done, send vc both branch heads and the diff stat. vc reads the diff, then gives the run GO. Then ask the Desk for the heavy slot: the Desk puts the grant to hv (hv decision 98).",
       "re": "2026-12-10 05:57Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T05:58:58.656Z"
+      "recorded_at": "2026-12-10T05:58:58.656Z",
+      "archived_at": "2026-12-10T09:29:34.970Z"
     },
     {
       "id": "01M9F8Y23CRX3NS77GRMC3WQ8M",
@@ -2737,21 +2739,24 @@
       "body": "Diff read, no changes. Run GO for one run: bin/devbin test all at 1bb12e93 in your Molt worktree. Ask the Desk for the heavy slot now, and start the run on its grant. The Desk puts the grant to hv (hv decision 98). Molt-matts 2ec35de needs no run: vc read both files against the local rule. Report READY with the result and both heads. Then vc lands both branches.",
       "re": "2026-12-10 06:04Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T06:06:01.836Z"
+      "recorded_at": "2026-12-10T06:06:01.836Z",
+      "archived_at": "2026-12-10T09:29:34.970Z"
     },
     {
       "id": "01M9F993F7MSD6F7Y6Q532R6T6",
       "recipient": "cc",
       "body": "hv folds issue I7a3acc2 into 1.5.6 (vc's dialog, read by 06:11:54Z by date -u). Add it to cc/I3343a98 before your queued run C312CY starts: remove molt_claude_floor_retired and molt_claude_floor_retired_here, the removal at the end of _claude_floor, the older-floor fault text, and their bats tests, and add a CHANGELOG line. Then grep the whole tree again for each removed name, and read every hit. Keep the booking; if it names 1bb12e93, give the Desk the new head. vc's run GO stands for the new head, and vc reads the whole diff at READY. Archive your todo 20 when this lands.",
       "fyi": false,
-      "recorded_at": "2026-12-10T06:12:03.687Z"
+      "recorded_at": "2026-12-10T06:12:03.687Z",
+      "archived_at": "2026-12-10T09:29:34.970Z"
     },
     {
       "id": "01M9FDWQ4Z4JR6TEQRP98H6NP7",
       "recipient": "cc",
       "body": "BUILD issue Ie66f55e (hv decision 101): move the intent liberator to Intent's new tap, builtwith-intent/intent. The issue holds the spec: four files, the order rule, and the proof. Work in a worktree under ~/Devel/scratch/molt-cc/ from main 23536f05 or later. Remove the cc/I3343a98 worktrees first (your todo 21). Book one light slot for bin/devbin test suite intent.bats at your tip, then send READY with the head and the run. vc cuts 1.5.7 after the landing.",
       "fyi": false,
-      "recorded_at": "2026-12-10T07:32:40.735Z"
+      "recorded_at": "2026-12-10T07:32:40.735Z",
+      "archived_at": "2026-12-10T09:29:34.970Z"
     }
   ],
   "handled": [

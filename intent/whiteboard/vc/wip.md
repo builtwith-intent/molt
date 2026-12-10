@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
-heartbeat_at: 2026-12-10 07:48Z
-status: active
-focus: "10 Dec 07:48Z by date -u: Molt 1.5.7 is released (tag v1.5.7 at b98d782c): the intent liberator installs Intent from builtwith-intent/intent. Molt is quiesced (hold 20). The Desk runs one round on each of gyges, rhadamanth and kovacs: brew upgrade molt, then Intent's tap move, then molt resleeve."
+heartbeat_at: 2026-12-10 09:29Z
+status: paused
+focus: "10 Dec 09:29Z by date -u: Molt closed on hv's word, relayed by the Desk (read by 09:27:08Z). Molt 1.5.7 runs on gyges, kovacs and rhadamanth, and every doctor passes. Molt is quiesced (hold 20). Open: issues I0cd7694 and Ib390f16, and Molt-flynn's AGENTS.md line that names Intent's old tap."
 claims: []
 ---
 
