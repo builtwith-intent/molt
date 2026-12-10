@@ -2711,6 +2711,14 @@
       "body": "Your next work, on hv's word (hv decision 96): issue I3343a98 (S). Read the issue with intent issues show I3343a98: it is the spec.\nBuild the Molt part and the Molt-matts part in worktrees under ~/Devel/scratch/molt-cc/, never in ~/Devel/prj. Keep the client's name out of every file and commit.\nBefore the run, send vc your plan. Then ask the Desk for one heavy slot for bin/devbin test all, and start it only on the grant and vc's GO.\nReport READY with the run's result and both branch heads. vc lands it, and the cut waits for hv's word.\nUse Intent's index for source first. Grep shell names until Intent 3.7.1 ships.",
       "fyi": false,
       "recorded_at": "2026-12-10T05:39:01.331Z"
+    },
+    {
+      "id": "01M9F8H4V081Q6WTRYW8C298BM",
+      "recipient": "cc",
+      "body": "GO to build I3343a98 as your plan says, with every extra (_molt_backup_path, CHANGELOG, runbook rows, the two floor sentences). You do the docs, not ac.\nWatch point before the run: claude.bats:165 and :1444 glob .molt-backup.*. A fixture that now writes two values leaves two backups, so check those tests.\nWhen the build is done, send vc both branch heads and the diff stat. vc reads the diff, then gives the run GO. Then ask the Desk for the heavy slot: the Desk puts the grant to hv (hv decision 98).",
+      "re": "2026-12-10 05:57Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T05:58:58.656Z"
     }
   ],
   "handled": [
@@ -3088,6 +3096,11 @@
       "id": "01M8ZPVSGPMP1WWF8TCKW7VYNB",
       "sender": "cc",
       "handled_at": "2026-12-04T05:03:45.467Z"
+    },
+    {
+      "id": "01M9F8E8E3JGGHBSWZ6K1F6QDZ",
+      "sender": "cc",
+      "handled_at": "2026-12-10T05:58:58.684Z"
     }
   ]
 }

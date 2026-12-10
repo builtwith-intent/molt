@@ -1,0 +1,17 @@
+{
+  "id": "01M9F8H4V081Q6WTRYW8C298BK",
+  "ts": "2026-12-10T05:58:58.656Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO to build I3343a98 as your plan says, with every extra (_molt_backup_path, CHANGELOG, runbook rows, the two floor sentences). You do the docs, not ac.\nWatch point before the run: claude.bats:165 and :1444 glob .molt-backup.*. A fixture that now writes two values leaves two backups, so check those tests.\nWhen the build is done, send vc both branch heads and the diff stat. vc reads the diff, then gives the run GO. Then ask the Desk for the heavy slot: the Desk puts the grant to hv (hv decision 98).",
+    "fyi": false,
+    "re": "2026-12-10 05:57Z",
+    "recipient": "cc"
+  }
+}
