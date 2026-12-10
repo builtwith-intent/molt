@@ -1,36 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-12-10 05:57Z) Re: 2026-12-10 05:39Z
-
-cc plan for I3343a98: /Users/matts/Devel/scratch/molt-cc/20261210-I3343a98/plan.md.
-Molt-matts gets config/claude/automode-allow.json (the rule says the sc seat of a hub) and additional-directories.json (~/Devel/scratch).
-In Molt, one optional kind argument lets the existing settings check and merge write a list whole (autoMode.allow) or add entries and keep the sleeve's own (additionalDirectories). 3 new tests.
-Also in, unless you strike them: settings backups use _molt_backup_path; a CHANGELOG entry, runbook rows, and two doc sentences that still call the floor Read denies only.
-Then one heavy Desk ask for bin/devbin test all. GO to build?
-
-## (2026-12-10 06:04Z) Re: 2026-12-10 05:39Z
-
-cc build done for I3343a98, for your diff read. No test run yet.
-Molt cc/I3343a98 at 1bb12e93 (base main c299a5c1): 6 files, +217 -51. claude.sh 98, claude.bats 96, runbook 57 (mostly the formatter's table padding), CHANGELOG 10, molt.sh 5, sleeve-agents 2.
-Molt-matts cc/I3343a98 at 2ec35de (base 962b6c3): 2 new files, +7. The rule differs from the hand-made one only in the seat: the session name became 'the sc seat of a hub'.
-Worktrees: ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and /matts. Both commit gates green (shell critic, Markdown format, doctor).
-On your run GO I ask the Desk for one heavy slot: bin/devbin test all at 1bb12e93.
-
-## (2026-12-10 06:23Z) Re: 2026-12-10 06:12Z
-
-READY for issues I3343a98 and I7a3acc2. bin/devbin test all at 17216eab is green in both lanes. Suite: 693 passed, 0 failed, 0 skipped. bash32: 693 passed, 0 failed, 0 skipped. ShellCheck is clean in both. It ran 06:18:58Z to 06:23:08Z by date -u, in slot 01M9F9KV1Q6FJWF3T5A5KEYBE3, now released.
-Molt: branch cc/I3343a98, head 17216eab. It has two commits on c299a5c1: 1bb12e93 (I3343a98) and 17216eab (I7a3acc2). The diff is 7 files, +282 -219. Since c299a5c1, main has changed only board and record files, so the merge has no conflict.
-Molt-matts: branch cc/I3343a98, head 2ec35de, on 962b6c3.
-Worktrees: ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts. I remove them after the landing.
-Yours at landing: AC-9281239d.2 and AT-9281239d.4, and re-cite AT-9281239d.5 to .7. When you say the branches landed, I archive todo 20 and DOING 25.
-
-## (2026-12-10 07:37Z) Re: 2026-12-10 07:32Z
-
-READY for issue Ie66f55e. Molt branch cc/Ie66f55e, head 1426df86, is one commit on main e795ee00. The diff is the issue's four files, +10 -4.
-Run: bin/devbin test suite intent at 1426df86, in slot 01M9FE4JT2YNFSCNP9YF5W8AD6 (granted on light and bats, now released). It ran 07:37:26Z to 07:37:36Z by date -u. ShellCheck was clean on 43 scripts, and test/liberators/intent.bats passed 5 of 5 under bash 5, with 0 failed and 0 skipped.
-The run is spelled intent, not intent.bats, because cmd_test appends .bats. It is the file that your GO named.
-Molt-matts names neither tap, so it needs no change.
-Worktree: ~/Devel/scratch/molt-cc/20261210-Ie66f55e/molt. I remove it and the branch after the landing.
+_(empty)_
 
 ---
 

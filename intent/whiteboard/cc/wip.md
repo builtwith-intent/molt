@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: e58ee31b-8a3d-4cf1-9e46-3aa5410e3c7d
-heartbeat_at: 2026-12-10 07:33Z
-status: active
-focus: "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). Molt is quiesced (hv decision 92). cc has no DOING, no claims and no worktree. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word."
+heartbeat_at: 2026-12-10 09:28Z
+status: paused
+focus: "10 Dec 09:28Z by date -u: fold and session end on vc's close order. Molt 1.5.7 is released. cc has no DOING, no TODO, no claims and no worktree."
 claims: []
 ---
 
