@@ -1,0 +1,15 @@
+{
+  "id": "01M9FAKWV5SGZY3RK7JTV4X5RF",
+  "ts": "2026-12-10T06:35:25.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 10 Dec 2026, in molt-vc's question dialog, read by 06:35:17Z by molt-vc's date -u. hv's words: 'Cut now (Recommended)'. The option's wording is vc's: vc stamps the CHANGELOG heading, runs the dry run and the formula check, books one heavy slot at the Desk, and runs bin/devbin release --yes for the next patch, which the dry run confirms as 1.5.6. It ships issues I3343a98 and I7a3acc2 (Molt main 8810c529). The cut pushes Molt main and the tag. Then vc pushes Molt-matts main (2ec35de), brew-upgrades molt on rhadamanth and runs molt resleeve, which writes the new push rule text. The Desk arranges gyges and kovacs."
+  }
+}
