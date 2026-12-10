@@ -1060,13 +1060,12 @@ _claude_report_faults() {
 
 # Puts this sleeve's managed floor right. Where it is missing or stale, installs
 # floor.json's bytes as the drop-in, its sidecar first, so a drop-in beside
-# molt's sidecar is always one molt wrote, and reads it back. Then, the drop-in
-# being right, removes the one an older molt wrote, so the sleeve is never
-# without both. Fails, writing nothing, where floor.json cannot be installed, or
-# the drop-in is one molt did not write. On a sleeve that takes no floor, writes
-# and removes nothing, and names each drop-in of molt's that is there.
+# molt's sidecar is always one molt wrote, and reads it back. Fails, writing
+# nothing, where floor.json cannot be installed, or the drop-in is one molt did
+# not write. On a sleeve that takes no floor, writes nothing, and names the
+# drop-in of molt's that is there.
 _claude_floor() {
-  local state target retired src why
+  local state target src why
   target="$(molt_claude_floor_target)"
   if ! state="$(molt_claude_floor_state)"; then
     molt_error "claude: managed floor: $state, so nothing was written"
@@ -1092,17 +1091,8 @@ _claude_floor() {
       molt_error "claude: managed floor: $(molt_tilde "$target") was not written by molt, which leaves it, so the floor is not in place"
       return 1 ;;
     *)
-      molt_report_faults molt_warn "claude: " "managed floor" "$(molt_claude_floor_faults "$state")" || true
-      return 0 ;;
+      molt_report_faults molt_warn "claude: " "managed floor" "$(molt_claude_floor_faults "$state")" || true ;;
   esac
-
-  molt_claude_floor_retired_here || return 0
-  retired="$(molt_claude_floor_retired)"
-  if ! why="$(molt_root_file_remove "$retired")"; then
-    molt_error "claude: managed floor: $why"
-    return 1
-  fi
-  molt_info "Removed the older floor: $(molt_tilde "$retired")"
 }
 
 claude_check() {

@@ -1429,23 +1429,19 @@ assert_floor_passes() {
     grep -qxF -- "Checking managed floor... ✓ $1" <<< "$output"
 }
 
-@test "doctor's managed floor check names a floor that is not right, an older molt's, and molt's on a sleeve that takes none, each with what puts it right, and passes otherwise" {
+@test "doctor's managed floor check names a floor that is not right, and molt's on a sleeve that takes none, each with what puts it right, and passes otherwise" {
     # AT072 (ST0006 AC019).
     # AT-9281239d.7 (ST29c4320 AC-9281239d.4).
     _floor_sleeve
-    local src="$REPO/config/claude/floor.json" older="${FLOOR%/*}/molt-sysadm.json"
+    local src="$REPO/config/claude/floor.json"
     assert_floor_passes "none needed, and none of molt's here"
     _floor_installed "$FLOOR"
-    _floor_installed "$older"
     assert_floor_warns \
-        "$FLOOR is molt's, and $INSTANCE/molt.toml does not enable claude: enable it, or remove $FLOOR and its sidecar by hand" \
-        "$older is molt's, and $INSTANCE/molt.toml does not enable claude: enable it, or remove $older and its sidecar by hand"
+        "$FLOOR is molt's, and $INSTANCE/molt.toml does not enable claude: enable it, or remove $FLOOR and its sidecar by hand"
 
     _claude_enabled
-    assert_floor_warns "$older is an older molt's floor, which $FLOOR replaces: molt upgrade removes it"
     rm "$FLOOR"
     assert_floor_warns "$FLOOR is missing"
-    rm "$older" "$older.molt-rendered"
     _floor_installed "$FLOOR"
     assert_floor_passes "in place"
     echo '{"permissions": {"deny": []}}' > "$FLOOR"
@@ -1457,18 +1453,14 @@ assert_floor_passes() {
     assert_floor_warns "$src is not one object holding only permissions.deny, a list of strings"
 
     rm "$src"
-    cp "$FLOOR" "$older"
-    cp "$FLOOR.molt-rendered" "$older.molt-rendered"
     assert_floor_warns \
-        "$FLOOR is molt's, and there is no $src: put the file back, or remove $FLOOR and its sidecar by hand" \
-        "$older is an older molt's floor, and there is no $src to replace it: pull the user repo, or move config/agents/roles/sysadm/floor.json there, then run molt upgrade"
+        "$FLOOR is molt's, and there is no $src: put the file back, or remove $FLOOR and its sidecar by hand"
     eval 'molt_find_user_repo() { return 1; }'
     assert_floor_warns \
-        "$FLOOR is molt's, and the user repo cannot be found, so the floor cannot be read" \
-        "$older is molt's, and the user repo cannot be found, so the floor cannot be read"
+        "$FLOOR is molt's, and the user repo cannot be found, so the floor cannot be read"
     eval "molt_find_user_repo() { echo \"$REPO\"; }"
 
-    rm "$FLOOR" "$FLOOR.molt-rendered" "$older" "$older.molt-rendered"
+    rm "$FLOOR" "$FLOOR.molt-rendered"
     assert_floor_passes "none declared, and none of molt's here"
     echo '{"permissions": {"deny": ["Bash(theirs)"]}}' > "$FLOOR"
     assert_floor_passes "none declared; not molt's, left as is"

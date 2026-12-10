@@ -1519,10 +1519,9 @@ molt_claude_processes() {
 # Where Claude Code reads its managed settings, which nothing a user or an agent
 # writes can override: managed-settings.json, and the drop-ins beside it in
 # managed-settings.d/. Root-owned; molt writes molt-floor.json there through
-# sudo, and its sidecar, and nothing else, and takes away the molt-sysadm.json
-# an older molt wrote (ST29c4320/9281). The platform's dir is in constants.sh,
-# and MOLT_CLAUDE_MANAGED_DIR stands in for it where set, which the tests do, so
-# no test reaches the host's (issue 0061).
+# sudo, and its sidecar, and nothing else (ST29c4320/9281). The platform's dir
+# is in constants.sh, and MOLT_CLAUDE_MANAGED_DIR stands in for it where set,
+# which the tests do, so no test reaches the host's (issue 0061).
 molt_claude_managed_dir() {
   if [[ -n "${MOLT_CLAUDE_MANAGED_DIR:-}" ]]; then
     echo "$MOLT_CLAUDE_MANAGED_DIR"
@@ -1554,19 +1553,6 @@ molt_claude_floor_source() {
 # The floor's drop-in; molt_root_file_sidecar names its sidecar.
 molt_claude_floor_target() {
   echo "$(molt_claude_managed_dir)/managed-settings.d/molt-floor.json"
-}
-
-# The drop-in an older molt wrote from the sysadm role's floor.json, on a sleeve
-# with a sysadm agent (ST0006 WP06). The floor's drop-in replaces it, and it
-# goes once that one is in place.
-molt_claude_floor_retired() {
-  echo "$(molt_claude_managed_dir)/managed-settings.d/molt-sysadm.json"
-}
-
-# True when the older molt's drop-in is still here, or what a removal that
-# stopped part way left of it. Only its sidecar says it is molt's.
-molt_claude_floor_retired_here() {
-  [[ -f "$(molt_root_file_sidecar "$(molt_claude_floor_retired)")" ]]
 }
 
 # Why this sleeve takes no floor, one word: off, when it does not run the claude
@@ -1620,14 +1606,12 @@ molt_claude_floor_state() {
 }
 
 # Names, a line each, what stands between this sleeve and the floor it should
-# carry: the source's fault, a floor missing or stale, one molt did not write,
-# or the older molt's beside it; and, on a sleeve that takes none, each drop-in
-# of molt's that is here. Takes the state molt_claude_floor_state gave as $1
-# where the caller has it.
+# carry: the source's fault, a floor missing or stale, or one molt did not
+# write; and, on a sleeve that takes none, the drop-in of molt's that is here.
+# Takes the state molt_claude_floor_state gave as $1 where the caller has it.
 molt_claude_floor_faults() {
-  local state target retired
+  local state target
   target="$(molt_tilde "$(molt_claude_floor_target)")"
-  retired="$(molt_tilde "$(molt_claude_floor_retired)")"
   if [[ $# -gt 0 ]]; then
     state="$1"
   elif ! state="$(molt_claude_floor_state)"; then
@@ -1638,12 +1622,7 @@ molt_claude_floor_faults() {
     missing) echo "$target is missing" ;;
     stale) echo "$target is not $(molt_tilde "$(molt_claude_floor_source)")" ;;
     foreign) echo "$target was not written by molt, which leaves it" ;;
-    current)
-      ! molt_claude_floor_retired_here \
-        || echo "$retired is an older molt's floor, which $target replaces: molt upgrade removes it" ;;
-    *)
-      [[ "$state" != leftover ]] || _molt_claude_floor_left "$target"
-      ! molt_claude_floor_retired_here || _molt_claude_floor_left "$retired" ;;
+    leftover) _molt_claude_floor_left "$target" ;;
   esac
 }
 
@@ -1659,11 +1638,7 @@ _molt_claude_floor_left() {
       echo "$file is molt's, and the user repo cannot be found, so the floor cannot be read" ;;
     undeclared)
       src="$(molt_tilde "$(molt_claude_floor_source)")"
-      if [[ "$file" == "$(molt_tilde "$(molt_claude_floor_retired)")" ]]; then
-        echo "$file is an older molt's floor, and there is no $src to replace it: pull the user repo, or move config/agents/roles/sysadm/floor.json there, then run molt upgrade"
-      else
-        echo "$file is molt's, and there is no $src: put the file back, or remove $file and its sidecar by hand"
-      fi ;;
+      echo "$file is molt's, and there is no $src: put the file back, or remove $file and its sidecar by hand" ;;
   esac
 }
 
@@ -1837,12 +1812,6 @@ molt_root_file_install() {
     return 1
   fi
   rm -f "$sidecar"
-}
-
-# Removes the root-owned file $1 that molt installed, and its sidecar, through
-# sudo. Fails, printing why.
-molt_root_file_remove() {
-  molt_sudo_remove "$1" "$(molt_root_file_sidecar "$1")"
 }
 
 # --- CLI Commands ---
@@ -2695,8 +2664,7 @@ cmd_doctor() {
 
   # The managed floor (ST29c4320/9281): on a sleeve that runs the claude
   # liberator, the denies its user repo declares are in Claude Code's managed
-  # drop-in, and no older molt's drop-in is beside it; on any other, none of
-  # molt's is there.
+  # drop-in; on any other, none of molt's is there.
   checks=$((checks + 1))
   local floor_state floor_faults floor_fault
   if floor_state="$(molt_claude_floor_state)"; then
