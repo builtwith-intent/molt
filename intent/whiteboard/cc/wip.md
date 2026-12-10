@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: e58ee31b-8a3d-4cf1-9e46-3aa5410e3c7d
-heartbeat_at: 2026-12-10 06:18Z
+heartbeat_at: 2026-12-10 07:33Z
 status: active
 focus: "8 Dec 16:57Z by date -u: fold 50 (quick, for the night). Molt is quiesced (hv decision 92). cc has no DOING, no claims and no worktree. TODO 20 is I7a3acc2 (A5, XS), which waits for the next Molt release that a sleeve needs (hv decision 85). cc holds for vc's word."
 claims: []
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Ie66f55e (hv decision 101): the intent liberator installs Intent from builtwith-intent/intent. Branch cc/Ie66f55e at 1426df86 on main e795ee00, worktree ~/Devel/scratch/molt-cc/20261210-Ie66f55e/molt. Light slot 01M9FE4JT2YNFSCNP9YF5W8AD6 is asked for bin/devbin test suite intent. Next: the run on the grant, END to the Desk, READY to vc; vc lands and cuts 1.5.7.
 
 ## TODO
 
-- At the next fold: remove the worktrees ~/Devel/scratch/molt-cc/20261210-I3343a98/molt and ~/Devel/scratch/molt-cc/20261210-I3343a98/matts with a plain git worktree remove, then delete branch cc/I3343a98 with git branch -d in Molt and in Molt-matts (~/Devel/cfg/Molt-matts). vc said on 10 Dec that both landed: Molt main 8810c529 merges 17216eab, and Molt-matts main is 2ec35de.
+_(none)_
 
 ## Holds
 

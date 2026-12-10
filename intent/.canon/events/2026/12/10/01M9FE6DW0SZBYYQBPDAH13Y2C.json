@@ -1,0 +1,17 @@
+{
+  "id": "01M9FE6DW0SZBYYQBPDAH13Y2C",
+  "ts": "2026-12-10T07:37:58.912Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "READY for issue Ie66f55e. Molt branch cc/Ie66f55e, head 1426df86, is one commit on main e795ee00. The diff is the issue's four files, +10 -4.\nRun: bin/devbin test suite intent at 1426df86, in slot 01M9FE4JT2YNFSCNP9YF5W8AD6 (granted on light and bats, now released). It ran 07:37:26Z to 07:37:36Z by date -u. ShellCheck was clean on 43 scripts, and test/liberators/intent.bats passed 5 of 5 under bash 5, with 0 failed and 0 skipped.\nThe run is spelled intent, not intent.bats, because cmd_test appends .bats. It is the file that your GO named.\nMolt-matts names neither tap, so it needs no change.\nWorktree: ~/Devel/scratch/molt-cc/20261210-Ie66f55e/molt. I remove it and the branch after the landing.",
+    "fyi": false,
+    "re": "2026-12-10 07:32Z",
+    "recipient": "vc"
+  }
+}
