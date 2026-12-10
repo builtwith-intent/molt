@@ -1,9 +1,10 @@
 ---
 issue: Ie66f55e
 title: The intent liberator installs Intent from its new tap, builtwith-intent/intent
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-10
+closed: 2026-12-10
 reporter: Matthew Sinclair
 ---
 
@@ -27,6 +28,8 @@ On a sleeve whose Intent comes from `matthewsinclair/intent`, do Intent's tap mo
 ## Proof
 
 One booked light run at the tip: `bin/devbin test suite intent.bats` under bash 5. The cut's gates run the whole suite under both bashes.
+
+Resolution: Landed at Molt main 25ddc6c8 (the merge of cc/Ie66f55e at 1426df86), on hv's word (hv decision 101). MOLT_INTENT_FORMULA is builtwith-intent/intent/intent, and the header comment, intent.bats line 68 and the bootstrap runbook name the same formula. The runbook and the CHANGELOG state the order rule: on a sleeve whose Intent comes from matthewsinclair/intent, move Intent's tap after brew upgrade molt to 1.5.7 and before the next molt resleeve or molt upgrade. molt-cc's run at 1426df86, 07:37:26Z to 07:37:36Z on 10 Dec 2026: intent.bats 5 of 5 under bash 5, ShellCheck clean. It ships in Molt 1.5.7, whose gates run the whole suite under both bashes.
 
 ---
 
