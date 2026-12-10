@@ -496,7 +496,7 @@ When a sleeve no longer enables an `ops` or `docs` agent, the next `molt upgrade
 
 ## Managed floor
 
-The floor is the `Read()` denies that the user stack declares, eg `Read(~/.ssh/id_*)` and `Read(//**/.env)`, in a managed drop-in that root owns. No settings file that an agent or a project can write lifts them. What the floor denies is the user's decision, and Molt derives nothing.
+The floor is the permission denies that the user stack declares, eg `Read(~/.ssh/id_*)`, `Read(//**/.env)` and `Bash(git push --force*)`, in a managed drop-in that root owns. No settings file that an agent or a project can write lifts them. What the floor denies is the user's decision, and Molt derives nothing.
 
 The user stack holds them in `config/claude/floor.json`: one JSON object whose only key is `permissions`, whose only key is `deny`, an array of strings. It is not a template. The file declares the floor: where the user stack has none, its sleeves take no floor, and that is no fault. A sleeve takes the floor when it runs the claude liberator, because its `molt.toml` enables `claude` or because it has no `molt.toml` and so runs every liberator. Its agents and its config dir make no difference, so the floor is in place before a sleeve's state moves.
 

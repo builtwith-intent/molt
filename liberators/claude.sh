@@ -76,12 +76,19 @@ _claude_report_refused_skills() {
 # leaves every other key as it was: the statusLine, from the user repo's
 # config/claude/statusline.json when it has one, the attribution Claude Code
 # writes into commits and pull requests, from config/claude/attribution.json
-# when it has one, and, on a sleeve that declares its config dir, the hook that
-# refuses a launch in $HOME. Each is named by a label for messages, a file
-# holding the JSON object molt writes, and two jq filters with that object
-# bound to $want: one reads the value as settings.json holds it, null when it
-# holds none, and one writes it in. jq -S compares, so key order and layout are
-# not differences; this liberator checks for jq itself.
+# when it has one, the rules auto mode allows, from
+# config/claude/automode-allow.json when it has one, the directories every
+# session may work in, from config/claude/additional-directories.json when it
+# has one, and, on a sleeve that declares its config dir, the hook that refuses
+# a launch in $HOME. Each is named by a label for messages, a file holding the
+# JSON value molt writes, two jq filters with that value bound to $want, and
+# its kind. One filter reads the value as settings.json holds it, null when it
+# holds none, and one writes it in. The kind says what the file holds: an
+# object, the default; a list, of strings, which molt writes whole; or entries,
+# a list of strings, each of which molt adds to the list settings.json holds,
+# keeping every entry already there. For entries, the first filter reads those
+# of $want that settings.json holds. jq -S compares, so key order and layout
+# are not differences; this liberator checks for jq itself.
 
 _CLAUDE_STATUSLINE_GET='.statusLine'
 # shellcheck disable=SC2016 # $want is jq's, not the shell's
@@ -89,6 +96,13 @@ _CLAUDE_STATUSLINE_SET='.statusLine = $want'
 _CLAUDE_ATTRIBUTION_GET='.attribution'
 # shellcheck disable=SC2016 # $want is jq's, not the shell's
 _CLAUDE_ATTRIBUTION_SET='.attribution = $want'
+_CLAUDE_AUTOMODE_ALLOW_GET='.autoMode.allow'
+# shellcheck disable=SC2016 # $want is jq's, not the shell's
+_CLAUDE_AUTOMODE_ALLOW_SET='.autoMode.allow = $want'
+# shellcheck disable=SC2016 # $s, $want and $d are jq's, not the shell's
+_CLAUDE_DIRECTORIES_GET='. as $s | [$want[] | select(. as $d | any($s.permissions.additionalDirectories[]?; . == $d))]'
+# shellcheck disable=SC2016 # $have, $want and $d are jq's, not the shell's
+_CLAUDE_DIRECTORIES_SET='(.permissions.additionalDirectories // []) as $have | .permissions.additionalDirectories = $have + [$want[] | select(. as $d | any($have[]; . == $d) | not)]'
 # The hook's entry and filters are molt_claude_hook_entry, MOLT_CLAUDE_HOOK_GET
 # and MOLT_CLAUDE_HOOK_SET in lib/molt.sh: the agents liberator writes the same
 # entry into each home's settings (issue 0030).
@@ -107,18 +121,39 @@ _claude_attribution() {
   fi
 }
 
+# The rules the user repo $1 declares for auto mode to allow, as a file, when
+# it declares them (hv decision 96).
+_claude_automode_allow() {
+  if [[ -f "$1/config/claude/automode-allow.json" ]]; then
+    echo "$1/config/claude/automode-allow.json"
+  fi
+}
+
+# The directories the user repo $1 declares that every session may work in, as
+# a file, when it declares them (hv decision 96).
+_claude_directories() {
+  if [[ -f "$1/config/claude/additional-directories.json" ]]; then
+    echo "$1/config/claude/additional-directories.json"
+  fi
+}
+
 # Names why the user settings.json does not carry the value that $1 labels, $2
-# holds and the filter $3 reads, and prints nothing when it does. Returns
-# non-zero when molt cannot tell, or must not write the file.
+# holds, the filter $3 reads and $4 is the kind of, object when there is no $4,
+# and prints nothing when it does. Returns non-zero when molt cannot tell, or
+# must not write the file.
 _claude_settings_fault() {
-  local label="$1" source="$2" get="$3" settings want have
+  local label="$1" source="$2" get="$3" kind="${4:-object}" settings want have shape noun
   settings="$(molt_claude_config_dir)/settings.json"
   if ! command -v jq &>/dev/null; then
     echo "cannot be checked: jq is not installed"
     return 1
   fi
-  if ! want="$(jq -eS 'select(type == "object")' "$source" 2>/dev/null)"; then
-    echo "cannot be checked: $source holds no $label object"
+  case "$kind" in
+    object) shape='type == "object"' noun=object ;;
+    list | entries) shape='type == "array" and all(.[]; type == "string")' noun="list of strings" ;;
+  esac
+  if ! want="$(jq -eS "select($shape)" "$source" 2>/dev/null)"; then
+    echo "cannot be checked: $source holds no $label $noun"
     return 1
   fi
   # Writing replaces the file, which would silently turn a link into a copy.
@@ -136,6 +171,9 @@ _claude_settings_fault() {
     echo "is empty"
   elif [[ "$have" == "null" ]]; then
     echo "has no $label"
+  elif [[ "$have" != "$want" && "$kind" == entries ]]; then
+    # shellcheck disable=SC2016 # $want and $have are jq's, not the shell's
+    echo "has no $(jq -rn --argjson want "$want" --argjson have "$have" '$want - $have | join(", ")') in $label"
   elif [[ "$have" != "$want" ]]; then
     echo "has a different $label"
   fi
@@ -155,20 +193,22 @@ _claude_report_settings_fault() {
 }
 
 # Writes into the user settings.json the value that $1 labels, $2 holds and the
-# filter $3 reads, with the filter $4, and changes no other key. A file that
-# already carries it is left alone; one that does not is kept beside it first.
+# filter $3 reads, with the filter $4, and changes no other key; $5 is its kind,
+# as _claude_settings_fault takes it. A file that already carries it is left
+# alone; one that does not is kept beside it first, under a name no earlier
+# backup holds, so a second write in the same second keeps the first backup.
 _claude_settings_merge() {
-  local label="$1" source="$2" get="$3" set="$4" settings shown fault current backup why
+  local label="$1" source="$2" get="$3" set="$4" kind="${5:-object}" settings shown fault current backup why
   settings="$(molt_claude_config_dir)/settings.json"
   shown="$(molt_tilde "$settings")"
-  if ! fault="$(_claude_settings_fault "$label" "$source" "$get")"; then
+  if ! fault="$(_claude_settings_fault "$label" "$source" "$get" "$kind")"; then
     molt_error "claude: $shown $fault"
     return 1
   fi
   [[ -n "$fault" ]] || return 0
 
   if [[ -f "$settings" ]]; then
-    backup="${settings}.molt-backup.$(date +%Y%m%d%H%M%S)"
+    backup="$(_molt_backup_path "$settings")"
     if ! cp -p "$settings" "$backup"; then
       molt_error "claude: could not back up $shown, so its $label was not written"
       return 1
@@ -895,7 +935,7 @@ _claude_report_published_faults() {
 # $3 declares that are not in place in the config dir, and the home-launch hook
 # too when $4 is "yes". Returns non-zero when it reported any.
 _claude_report_config_faults() {
-  local log="$1" prefix="$2" user_repo="$3" guarded="$4" manifest statusline attribution ok=0
+  local log="$1" prefix="$2" user_repo="$3" guarded="$4" manifest statusline attribution allow directories ok=0
   manifest="$(_claude_ccstatusline_manifest "$user_repo")"
   if [[ -n "$manifest" ]]; then
     _claude_report_ccstatusline_fault "$log" "$prefix" "$manifest" || ok=1
@@ -909,6 +949,15 @@ _claude_report_config_faults() {
   attribution="$(_claude_attribution "$user_repo")"
   if [[ -n "$attribution" ]]; then
     _claude_report_settings_fault "$log" "$prefix" attribution "$attribution" "$_CLAUDE_ATTRIBUTION_GET" || ok=1
+  fi
+  allow="$(_claude_automode_allow "$user_repo")"
+  if [[ -n "$allow" ]]; then
+    _claude_report_settings_fault "$log" "$prefix" autoMode.allow "$allow" "$_CLAUDE_AUTOMODE_ALLOW_GET" list || ok=1
+  fi
+  directories="$(_claude_directories "$user_repo")"
+  if [[ -n "$directories" ]]; then
+    _claude_report_settings_fault "$log" "$prefix" permissions.additionalDirectories "$directories" \
+      "$_CLAUDE_DIRECTORIES_GET" entries || ok=1
   fi
   if [[ "$guarded" == "yes" ]]; then
     _claude_report_settings_fault "$log" "$prefix" "home-launch hook" "$(molt_claude_hook_entry)" "$MOLT_CLAUDE_HOOK_GET" || ok=1
@@ -1064,7 +1113,7 @@ claude_check() {
 }
 
 claude_install() {
-  local user_repo dir links manifest statusline attribution floored=true
+  local user_repo dir links manifest statusline attribution allow directories floored=true
   user_repo="$(molt_find_user_repo)" || return 1
 
   # First: the floor waits for nothing below that refuses. Nor does anything
@@ -1103,8 +1152,10 @@ claude_install() {
   manifest="$(_claude_ccstatusline_manifest "$user_repo")"
   statusline="$(_claude_statusline "$user_repo")"
   attribution="$(_claude_attribution "$user_repo")"
-  if [[ -z "$links" && -z "$manifest" && -z "$statusline" && -z "$attribution" && -z "$dir" ]] \
-      && molt_claude_floor_none >/dev/null; then
+  allow="$(_claude_automode_allow "$user_repo")"
+  directories="$(_claude_directories "$user_repo")"
+  if [[ -z "$links" && -z "$manifest" && -z "$statusline" && -z "$attribution" && -z "$allow" \
+      && -z "$directories" && -z "$dir" ]] && molt_claude_floor_none >/dev/null; then
     molt_warn "claude: nothing to manage -- $user_repo/config has no Claude Code config"
   fi
 
@@ -1118,6 +1169,13 @@ claude_install() {
   fi
   if [[ -n "$attribution" ]]; then
     _claude_settings_merge attribution "$attribution" "$_CLAUDE_ATTRIBUTION_GET" "$_CLAUDE_ATTRIBUTION_SET" || return 1
+  fi
+  if [[ -n "$allow" ]]; then
+    _claude_settings_merge autoMode.allow "$allow" "$_CLAUDE_AUTOMODE_ALLOW_GET" "$_CLAUDE_AUTOMODE_ALLOW_SET" list || return 1
+  fi
+  if [[ -n "$directories" ]]; then
+    _claude_settings_merge permissions.additionalDirectories "$directories" \
+      "$_CLAUDE_DIRECTORIES_GET" "$_CLAUDE_DIRECTORIES_SET" entries || return 1
   fi
   if [[ -n "$dir" ]]; then
     _claude_settings_merge "home-launch hook" "$(molt_claude_hook_entry)" "$MOLT_CLAUDE_HOOK_GET" "$MOLT_CLAUDE_HOOK_SET" || return 1

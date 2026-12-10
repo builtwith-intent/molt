@@ -1534,8 +1534,9 @@ molt_claude_managed_dir() {
   esac
 }
 
-# The managed floor (hv decisions 63 and 64): the Read denies that the user repo
-# declares in config/claude/floor.json, by its being there. Its bytes, as they
+# The managed floor (hv decisions 63 and 64): the denies that the user repo
+# declares in config/claude/floor.json, by its being there, eg Read denies for
+# secret files and git push denies for force pushes. Its bytes, as they
 # are, are a managed drop-in of Claude Code's, root-owned, so they hold for
 # every session on the sleeve, and no settings file an agent or a project can
 # write lifts them. A sleeve that runs the claude liberator takes it, and that

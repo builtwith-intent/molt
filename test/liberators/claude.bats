@@ -1,8 +1,9 @@
 #!/usr/bin/env bats
 # claude.bats — claude liberator (keybindings, rules, skills, ccstatusline layout, the
-# pinned ccstatusline, statusLine, attribution, the managed floor; and, on a sleeve
-# that declares MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its
-# publication and the home guard: ST0006)
+# pinned ccstatusline, statusLine, attribution, auto mode's rules, the additional
+# directories, the managed floor; and, on a sleeve that declares
+# MOLT_CLAUDE_CONFIG_DIR, the config dir, the one-time move, its publication and
+# the home guard: ST0006)
 
 load "../test_helper.bash"
 
@@ -276,6 +277,95 @@ JSON
     run claude_verify
     assert_failure
     assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has a different attribution"
+}
+
+# hv decision 96 (10 Dec 2026): the rules auto mode allows and the directories
+# every session may work in had been set by hand in a sleeve's settings.json
+# (issue I3343a98).
+# shellcheck disable=SC2016 # $defaults is Claude Code's, not the shell's
+AUTOMODE_ALLOW='["$defaults","Allow the action this test names"]'
+DIRECTORIES='["~/shared/scratch"]'
+
+# Puts the rules auto mode allows and the directories in the user repo.
+add_automode_and_directories() {
+    echo "$AUTOMODE_ALLOW" > "$TEST_USER_REPO/config/claude/automode-allow.json"
+    echo "$DIRECTORIES" > "$TEST_USER_REPO/config/claude/additional-directories.json"
+}
+
+@test "claude_install writes auto mode's rules and adds the directories, keeps every other key, the sleeve's own directory and the file as it was, and a second install writes nothing" {
+    setup_claude
+    add_automode_and_directories
+    cat > "$HOME/.claude/settings.json" <<'JSON'
+{
+  "permissions": { "allow": ["Bash(ls:*)"], "additionalDirectories": ["~/this-sleeve-only"] },
+  "autoMode": { "environment": ["The sleeve's own words"] },
+  "model": "opus"
+}
+JSON
+    local others sum written
+    others="$(jq -S 'del(.statusLine, .autoMode.allow, .permissions.additionalDirectories)' "$HOME/.claude/settings.json")"
+    sum="$(cksum < "$HOME/.claude/settings.json")"
+    run claude_install
+    assert_success
+    assert_output_contains "claude: autoMode.allow written into ~/.claude/settings.json"
+    assert_output_contains "claude: permissions.additionalDirectories written into ~/.claude/settings.json"
+    [ "$(jq -S 'del(.statusLine, .autoMode.allow, .permissions.additionalDirectories)' "$HOME/.claude/settings.json")" = "$others" ]
+    [ "$(jq -c .autoMode.allow "$HOME/.claude/settings.json")" = "$(jq -c . <<<"$AUTOMODE_ALLOW")" ]
+    [ "$(jq -c .permissions.additionalDirectories "$HOME/.claude/settings.json")" = '["~/this-sleeve-only","~/shared/scratch"]' ]
+    # Each write backs up the file it replaces, under a name no other backup
+    # holds, so the file as it was is still one of them.
+    run cksum "$HOME"/.claude/settings.json.molt-backup.*
+    assert_output_contains "$sum"
+    run claude_check
+    assert_success
+    written="$(cat "$HOME/.claude/settings.json")"
+    run claude_install
+    assert_success
+    refute_output_contains "written into"
+    [ "$(cat "$HOME/.claude/settings.json")" = "$written" ]
+}
+
+@test "claude_check and claude_verify name auto mode's rules when the settings lack them or hold others, and each directory the settings lack" {
+    setup_claude
+    add_automode_and_directories
+    echo "{\"statusLine\": $STATUSLINE, \"permissions\": {\"additionalDirectories\": [\"~/this-sleeve-only\"]}}" > "$HOME/.claude/settings.json"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude/settings.json has no autoMode.allow"
+    assert_output_contains "claude: ~/.claude/settings.json has no ~/shared/scratch in permissions.additionalDirectories"
+    run claude_verify
+    assert_failure
+    assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has no autoMode.allow"
+    assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has no ~/shared/scratch in permissions.additionalDirectories"
+    claude_install >/dev/null
+    jq '.autoMode.allow += ["A rule added by hand"]' "$HOME/.claude/settings.json" > "$BATS_TEST_TMPDIR/s.json"
+    mv "$BATS_TEST_TMPDIR/s.json" "$HOME/.claude/settings.json"
+    run claude_check
+    assert_failure
+    assert_output_contains "claude: ~/.claude/settings.json has a different autoMode.allow"
+    refute_output_contains "additionalDirectories"
+    run claude_verify
+    assert_failure
+    assert_output_contains "VERIFY FAIL: ~/.claude/settings.json has a different autoMode.allow"
+}
+
+# Writing would replace the link with a copy, as for the statusLine.
+@test "claude_install writes neither auto mode's rules nor a directory through a settings.json that is a symlink" {
+    setup_claude
+    rm "$TEST_USER_REPO/config/claude/statusline.json"
+    add_automode_and_directories
+    mkdir -p "$BATS_TEST_TMPDIR/dotfiles"
+    echo '{"model": "opus"}' > "$BATS_TEST_TMPDIR/dotfiles/settings.json"
+    ln -s "$BATS_TEST_TMPDIR/dotfiles/settings.json" "$HOME/.claude/settings.json"
+    run claude_install
+    assert_failure
+    assert_output_contains "settings.json is a symlink to $BATS_TEST_TMPDIR/dotfiles/settings.json"
+    rm "$TEST_USER_REPO/config/claude/automode-allow.json"
+    run claude_install
+    assert_failure
+    assert_output_contains "settings.json is a symlink to $BATS_TEST_TMPDIR/dotfiles/settings.json"
+    [ -L "$HOME/.claude/settings.json" ]
+    [ "$(cat "$BATS_TEST_TMPDIR/dotfiles/settings.json")" = '{"model": "opus"}' ]
 }
 
 @test "claude_check and claude_verify flag a broken ccstatusline link" {

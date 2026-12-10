@@ -289,37 +289,44 @@ Claude Code configuration. [Sleeve Agents](sleeve-agents.md) describes how the l
 
 - `Molt-{user}/config/claude/attribution.json` is written into the `attribution` key of the same `settings.json`, the same way: it sets the trailer Claude Code adds to commits and pull requests, and `sessionUrl`. No other key is touched. `includeCoAuthoredBy` is not written: the `attribution` object supersedes it.
 
+### Claude auto mode and directories [agnostic]
+
+- `Molt-{user}/config/claude/automode-allow.json`, a JSON list of strings, is written whole into the `autoMode.allow` key of the same `settings.json`: the rules that auto mode allows. `autoMode.environment` and every other key are not touched. Put `"$defaults"` in the list to keep Claude Code's own rules.
+- `Molt-{user}/config/claude/additional-directories.json`, a JSON list of directories, goes into `permissions.additionalDirectories` of the same `settings.json`: the directories that every session on the sleeve can work in. The liberator adds each directory that is missing, and keeps every entry that the sleeve has of its own, so a sleeve can keep a directory that the user repo must not name. Molt never removes an entry.
+
 ### Claude managed floor [agnostic]
 
-- `Molt-{user}/config/claude/floor.json` lists the `Read()` denies that bind every Claude Code session on the sleeve. The liberator copies it, unchanged, to `managed-settings.d/molt-floor.json` in Claude Code's managed-settings dir, through sudo, so `molt resleeve` can stop for a password there. A config repo with no `floor.json` has no floor. [Sleeve Agents](sleeve-agents.md#managed-floor) describes it.
+- `Molt-{user}/config/claude/floor.json` lists the denies that bind every Claude Code session on the sleeve, eg `Read()` denies for secret files and `Bash(git push --force*)`. The liberator copies it, unchanged, to `managed-settings.d/molt-floor.json` in Claude Code's managed-settings dir, through sudo, so `molt resleeve` can stop for a password there. A config repo with no `floor.json` has no floor. [Sleeve Agents](sleeve-agents.md#managed-floor) describes it.
 
 ---
 
 ## Config Summary
 
-| Source (Molt-{user}/config/)  | Target                                            | How      |
-| ----------------------------- | ------------------------------------------------- | -------- |
-| zsh/zshrc                     | ~/.zshrc                                          | linked   |
-| zsh/zshenv                    | ~/.zshenv                                         | linked   |
-| zsh/zprofile                  | ~/.zprofile                                       | linked   |
-| git/gitconfig                 | ~/.gitconfig                                      | linked   |
-| git/gitignore_global          | ~/.gitignore_global                               | linked   |
-| git/gitconfig\_<name>         | ~/.gitconfig\_<name>                              | linked   |
-| tmux/tmux.conf                | ~/.tmux.conf                                      | linked   |
-| doom/                         | ~/.config/doom                                    | linked   |
-| alacritty/alacritty.toml.tmpl | ~/.config/alacritty/alacritty.toml                | rendered |
-| starship/starship.toml.tmpl   | ~/.config/starship.toml                           | rendered |
-| gtk/gtk.css                   | ~/.config/gtk-3.0/gtk.css and gtk-4.0/            | linked   |
-| ssh/config.tmpl               | ~/.ssh/config                                     | rendered |
-| claude/keybindings.json       | <config dir>/keybindings.json                     | linked   |
-| claude/CLAUDE.md              | <config dir>/CLAUDE.md                            | linked   |
-| claude/AGENTS.md              | <config dir>/AGENTS.md                            | linked   |
-| claude/house-rules.md         | <config dir>/house-rules.md                       | linked   |
-| claude/skills/<name>/         | <config dir>/skills/<name>, except an `in-` name  | linked   |
-| claude/statusline.json        | <config dir>/settings.json, its `statusLine` key  | written  |
-| claude/attribution.json       | <config dir>/settings.json, its `attribution` key | written  |
-| claude/floor.json             | <managed dir>/managed-settings.d/molt-floor.json  | copied   |
-| ccstatusline/settings.json    | ~/.config/ccstatusline/settings.json              | linked   |
-| ccstatusline/package.json     | ~/.local/share/molt/ccstatusline/package.json     | copied   |
+| Source (Molt-{user}/config/)       | Target                                                                           | How      |
+| ---------------------------------- | -------------------------------------------------------------------------------- | -------- |
+| zsh/zshrc                          | ~/.zshrc                                                                         | linked   |
+| zsh/zshenv                         | ~/.zshenv                                                                        | linked   |
+| zsh/zprofile                       | ~/.zprofile                                                                      | linked   |
+| git/gitconfig                      | ~/.gitconfig                                                                     | linked   |
+| git/gitignore_global               | ~/.gitignore_global                                                              | linked   |
+| git/gitconfig\_<name>              | ~/.gitconfig\_<name>                                                             | linked   |
+| tmux/tmux.conf                     | ~/.tmux.conf                                                                     | linked   |
+| doom/                              | ~/.config/doom                                                                   | linked   |
+| alacritty/alacritty.toml.tmpl      | ~/.config/alacritty/alacritty.toml                                               | rendered |
+| starship/starship.toml.tmpl        | ~/.config/starship.toml                                                          | rendered |
+| gtk/gtk.css                        | ~/.config/gtk-3.0/gtk.css and gtk-4.0/                                           | linked   |
+| ssh/config.tmpl                    | ~/.ssh/config                                                                    | rendered |
+| claude/keybindings.json            | <config dir>/keybindings.json                                                    | linked   |
+| claude/CLAUDE.md                   | <config dir>/CLAUDE.md                                                           | linked   |
+| claude/AGENTS.md                   | <config dir>/AGENTS.md                                                           | linked   |
+| claude/house-rules.md              | <config dir>/house-rules.md                                                      | linked   |
+| claude/skills/<name>/              | <config dir>/skills/<name>, except an `in-` name                                 | linked   |
+| claude/statusline.json             | <config dir>/settings.json, its `statusLine` key                                 | written  |
+| claude/attribution.json            | <config dir>/settings.json, its `attribution` key                                | written  |
+| claude/automode-allow.json         | <config dir>/settings.json, its `autoMode.allow` key                             | written  |
+| claude/additional-directories.json | <config dir>/settings.json, an entry each in `permissions.additionalDirectories` | added    |
+| claude/floor.json                  | <managed dir>/managed-settings.d/molt-floor.json                                 | copied   |
+| ccstatusline/settings.json         | ~/.config/ccstatusline/settings.json                                             | linked   |
+| ccstatusline/package.json          | ~/.local/share/molt/ccstatusline/package.json                                    | copied   |
 
 Instance-specific config lives in `Molt-{user}/instances/{hostname}/`.
