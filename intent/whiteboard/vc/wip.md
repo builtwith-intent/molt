@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Issues I3343a98 and I7a3acc2 (hv decisions 96 and 99): molt-cc's one booked run (C312CY, bin/devbin test all), vc reads and lands the Molt and Molt-matts branches, Molt 1.5.6 is cut on hv's word, then brew upgrade and molt resleeve on rhadamanth. After that nothing local is left to remove: molt writes autoMode.allow whole and keeps the client path as the sleeve's own entry. (edited)
+- Molt 1.5.6, on hv's word to cut: issues I3343a98 and I7a3acc2 landed at Molt main 8810c529 and Molt-matts main 2ec35de (hv decisions 96 and 99). Then push Molt-matts, brew upgrade and molt resleeve on rhadamanth; gyges and kovacs upgrade through the Desk. (edited)
 
 ## Holds
 

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I7a3acc2dda5a4a3c",
   "origin": "01M915BYY5DRCD28Y8GH2JFDN6",
-  "realised": true,
   "slug": "remove-the-old-floor-s-removal-step-from-molt-wh",
   "title": "Remove the old floor's removal step from Molt when one more release has gone out (ST29c4320/9281, A5)",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-04",
+  "closed": "2026-12-10",
   "reporter": "Matthew Sinclair",
-  "body": "WP ST29c4320/9281 moved the managed floor to Molt-matts' config/claude/floor.json. The claude liberator still removes the drop-in that an older molt wrote (managed-settings.d/molt-sysadm.json and its sidecar). The step is molt_claude_floor_retired and molt_claude_floor_retired_here in lib/molt.sh, the removal at the end of _claude_floor in liberators/claude.sh, the older-floor fault text in lib/molt.sh, and their bats tests. Step A5 in cc's plan (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md) says: 'The removal step stays until the three sleeves say ✓ in place and one more release has gone out.' rhadamanth, gyges and kovacs read the floor as in place on 4 Dec 2026 (AC-9281239d.7): gyges and kovacs on Molt 1.5.4, rhadamanth on 1.5.5. When one more Molt release has gone out, remove the step, its tests and its doctor text, in a later release. Size XS. Opened at 9281's close, as the plan says."
+  "body": "WP ST29c4320/9281 moved the managed floor to Molt-matts' config/claude/floor.json. The claude liberator still removes the drop-in that an older molt wrote (managed-settings.d/molt-sysadm.json and its sidecar). The step is molt_claude_floor_retired and molt_claude_floor_retired_here in lib/molt.sh, the removal at the end of _claude_floor in liberators/claude.sh, the older-floor fault text in lib/molt.sh, and their bats tests. Step A5 in cc's plan (~/Devel/scratch/molt-cc/20261203-floor-a/PLAN.md) says: 'The removal step stays until the three sleeves say ✓ in place and one more release has gone out.' rhadamanth, gyges and kovacs read the floor as in place on 4 Dec 2026 (AC-9281239d.7): gyges and kovacs on Molt 1.5.4, rhadamanth on 1.5.5. When one more Molt release has gone out, remove the step, its tests and its doctor text, in a later release. Size XS. Opened at 9281's close, as the plan says.\n\nResolution: Landed at Molt main 8810c529 (17216eab), in the same run as issue I3343a98, on hv's word (hv decision 99). The claude liberator no longer removes managed-settings.d/molt-sysadm.json, and molt doctor no longer names it. molt_root_file_remove went too, because the removal was its only caller. AC-9281239d.2 is withdrawn, AT-9281239d.4 is n/a, and AT-9281239d.1 to .3, .5 and .6 are re-cited. It ships in Molt 1.5.6."
 }

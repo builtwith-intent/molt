@@ -3,6 +3,8 @@
   "text": "Molt removes molt-sysadm.json and its sidecar only after molt-floor.json reads the same as floor.json, in the same run, and only when the sidecar is Molt's. A refused sudo leaves what is there.",
   "kind": "test",
   "state": {
-    "is": "computed"
+    "is": "withdrawn",
+    "reason": "Issue I7a3acc2 removed the step that this criterion specified, on hv's word of 10 Dec 2026 (hv decision 99). Molt 1.5.4 and 1.5.5 carried the step, and rhadamanth, gyges and kovacs read the new floor in place on 4 Dec 2026 (AT-9281239d.7). Molt main 8810c529.",
+    "by": "hv"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "id": "01M9FA2N5WRSH1AN495B6F72P6",
+  "ts": "2026-12-10T06:26:01.020Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 77,
+    "text": "Molt 1.5.6, on hv's word to cut: issues I3343a98 and I7a3acc2 landed at Molt main 8810c529 and Molt-matts main 2ec35de (hv decisions 96 and 99). Then push Molt-matts, brew upgrade and molt resleeve on rhadamanth; gyges and kovacs upgrade through the Desk."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M9FA1SC0803PRV9N411Z7A3Y",
+  "ts": "2026-12-10T06:25:32.544Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.withdraw",
+  "subject": {
+    "type": "ac",
+    "id": "ST29c4320f3199baf3/AC-9281239d.2"
+  },
+  "payload": {
+    "reason": "Issue I7a3acc2 removed the step that this criterion specified, on hv's word of 10 Dec 2026 (hv decision 99). Molt 1.5.4 and 1.5.5 carried the step, and rhadamanth, gyges and kovacs read the new floor in place on 4 Dec 2026 (AT-9281239d.7). Molt main 8810c529."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "AT-9281239d.5",
   "kind": "test",
-  "file": "test/liberators/claude.bats:1688",
+  "file": "test/liberators/claude.bats:1731",
   "covers": [
     "AC-9281239d.3"
   ],
