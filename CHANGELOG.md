@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The `intent` liberator installs and checks Intent from its new tap, `builtwith-intent/intent` (`brew install builtwith-intent/intent/intent`). Intent moved its home to `github.com/builtwith-intent/intent` (Intent hv decision 211). On a sleeve whose Intent comes from `matthewsinclair/intent`, move Intent's tap after `brew upgrade molt` to 1.5.7, and before the next `molt resleeve` or `molt upgrade`. If the intent liberator's install runs before the tap move, it taps `builtwith-intent/intent` beside the old tap. A full `molt upgrade` runs that install too, because it ends with a resleeve (hv decision 101, issue Ie66f55e).
+
 ## [1.5.6] - 2026-12-10
 
 ### Added

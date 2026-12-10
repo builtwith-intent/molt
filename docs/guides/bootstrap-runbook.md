@@ -254,7 +254,7 @@ ssh-keygen -t ed25519 -C "you@example.com"
 
 Intent project management integration.
 
-The `intent` liberator installs Intent from Homebrew (`brew install matthewsinclair/intent/intent`). It checks which Intent PATH runs and which install the pre-commit gate points at, and runs `intent bootstrap` when the gate has no install.
+The `intent` liberator installs Intent from Homebrew (`brew install builtwith-intent/intent/intent`). It checks which Intent PATH runs and which install the pre-commit gate points at, and runs `intent bootstrap` when the gate has no install. On a sleeve with Intent from `matthewsinclair/intent`, move Intent's tap after `brew upgrade molt` to 1.5.7, before the next `molt resleeve` or `molt upgrade`.
 
 ### Install Claude skills [agnostic]
 

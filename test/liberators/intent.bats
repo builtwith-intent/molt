@@ -65,7 +65,7 @@ EOF
     load_liberator intent
     run intent_install
     assert_success
-    grep -qx "brew install matthewsinclair/intent/intent" "$FAKE_LOG"
+    grep -qx "brew install builtwith-intent/intent/intent" "$FAKE_LOG"
     grep -qx "intent bootstrap" "$FAKE_LOG"
 }
 
