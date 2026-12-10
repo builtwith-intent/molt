@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
-heartbeat_at: 2026-12-10 06:50Z
+heartbeat_at: 2026-12-10 07:48Z
 status: active
-focus: "10 Dec 06:50Z by date -u: Molt 1.5.6 is released (tag v1.5.6 at 526ad722) and runs on rhadamanth, with autoMode.allow written from Molt-matts 2ec35de. Molt is quiesced (hold 20). The Desk arranges gyges and kovacs (1.5.6, then floor 962b6c3 with sudo)."
+focus: "10 Dec 07:48Z by date -u: Molt 1.5.7 is released (tag v1.5.7 at b98d782c): the intent liberator installs Intent from builtwith-intent/intent. Molt is quiesced (hold 20). The Desk runs one round on each of gyges, rhadamanth and kovacs: brew upgrade molt, then Intent's tap move, then molt resleeve."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- Molt 1.5.7, on hv's word (hv decision 101): molt-cc builds issue Ie66f55e (the intent liberator's new tap, builtwith-intent/intent) with one light run of intent.bats. vc reads, lands, and cuts 1.5.7 in a heavy slot. Then the Desk runs one round on each of gyges, rhadamanth and kovacs: brew upgrade molt, then Intent's tap move, then molt resleeve.
+_(none)_
 
 ## Holds
 
-- Molt is quiesced on hv's word (hv decision 92), except issue Ie66f55e and the Molt 1.5.7 cut that ships it (hv decision 101). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
+- Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. The exceptions, Molt 1.5.6 and 1.5.7 (hv decisions 96, 99, 100 and 101), are released. (edited)
 
 ## Watch-outs
 
