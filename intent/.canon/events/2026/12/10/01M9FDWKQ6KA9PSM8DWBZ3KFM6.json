@@ -1,0 +1,16 @@
+{
+  "id": "01M9FDWKQ6KA9PSM8DWBZ3KFM6",
+  "ts": "2026-12-10T07:32:37.222Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 20,
+    "text": "Molt is quiesced on hv's word (hv decision 92), except issue Ie66f55e and the Molt 1.5.7 cut that ships it (hv decision 101). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it."
+  }
+}

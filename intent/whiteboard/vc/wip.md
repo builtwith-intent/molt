@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- Molt 1.5.7, on hv's word (hv decision 101): molt-cc builds issue Ie66f55e (the intent liberator's new tap, builtwith-intent/intent) with one light run of intent.bats. vc reads, lands, and cuts 1.5.7 in a heavy slot. Then the Desk runs one round on each of gyges, rhadamanth and kovacs: brew upgrade molt, then Intent's tap move, then molt resleeve.
 
 ## Holds
 
-- Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. The one exception, Molt 1.5.6 (hv decisions 96, 99 and 100), is released and on rhadamanth. (edited)
+- Molt is quiesced on hv's word (hv decision 92), except issue Ie66f55e and the Molt 1.5.7 cut that ships it (hv decision 101). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
 
 ## Watch-outs
 

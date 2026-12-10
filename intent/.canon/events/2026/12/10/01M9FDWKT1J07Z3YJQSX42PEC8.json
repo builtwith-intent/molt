@@ -1,0 +1,15 @@
+{
+  "id": "01M9FDWKT1J07Z3YJQSX42PEC8",
+  "ts": "2026-12-10T07:32:37.313Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Molt 1.5.7, on hv's word (hv decision 101): molt-cc builds issue Ie66f55e (the intent liberator's new tap, builtwith-intent/intent) with one light run of intent.bats. vc reads, lands, and cuts 1.5.7 in a heavy slot. Then the Desk runs one round on each of gyges, rhadamanth and kovacs: brew upgrade molt, then Intent's tap move, then molt resleeve."
+  }
+}

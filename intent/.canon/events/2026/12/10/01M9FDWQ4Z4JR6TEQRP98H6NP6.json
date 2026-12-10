@@ -1,0 +1,17 @@
+{
+  "id": "01M9FDWQ4Z4JR6TEQRP98H6NP6",
+  "ts": "2026-12-10T07:32:40.735Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "BUILD issue Ie66f55e (hv decision 101): move the intent liberator to Intent's new tap, builtwith-intent/intent. The issue holds the spec: four files, the order rule, and the proof. Work in a worktree under ~/Devel/scratch/molt-cc/ from main 23536f05 or later. Remove the cc/I3343a98 worktrees first (your todo 21). Book one light slot for bin/devbin test suite intent.bats at your tip, then send READY with the head and the run. vc cuts 1.5.7 after the landing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

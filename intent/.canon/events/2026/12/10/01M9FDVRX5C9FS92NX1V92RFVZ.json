@@ -1,0 +1,15 @@
+{
+  "id": "01M9FDVRX5C9FS92NX1V92RFVZ",
+  "ts": "2026-12-10T07:32:09.765Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 10 Dec 2026, in gladstone-desk's window, read by 07:28:33Z by the Desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read the relay between its date -u reads of 07:28:45Z and 07:32:09Z. hv's words: 'Yes'. They answer the Desk's question: 'Should molt-vc switch Molt's Intent formula to the new tap and cut 1.5.7?' Why: Intent's GitHub home moved to github.com/builtwith-intent/intent, with the tap github.com/builtwith-intent/homebrew-intent (Intent hv decision 211). Molt's intent liberator names the old tap, matthewsinclair/intent. The word covers the change in Molt and the 1.5.7 cut. It does not cover Molt-flynn. Do not untap matthewsinclair/intent on rhadamanth: intent-vc moves rhadamanth later. After the cut, the Desk arranges one round on each of gyges, rhadamanth and kovacs, in that order, with hv's sudo: Molt 1.5.7, Intent's tap move, and the floor resleeve."
+  }
+}
