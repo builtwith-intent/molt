@@ -1,0 +1,16 @@
+{
+  "id": "01M9FBF5Z3VPRG67WZ0QDPP0KF",
+  "ts": "2026-12-10T06:50:20.003Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 20,
+    "text": "Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. The one exception, Molt 1.5.6 (hv decisions 96, 99 and 100), is released and on rhadamanth."
+  }
+}

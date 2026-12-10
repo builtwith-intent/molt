@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
-heartbeat_at: 2026-12-10 06:37Z
+heartbeat_at: 2026-12-10 06:50Z
 status: active
-focus: "10 Dec 06:37Z by date -u: vc cuts Molt 1.5.6 on hv's word (hv decision 100). No commits in Molt's checkout from the slot ask until vc names the tag. Then vc pushes Molt-matts main, brew-upgrades molt and runs molt resleeve on rhadamanth."
+focus: "10 Dec 06:50Z by date -u: Molt 1.5.6 is released (tag v1.5.6 at 526ad722) and runs on rhadamanth, with autoMode.allow written from Molt-matts 2ec35de. Molt is quiesced (hold 20). The Desk arranges gyges and kovacs (1.5.6, then floor 962b6c3 with sudo)."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- Molt 1.5.6, on hv's word to cut: issues I3343a98 and I7a3acc2 landed at Molt main 8810c529 and Molt-matts main 2ec35de (hv decisions 96 and 99). Then push Molt-matts, brew upgrade and molt resleeve on rhadamanth; gyges and kovacs upgrade through the Desk. (edited)
+_(none)_
 
 ## Holds
 
-- Molt is quiesced on hv's word (hv decision 92), except issue I3343a98 and the Molt 1.5.6 cut that ships it (hv decision 96). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
+- Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. The one exception, Molt 1.5.6 (hv decisions 96, 99 and 100), is released and on rhadamanth. (edited)
 
 ## Watch-outs
 
