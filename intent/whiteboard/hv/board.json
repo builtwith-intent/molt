@@ -1048,6 +1048,14 @@
       "text": "hv, 11 Dec 2026, in gladstone-desk's question dialog, read by 08:49:13Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 08:49:58Z by date -u. The question and the option's wording are the Desk's. Question: 'The move notice for Molt and devbin still has to reach 4 teams with no live seat: [four names, kept in the Desk's owed list]. Molt's and devbin's move threads stay open until it does. How do we close this?' hv chose 'Close now, Desk delivers (Recommended)': 'Treat the notice as done for the threads. molt-vc and devbin-vc close package E and their move threads today. The Desk keeps the 4 rows in its owed list and sends each team the notice when it next starts. Costs nothing now. The redirect keeps old links working.' For Molt: vc closes package E (78f4da75) and ST4a973ea today. A push of the close still needs hv's direct word (decision 98).",
       "state": "live",
       "recorded_at": "2026-12-11T08:50:45.608Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 112,
+      "text": "hv, 11 Dec 2026, in molt-vc's question dialog, read by molt-vc before its date -u read of 08:54:00Z. The option's wording is vc's. hv chose 'Push now (Recommended)': vc pushes Molt's main, with 696965e0 (vc's to-do) and 5b296cc3 (the close of ST4a973ea on hv decision 111), to upstream (builtwith-intent/molt) and to local, with no force, after a clean client-name scan. If the permission check refuses again, hv types the push command.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:54:07.038Z"
     }
   ],
   "sent": [],
