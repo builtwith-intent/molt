@@ -1,0 +1,15 @@
+{
+  "id": "01M9JMK7KZW2N9SH183123JWBF",
+  "ts": "2026-12-11T13:27:33.247Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the next boot: main holds unpushed record commits, from 7718f06c (hv decision 114's record) on. Push them to upstream and local with Molt's next push on hv's word, after a clean scan."
+  }
+}

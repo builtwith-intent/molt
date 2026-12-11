@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 7a36464e-275b-4e27-b9fc-4eb09232ad8e
-heartbeat_at: 2026-12-11 12:39Z
+heartbeat_at: 2026-12-11 13:27Z
 status: active
-focus: "11 Dec 10:23Z by date -u: fold 56 for hv's move. Molt and devbin moved to builtwith-intent (ST4a973ea closed), and Molt 1.5.8 runs on every sleeve. Molt is quiesced (hold 20)."
+focus: "11 Dec 13:27Z by date -u: Molt is done for the day (hv's word to the Desk, 13:26Z). Molt main is pushed to 804c242d. Molt holds (hold 20). Cold start: pickup, read the Desk's newest note, wait for the Desk's bounce and hv's word."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- At the next boot: main holds unpushed record commits, from 7718f06c (hv decision 114's record) on. Push them to upstream and local with Molt's next push on hv's word, after a clean scan.
 
 ## Holds
 
