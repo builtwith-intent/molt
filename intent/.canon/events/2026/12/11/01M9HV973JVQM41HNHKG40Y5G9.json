@@ -1,0 +1,15 @@
+{
+  "id": "01M9HV973JVQM41HNHKG40Y5G9",
+  "ts": "2026-12-11T06:05:10.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 11 Dec 2026, in molt-vc's question dialog, on ST4a973ea, read by molt-vc before its date -u read of 06:05:10Z. The options' wording is vc's. (1) 'Push now (Recommended)': vc pushes main, with the thread record 4393bade and d34d8dcb, to Molt's upstream (builtwith-intent/molt) and to local, with no force. (2) 'dc fixes it now (Recommended)': dc corrects line 39 of Molt-matts' kovacs sysadm contract (instances/kovacs/agents/sysadm.md), which lists kovacs's taps under the old names, and any other Molt-matts line that names an old home. vc reads it, scans it and pushes it to Molt-matts with no force. Then the Desk asks kovacs-sysadm to re-render its agent homes. molt-vc found after the answer that kovacs keeps its own Molt-matts clone, so the re-render is git pull --ff-only in that clone, then molt upgrade --no-pull agents."
+  }
+}
