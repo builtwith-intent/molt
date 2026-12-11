@@ -1,0 +1,15 @@
+{
+  "id": "01M9JK489N13X7SE996ACDDFHN",
+  "ts": "2026-12-11T13:01:53.845Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 11 Dec 2026, in gladstone-desk's question dialog, read by 13:00:42Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 13:01:46Z by date -u. The question and the option's wording are the Desk's. Question: 'Molt main and devbin main each hold 5 fold and records commits that are not pushed (Molt's scan was clean at 12:59Z; devbin's 5c7e2ca39 touches intent/wip.md, so each project's rule needs your word). Push them?' hv chose 'Push both now (Recommended)': 'molt-vc and devbin-vc each push main to local and upstream after a clean scan, no force. Records only, no release. Size XS each.' vc pushed Molt main 413f3ff4..804c242d to upstream (builtwith-intent/molt) and to local, with no force, after a clean scan of that range at 12:59:15Z by date -u. This record is not in that push."
+  }
+}
