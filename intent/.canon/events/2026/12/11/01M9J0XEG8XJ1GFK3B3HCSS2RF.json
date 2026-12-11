@@ -1,0 +1,15 @@
+{
+  "id": "01M9J0XEG8XJ1GFK3B3HCSS2RF",
+  "ts": "2026-12-11T07:43:36.456Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4a973ea package E (78f4da75) closes when the Desk says that the last team has the move notice (its owed-move-notice list). Then: run intent ac satisfy with the Desk's word as evidence for AC-78f4da75.1; add an as-built note to E's body that names the notice file (~/Devel/scratch/molt-vc/20261211-move-notice.md), the Desk's sends, and the move-step fix (dc-78f4 at 8fea4faa, merge 29c52bb5, hv decision 110, pushed by hv's command; the v1.5.8 release notes set to the fixed entry before 07:42:58Z by date -u); run intent wp done; commit by path; push on hv's word."
+  }
+}
