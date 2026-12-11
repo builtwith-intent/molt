@@ -17,13 +17,18 @@ molt-vc, with hv's gh login, which is an admin of the builtwith-intent org. Size
 
 ## Steps
 
-1. Check that nothing runs against Molt's repositories: no cut, no CI run and no push in flight.
+1. Check that nothing runs against Molt's repositories: no cut, no CI run and no push in flight. Read the tap again: no `depends_on` line names a tap, and the tap holds no cask (`design.md` §4).
 2. Transfer the source repository: `gh api -X POST repos/matthewsinclair/molt/transfer -f new_owner=builtwith-intent`.
 3. Transfer the tap repository: `gh api -X POST repos/matthewsinclair/homebrew-molt/transfer -f new_owner=builtwith-intent`.
-4. In `~/Devel/prj/Molt`, point `upstream` at `git@github.com-matthewsinclair:builtwith-intent/molt.git`, then run `git fetch upstream`. The `local` remote stays as it is.
-5. Check at the old names: the web URL, the git URL (`git ls-remote`) and the raw bootstrap URL each reach the new home. Check that Actions are on for the new repository.
+4. Read the new repositories' settings and rulesets: public, default branch `main`, Actions on, and no ruleset, because the old ones had none.
+5. In `~/Devel/prj/Molt`, point `upstream` at `git@github.com-matthewsinclair:builtwith-intent/molt.git`, then run `git fetch upstream`. The `local` remote stays as it is.
+6. Check at the old names: the web URL, the git URL (`git ls-remote`) and the raw bootstrap URL each reach the new home.
 
 If a step or a check fails, stop the window and tell hv.
+
+## The old addresses
+
+Nobody makes a repository, a fork or a tap at `matthewsinclair/molt` or `matthewsinclair/homebrew-molt` after the transfer, because that ends GitHub's redirect.
 
 ## Before the transfer
 

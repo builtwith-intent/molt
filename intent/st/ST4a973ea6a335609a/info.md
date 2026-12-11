@@ -44,10 +44,11 @@ hv expected config changes only. One constant in Molt's code changes too. `MOLT_
 - hv's review of this thread and of devbin's thread.
 - hv's word for the cut-over window: the transfers, the pushes, devbin's formula and Molt's 1.5.8 cut.
 - hv's word, through the Desk, for each sysadm pass on gyges, kovacs and the Pis.
+- hv's word for the change to Molt-flynn's `AGENTS.md` (package F).
 
 ## Where the detail is
 
-`design.md` holds the survey and the plan: the names before and after, each surface that changes and each that stays, how a sleeve moves, the order of work, the decision for hv, the sizes and the risks.
+`design.md` holds the survey and the plan: the names before and after, each surface that changes and each that stays, how a sleeve moves, the order of work, the decisions for hv, the sizes, the risks, and a check for each fault of Intent's move. It is the one plan for both moves, and devbin's thread points to it.
 
 ## Work Packages
 

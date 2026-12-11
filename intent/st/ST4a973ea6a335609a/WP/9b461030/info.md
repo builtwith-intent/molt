@@ -13,11 +13,11 @@ rhadamanth, gyges and kovacs install Molt and devbin from the builtwith-intent t
 
 ## Who and size
 
-molt-vc on rhadamanth, in the window. gyges-sysadm on gyges and kovacs-sysadm on kovacs, and rhadamanth-sysadm on farcaster and pihole, each on hv's word through the Desk. Size XS per sleeve. One pass on each sleeve covers both taps (devbin's package dd31c5d4).
+molt-vc on rhadamanth, in the window. On hv's word through the Desk: one gyges-sysadm round on gyges and one kovacs-sysadm round on kovacs, each for both moves, and rhadamanth-sysadm on farcaster and pihole. Size XS per sleeve. One pass on each sleeve covers both taps (devbin's package dd31c5d4).
 
 ## How a sleeve moves
 
-`design.md` §3, in short:
+`design.md` §3 says why, and §5 gives the exact lines for each host, so that nobody types a tap name. In short:
 
 1. Read the fetch URL of each old tap, and set an ssh one to the https URL of the old name.
 2. `brew update`, which moves both taps.
@@ -26,7 +26,7 @@ molt-vc on rhadamanth, in the window. gyges-sysadm on gyges and kovacs-sysadm on
 5. `brew upgrade molt`, to 1.5.8.
 6. The checks: `brew info molt` and `brew info devbin` name the new taps, `molt --version` reads 1.5.8 from brew, `devbin --version` runs, and `molt doctor` passes.
 
-Between steps 2 and 5, nobody on that sleeve runs `molt upgrade` or `molt maintain`.
+Between steps 2 and 5, nobody on that sleeve runs `molt upgrade`, `molt maintain` or `molt resleeve`.
 
 The Pis have no brew. Each one pulls Molt from the new remote and runs `molt upgrade --no-pull` (hv decision 50).
 
@@ -36,7 +36,7 @@ The Pis have no brew. Each one pulls Molt from the new remote and runs `molt upg
 
 ## Order
 
-rhadamanth first, in the window. Then gyges and kovacs, then the Pis. kovacs work does not run beside a heavy run on rhadamanth, because kovacs runs on rhadamanth.
+rhadamanth first, in the window. molt-vc tells devbin-vc when rhadamanth is done, because the pass moves devbin's tap too. Then gyges and kovacs, then the Pis. kovacs work does not run beside a heavy run on rhadamanth, because kovacs runs on rhadamanth.
 
 ## Waits for
 

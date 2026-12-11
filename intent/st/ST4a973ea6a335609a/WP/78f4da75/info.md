@@ -13,11 +13,13 @@ Each team whose project names Molt's or devbin's old home gets one notice throug
 
 ## Who and size
 
-molt-vc, through the Desk, for both moves. Size XS.
+molt-vc, through the Desk, for both moves. devbin sends no notice of its own. Size XS.
 
 ## The notice
 
-It names the new homes. It says that GitHub's redirect keeps the old links working, so no team must act at once. It lists the files of each team that name an old home. molt-vc sends that list to the Desk, and the list stays outside this repo. It gives intent-vc the new URLs for the projects page that hv asked Intent to add to builtwithintent.dev. Molt's seats change none of these files.
+It names the new homes. It says that GitHub's redirect keeps the old links working, so no team must act at once. It gives each team the files of its own that name an old home. `design.md` §6 lists the teams, written at the start so that no team is missed. molt-vc sends the file list to the Desk, and the list stays outside this repo. The Desk sends the notice once.
+
+intent-vc gets the new URLs for the sites and for the projects page that hv asked Intent to add to builtwithintent.dev. Molt's seats change no other team's files.
 
 ## When
 
