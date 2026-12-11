@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.8] - unreleased
+
+### Changed
+
+- Molt's home on GitHub moved from the matthewsinclair account to the builtwith-intent org (hv decision 104, ST4a973ea). The source repository is `github.com/builtwith-intent/molt`. The tap is `builtwith-intent/molt`, and the install command is `brew install builtwith-intent/molt/molt`. `molt upgrade` asks brew about `builtwith-intent/molt/molt`, and each cut publishes the formula to `github.com/builtwith-intent/homebrew-molt`. The bootstrap script is at `https://raw.githubusercontent.com/builtwith-intent/molt/main/bin/bootstrap.sh`, and it clones `builtwith-intent/molt` by default (`MOLT_REPO`). GitHub sends the old web and git URLs to the new home. A user repo does not move. Homebrew keeps no alias for the old tap name, so Molt 1.5.7 cannot upgrade itself after the tap moves. To move a sleeve, do these steps in this order:
+  1. Read the tap's fetch URL: `git -C "$(brew --repository matthewsinclair/molt)" remote get-url origin`. Homebrew moves a tap only over https. If the URL uses ssh, run `git -C "$(brew --repository matthewsinclair/molt)" remote set-url origin https://github.com/matthewsinclair/homebrew-molt.git`.
+  2. Run `brew update`. It moves the tap to `builtwith-intent/molt`.
+  3. Run `brew tap`. Make sure that it lists `builtwith-intent/molt`, and that it does not list `matthewsinclair/molt`. If it lists the old name, run `brew update` again.
+  4. Run `brew trust builtwith-intent/molt`. Do not trust the new name before step 2.
+  5. Run `brew upgrade molt`, with the short name. It installs Molt 1.5.8.
+  6. Make sure that `brew info molt` names the new tap. Make sure that `molt --version` reads 1.5.8 from brew, and that `molt doctor` passes.
+
+  Between steps 2 and 5, do not run `molt upgrade`, `molt maintain` or `molt resleeve`. After step 2, do not give a brew command the old full name, `matthewsinclair/molt/molt`, because that can tap the old name again. If `brew update` prints "Refusing automatic redirect", move the tap by hand. Untap the old name, then tap and trust the new one. A dev checkout's remote that names the old home still works through GitHub's redirect. Set it to `https://github.com/builtwith-intent/molt.git`.
+
 ## [1.5.7] - 2026-12-10
 
 ### Changed

@@ -18,7 +18,7 @@ This guide walks you through setting up MOLT on a new machine.
 ## Install molt
 
 ```bash
-brew install matthewsinclair/molt/molt
+brew install builtwith-intent/molt/molt
 ```
 
 The formula installs Molt into its keg and links `molt` into Homebrew's `bin`, so the `molt` on your PATH is it. `molt --version` names the install, as `molt <version> (brew, <commit>)`. It needs two things more before it can resleeve: `MOLT_PRJ_DIR` and your config repo, the next two steps.
@@ -88,7 +88,7 @@ molt upgrade zsh,git      # only these liberators' upgrade hooks: no pull, and n
 molt upgrade --no-resleeve # upgrade without resleeve
 ```
 
-From brew, `molt upgrade` runs `brew update`, asks `brew outdated` whether the formula has a new release, and runs `brew upgrade matthewsinclair/molt/molt` when it has, then carries on in the new install. A failed update or upgrade is named in the verdict. `--dry-run` skips `brew update` and says so. `brew upgrade matthewsinclair/molt/molt` on its own does the same for Molt alone.
+From brew, `molt upgrade` runs `brew update`, asks `brew outdated` whether the formula has a new release, and runs `brew upgrade builtwith-intent/molt/molt` when it has, then carries on in the new install. A failed update or upgrade is named in the verdict. `--dry-run` skips `brew update` and says so. `brew upgrade builtwith-intent/molt/molt` on its own does the same for Molt alone.
 
 A full `molt upgrade` without `--no-pull`, and `molt upgrade --self`, refuse to run when your config repo has uncommitted changes. On a dev tree they check the framework repo in the same way. A change that an enabled liberator's tool saved gets only a warning, and so does an untracked file. A targeted upgrade, eg `molt upgrade zsh,git`, checks no repo.
 
@@ -153,7 +153,7 @@ The checkout is the bleeding edge. The opt install is a published copy of it, wh
 ### The dev checkout
 
 ```bash
-git clone https://github.com/matthewsinclair/molt "$MOLT_PRJ_DIR/Molt"
+git clone https://github.com/builtwith-intent/molt "$MOLT_PRJ_DIR/Molt"
 export PATH="$HOME/.local/bin:$PATH"
 cd "$MOLT_PRJ_DIR/Molt"
 bin/devbin use dev
@@ -191,12 +191,12 @@ For a completely fresh machine where nothing is set up yet, the bootstrap script
 
 ```bash
 MOLT_PRJ_DIR=$HOME/Projects \
-  bash <(curl -fsSL https://raw.githubusercontent.com/matthewsinclair/molt/main/bin/bootstrap.sh)
+  bash <(curl -fsSL https://raw.githubusercontent.com/builtwith-intent/molt/main/bin/bootstrap.sh)
 ```
 
 It clones the framework into `$MOLT_PRJ_DIR/Molt` and your config repo into `$MOLT_CFG_DIR/Molt-$(whoami)`, links `molt` into `~/.local/bin`, shows a dry-run, and asks at the terminal before applying.
 
-It clones the framework from `MOLT_REPO` (default `matthewsinclair/molt`) and your config repo from `$MOLT_USER_GH/molt-$(whoami)`, where `MOLT_USER_GH` defaults to your login name. Set `MOLT_USER_GH` when your GitHub handle differs from it. In a dev tree, `molt upgrade` pulls the checkout, and refuses when either repo has uncommitted changes to tracked files.
+It clones the framework from `MOLT_REPO` (default `builtwith-intent/molt`) and your config repo from `$MOLT_USER_GH/molt-$(whoami)`, where `MOLT_USER_GH` defaults to your login name. Set `MOLT_USER_GH` when your GitHub handle differs from it. In a dev tree, `molt upgrade` pulls the checkout, and refuses when either repo has uncommitted changes to tracked files.
 
 ## Next steps
 

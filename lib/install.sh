@@ -20,7 +20,7 @@
 MOLT_TOOL_FACTS=".devbin-tool"
 
 # The formula, by its tap-qualified name, that the brew tree is the keg of.
-MOLT_BREW_FORMULA="matthewsinclair/molt/molt"
+MOLT_BREW_FORMULA="builtwith-intent/molt/molt"
 
 # Each value of the key $2 in the facts file of the tree $1, one per line, in
 # the file's order, read from its `key: value` lines. A line that starts with a

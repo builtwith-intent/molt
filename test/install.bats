@@ -151,12 +151,12 @@ setup() {
     [[ "$output" == "molt $(cat "$DEV/VERSION") (brew, unknown)" ]]
     run "$KEG/bin/molt" doctor
     assert_output_contains "Checking tree... ✓ brew; note: "
-    assert_output_contains "is an old manifest, from before the dev/opt/brew contract; brew upgrade matthewsinclair/molt/molt writes a current one"
+    assert_output_contains "is an old manifest, from before the dev/opt/brew contract; brew upgrade builtwith-intent/molt/molt writes a current one"
     rm "$KEG/.molt-install"
     run "$KEG/bin/molt" --version
     assert_output_contains "(brew, unknown)"
     run "$KEG/bin/molt" doctor
-    assert_output_contains "is Homebrew's keg with no manifest; brew upgrade matthewsinclair/molt/molt writes one"
+    assert_output_contains "is Homebrew's keg with no manifest; brew upgrade builtwith-intent/molt/molt writes one"
 }
 
 # --- The facts file, .devbin-tool (issue I15c45c6) ---
@@ -236,7 +236,7 @@ setup() {
     [[ "$output" == "molt $(cat "$DEV/VERSION") (brew, unknown)" ]]
     run "$KEG/bin/molt" doctor
     assert_output_contains "Checking tree... ✓ brew; note: "
-    assert_output_contains ".devbin-tool is missing, so the keg's manifest is not named; brew upgrade matthewsinclair/molt/molt writes it"
+    assert_output_contains ".devbin-tool is missing, so the keg's manifest is not named; brew upgrade builtwith-intent/molt/molt writes it"
 }
 
 # doctor needs envsubst on every sleeve, and bats only where molt runs from a
@@ -565,7 +565,7 @@ FAKE
     install_brew_keg 0.3.0
     run "$KEG/bin/molt" upgrade --self
     assert_success
-    assert_output_contains "matthewsinclair/molt/molt is current"
+    assert_output_contains "builtwith-intent/molt/molt is current"
     run grep -c "brew upgrade" "$BATS_TEST_TMPDIR/brew.log"
     [[ "$output" == 0 ]]
 }
@@ -579,11 +579,11 @@ FAKE
     dev_tree_with_one_liberator new
     FAKE_BREW_OUTDATED=outdated FAKE_BREW_NEW_KEG=0.4.0 run "$KEG/bin/molt" upgrade --no-resleeve
     assert_success
-    grep -qx "brew upgrade matthewsinclair/molt/molt" "$BATS_TEST_TMPDIR/brew.log"
+    grep -qx "brew upgrade builtwith-intent/molt/molt" "$BATS_TEST_TMPDIR/brew.log"
     assert_output_contains "Framework updated (0.3.0 -> 0.4.0); restarting on the new code"
     assert_output_contains "zzz on new"
     refute_output_contains "zzz on old"
-    [[ "$(grep -v -- --prefix "$BATS_TEST_TMPDIR/brew.log" | head -n 2)" == "brew update"$'\n'"brew outdated --quiet matthewsinclair/molt/molt" ]]
+    [[ "$(grep -v -- --prefix "$BATS_TEST_TMPDIR/brew.log" | head -n 2)" == "brew update"$'\n'"brew outdated --quiet builtwith-intent/molt/molt" ]]
     run grep -c "auto-update on" "$BATS_TEST_TMPDIR/brew.log"
     [[ "$output" == 0 ]]
 }
@@ -621,8 +621,8 @@ FAKE
     install_brew_keg 0.3.0
     FAKE_BREW_OUTDATED=outdated FAKE_BREW_UPGRADE_STATUS=1 run "$KEG/bin/molt" upgrade --no-resleeve
     assert_failure
-    assert_output_contains "brew upgrade matthewsinclair/molt/molt failed"
-    assert_output_contains "Upgrade incomplete: the pull failed for the brew upgrade of matthewsinclair/molt/molt"
+    assert_output_contains "brew upgrade builtwith-intent/molt/molt failed"
+    assert_output_contains "Upgrade incomplete: the pull failed for the brew upgrade of builtwith-intent/molt/molt"
     assert_output_contains "zzz on old"
 }
 
@@ -633,7 +633,7 @@ FAKE
     install_brew_keg 0.3.0
     FAKE_BREW_OUTDATED=broken run "$KEG/bin/molt" upgrade --no-resleeve
     assert_failure
-    assert_output_contains "brew outdated could not say whether matthewsinclair/molt/molt is current (exit 1)"
+    assert_output_contains "brew outdated could not say whether builtwith-intent/molt/molt is current (exit 1)"
     assert_output_contains "Error: something broke"
     run grep -c "brew upgrade" "$BATS_TEST_TMPDIR/brew.log"
     [[ "$output" == 0 ]]
@@ -646,7 +646,7 @@ FAKE
     FAKE_BREW_OUTDATED=outdated run "$KEG/bin/molt" upgrade --self --dry-run
     assert_success
     assert_output_contains "Dry run: skipping brew update"
-    assert_output_contains "WOULD BREW UPGRADE matthewsinclair/molt/molt"
+    assert_output_contains "WOULD BREW UPGRADE builtwith-intent/molt/molt"
     run grep -c "auto-update on\\|brew update\\|brew upgrade" "$BATS_TEST_TMPDIR/brew.log"
     [[ "$output" == 0 ]]
 }

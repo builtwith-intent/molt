@@ -14,7 +14,7 @@ MOLT_PRJ_DIR="${MOLT_PRJ_DIR:-}"
 # because this script runs before the framework is cloned and cannot source it.
 MOLT_CFG_DIR="${MOLT_CFG_DIR:-${MOLT_PRJ_DIR:+$(dirname "$MOLT_PRJ_DIR")/cfg}}"
 # GitHub owner/repo of the framework. Override to bootstrap from your own fork.
-MOLT_REPO="${MOLT_REPO:-matthewsinclair/molt}"
+MOLT_REPO="${MOLT_REPO:-builtwith-intent/molt}"
 # Where the closing question is asked. Not stdin: piped from curl, stdin is the
 # rest of this script (issue 0050).
 MOLT_BOOTSTRAP_TTY="${MOLT_BOOTSTRAP_TTY:-/dev/tty}"

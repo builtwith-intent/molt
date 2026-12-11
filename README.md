@@ -1,4 +1,4 @@
-[![Molt Tests](https://github.com/matthewsinclair/molt/actions/workflows/tests.yml/badge.svg)](https://github.com/matthewsinclair/molt/actions/workflows/tests.yml)
+[![Molt Tests](https://github.com/builtwith-intent/molt/actions/workflows/tests.yml/badge.svg)](https://github.com/builtwith-intent/molt/actions/workflows/tests.yml)
 
 # MOLT: My Opinionated Local Terminal
 
@@ -38,7 +38,7 @@ To create a personal repo, run `molt new-user <you>`. [Creating a New User Confi
 With [Homebrew](https://brew.sh), on macOS or Linux:
 
 ```bash
-brew install matthewsinclair/molt/molt
+brew install builtwith-intent/molt/molt
 ```
 
 [Getting Started](docs/guides/getting-started.md) describes the steps after the install. To work on Molt itself, use a dev checkout, as its [maintainer section](docs/guides/getting-started.md#for-the-maintainer-of-a-dev-checkout) describes.

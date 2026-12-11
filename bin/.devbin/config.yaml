@@ -73,7 +73,7 @@ install:
 # yes. The formula needs no block: source mode, packaging/homebrew/molt.rb and
 # homebrew-molt over ssh are its defaults.
 release:
-  repo: matthewsinclair/molt
+  repo: builtwith-intent/molt
   remotes:
     - local
     - upstream
