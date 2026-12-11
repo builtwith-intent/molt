@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJYXTV8AFS6GWP0BGBPDHN",
+  "ts": "2026-12-11T12:58:59.291Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "seq": 2,
+    "text": "hv, 7 Dec 2026, first-hand in intent-vc's window (Intent hv directive 4), read by 18:55Z, relayed estate-wide by gladstone-desk at 18:56:26Z by its date -u; molt-vc read it by 18:57Z by date -u. hv's words: 'it is _critical_ that Claudes use this index for all source code forms.' The index is Intent's tree-sitter source index. The Desk's reading, for every Claude: (1) load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact; (2) search source code with the index first: kind def with the name for a definition, context with the name for its definition and callers, outline with a file for its symbols; (3) use grep only where the index says that it is not complete, or for text that is not source. The Desk's caveat, stamped '19:00Z' in its message, read by molt-vc by 18:59Z by date -u (the Desk's stamp is later than this read, so it was not read from a clock): a 0-hit index answer for a shell name is not proof that the name is absent. prodinfra-gc found a def search that read complete: true with 0 hits for a name that a script with no extension defines. The Desk ruled with the pen (decision 113) on 11 Dec, in its message sent at 12:56:17Z by its date -u, that this caveat stays, in new words. The ruling is the Desk's, not hv's, and hv may reverse it. Its words: 'Until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file, grep each shell, zsh or extensionless-script name, whatever the flag reads, because an answer can read complete: true with 0 hits for a name that such a script defines.' Part of the reason is molt-cc's fold 56 measure: on Intent 3.7.1 the index reports parse-error ranges in 16 Molt shell files. The Desk ends the caveat when intent-vc reports the index fixed. The index serves text searches across threads, issues, docs and source."
+  }
+}

@@ -854,10 +854,10 @@
       "node": "hv",
       "kind": "directive",
       "seq": 2,
-      "text": "hv, 7 Dec 2026, first-hand in intent-vc's window (Intent hv directive 4), read by 18:55Z, relayed estate-wide by gladstone-desk at 18:56:26Z by its date -u; molt-vc read it by 18:57Z by date -u. hv's words: 'it is _critical_ that Claudes use this index for all source code forms.' The index is Intent's tree-sitter source index. The Desk's reading, for every Claude: (1) load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact; (2) search source code with the index first: kind def with the name for a definition, context with the name for its definition and callers, outline with a file for its symbols; (3) use grep only where the index says that it is not complete, or for text that is not source. The Desk's caveat, stamped '19:00Z' in its message, read by molt-vc by 18:59Z by date -u (the Desk's stamp is later than this read, so it was not read from a clock): a 0-hit index answer for a shell name is not proof that the name is absent. prodinfra-gc found a def search that read complete: true with 0 hits for a name that a script with no extension defines. So until Intent indexes shell (Intent ST4ef9a52, in scope on hv's word read by 18:58:42Z), grep is the tool for any shell, zsh or extensionless-script name, whatever the complete flag reads. In Molt, intent_index_status reads 'shell: no-grammar' on 7 Dec. The index serves text searches across threads, issues, docs and source.",
+      "text": "hv, 7 Dec 2026, first-hand in intent-vc's window (Intent hv directive 4), read by 18:55Z, relayed estate-wide by gladstone-desk at 18:56:26Z by its date -u; molt-vc read it by 18:57Z by date -u. hv's words: 'it is _critical_ that Claudes use this index for all source code forms.' The index is Intent's tree-sitter source index. The Desk's reading, for every Claude: (1) load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact; (2) search source code with the index first: kind def with the name for a definition, context with the name for its definition and callers, outline with a file for its symbols; (3) use grep only where the index says that it is not complete, or for text that is not source. The Desk's caveat, stamped '19:00Z' in its message, read by molt-vc by 18:59Z by date -u (the Desk's stamp is later than this read, so it was not read from a clock): a 0-hit index answer for a shell name is not proof that the name is absent. prodinfra-gc found a def search that read complete: true with 0 hits for a name that a script with no extension defines. The Desk ruled with the pen (decision 113) on 11 Dec, in its message sent at 12:56:17Z by its date -u, that this caveat stays, in new words. The ruling is the Desk's, not hv's, and hv may reverse it. Its words: 'Until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file, grep each shell, zsh or extensionless-script name, whatever the flag reads, because an answer can read complete: true with 0 hits for a name that such a script defines.' Part of the reason is molt-cc's fold 56 measure: on Intent 3.7.1 the index reports parse-error ranges in 16 Molt shell files. The Desk ends the caveat when intent-vc reports the index fixed. The index serves text searches across threads, issues, docs and source.",
       "state": "live",
       "recorded_at": "2026-12-07T18:57:28.703Z",
-      "edited_at": "2026-12-07T19:00:05.569Z"
+      "edited_at": "2026-12-11T12:58:59.291Z"
     },
     {
       "node": "hv",
@@ -923,9 +923,10 @@
       "node": "hv",
       "kind": "directive",
       "seq": 4,
-      "text": "hv, 9 Dec 2026, in gladstone-desk's window, read 17:45:45Z by gladstone-desk's date -u, relayed verbatim (decision 54); molt-vc read it on 10 Dec by 05:28Z by date -u. It adds to directive 2. hv's words: 'Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.' The Desk's reading: search source code with the index first. Write down each miss, stale or wrong hit, or slow answer: the query, what you expected and what came back. Tell your vc, and each vc sends its list to the Desk at the next fold. Each index fault goes in as an Intent issue for 3.7.1, in general form, with no client names. Grep shell names until Intent 3.7.1 ships (hv's 'a', 9 Dec 18:16:11Z, Intent decision 204).",
+      "text": "hv, 9 Dec 2026, in gladstone-desk's window, read 17:45:45Z by gladstone-desk's date -u, relayed verbatim (decision 54); molt-vc read it on 10 Dec by 05:28Z by date -u. It adds to directive 2. hv's words: 'Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.' The Desk's reading: search source code with the index first. Write down each miss, stale or wrong hit, or slow answer: the query, what you expected and what came back. Tell your vc, and each vc sends its list to the Desk at the next fold. Each index fault goes in as an Intent issue for 3.7.1, in general form, with no client names. Grep shell names until Intent 3.7.1 ships (hv's 'a', 9 Dec 18:16:11Z, Intent decision 204). Intent 3.7.1 shipped, but its index still reports parse errors in Molt's shell files, so the Desk's pen ruling of 11 Dec, in directive 2, keeps the grep rule.",
       "state": "live",
-      "recorded_at": "2026-12-10T05:45:44.536Z"
+      "recorded_at": "2026-12-10T05:45:44.536Z",
+      "edited_at": "2026-12-11T12:58:59.509Z"
     },
     {
       "node": "hv",
@@ -1064,6 +1065,14 @@
       "text": "hv, 11 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk in its bounce after fold 56 (decision 54). The bounce dates hv's words to the Desk's read of 12:39:21Z by its date -u; molt-vc read the relay by 12:42Z by date -u. hv's words: 'You Are The Desk(TM). And You Have The Pen(TM).' Here (TM) stands for the trade mark sign that hv typed. The rest is vc's wording. gladstone-desk holds the Desk (decision 53) and now the pen too: it may rule where hv has not ruled. The pen never reaches what hv keeps: scope, release policy and ratification. hv has ruled on pushes (decision 98), so each Molt push still needs hv's direct word, typed in a Molt seat's window or relayed verbatim by the Desk. This answers decision 53's 'Who holds the pen was not said.'",
       "state": "live",
       "recorded_at": "2026-12-11T12:42:38.836Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 5,
+      "text": "hv, 11 Dec 2026, in gladstone-desk's window, read by 12:56:50Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 12:58Z by date -u. hv's words: 'Can you reiterate to all Claudes that we are not doing multiple stupid bitty releases. We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release so that we don't spend all of the time doing releases and none of the time doing actual work. I expect that all of the projects doing releases here now should get everything that they can that is outstanding into the _next_ release, not into 16 tiny releases that take 45 weeks to get done.' The Desk's asks of each vc: bundle every outstanding item that is ready or close to ready into the next release, and do not cut for one small item when more is near. Tell the Desk in one line when this changes a release in motion. Put any change to a release that hv has ruled on back to hv as a question with options. For Molt (vc's wording): Molt cuts when a change that the sleeves need lands (decision 85), and that cut takes every outstanding item that is ready or close to ready.",
+      "state": "live",
+      "recorded_at": "2026-12-11T12:58:59.061Z"
     }
   ],
   "sent": [],

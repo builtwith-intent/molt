@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJYXKNCW0W9152G3HVDVRJ",
+  "ts": "2026-12-11T12:58:59.061Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "text": "hv, 11 Dec 2026, in gladstone-desk's window, read by 12:56:50Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 12:58Z by date -u. hv's words: 'Can you reiterate to all Claudes that we are not doing multiple stupid bitty releases. We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release so that we don't spend all of the time doing releases and none of the time doing actual work. I expect that all of the projects doing releases here now should get everything that they can that is outstanding into the _next_ release, not into 16 tiny releases that take 45 weeks to get done.' The Desk's asks of each vc: bundle every outstanding item that is ready or close to ready into the next release, and do not cut for one small item when more is near. Tell the Desk in one line when this changes a release in motion. Put any change to a release that hv has ruled on back to hv as a question with options. For Molt (vc's wording): Molt cuts when a change that the sleeves need lands (decision 85), and that cut takes every outstanding item that is ready or close to ready."
+  }
+}

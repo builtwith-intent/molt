@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJYY1NX6NGXS0VXD5RN4CN",
+  "ts": "2026-12-11T12:58:59.509Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "seq": 4,
+    "text": "hv, 9 Dec 2026, in gladstone-desk's window, read 17:45:45Z by gladstone-desk's date -u, relayed verbatim (decision 54); molt-vc read it on 10 Dec by 05:28Z by date -u. It adds to directive 2. hv's words: 'Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.' The Desk's reading: search source code with the index first. Write down each miss, stale or wrong hit, or slow answer: the query, what you expected and what came back. Tell your vc, and each vc sends its list to the Desk at the next fold. Each index fault goes in as an Intent issue for 3.7.1, in general form, with no client names. Grep shell names until Intent 3.7.1 ships (hv's 'a', 9 Dec 18:16:11Z, Intent decision 204). Intent 3.7.1 shipped, but its index still reports parse errors in Molt's shell files, so the Desk's pen ruling of 11 Dec, in directive 2, keeps the grep rule."
+  }
+}
