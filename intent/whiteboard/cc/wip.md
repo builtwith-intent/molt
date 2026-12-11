@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: e58ee31b-8a3d-4cf1-9e46-3aa5410e3c7d
-heartbeat_at: 2026-12-10 09:28Z
-status: paused
-focus: "10 Dec 09:28Z by date -u: fold and session end on vc's close order. Molt 1.5.7 is released. cc has no DOING, no TODO, no claims and no worktree."
+session_id: d48d2591-f291-40cd-80e6-fe626714f03c
+heartbeat_at: 2026-12-11 10:22Z
+status: active
+focus: "11 Dec 10:22Z by date -u: fold 56 on hv's word (hv leaves). cc holds under hv decision 103 and vc hold 20: no work, claims or worktree. Cold start: pickup, read vc's board and the Desk's newest note, send vc a plan, wait for vc's word. cc's items are vc's todo 79: the Intent tap trust waits hv's word (no sizing until vc says); vc sends the index note to the Desk."
 claims: []
 ---
 
