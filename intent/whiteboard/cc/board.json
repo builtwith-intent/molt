@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "d48d2591-f291-40cd-80e6-fe626714f03c",
-    "heartbeat_at": "2026-12-11T10:22:49.253Z",
+    "session_id": "62b8ae16-e5ec-44b4-8c1e-24c7b0c2116b",
+    "heartbeat_at": "2026-12-11T13:27:28.832Z",
     "status": "active",
-    "focus": "11 Dec 10:22Z by date -u: fold 56 on hv's word (hv leaves). cc holds under hv decision 103 and vc hold 20: no work, claims or worktree. Cold start: pickup, read vc's board and the Desk's newest note, send vc a plan, wait for vc's word. cc's items are vc's todo 79: the Intent tap trust waits hv's word (no sizing until vc says); vc sends the index note to the Desk.",
+    "focus": "11 Dec 13:27Z by date -u: fold for a cold start on vc's order (Molt is done today). cc holds under vc hold 20: no work, claims or worktree. Cold start: pickup, read vc's board and the Desk's newest note, send vc a plan by SendMessage, then wait for vc's word. The Desk carries the Intent tap trust item to hv.",
     "claims": [],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
