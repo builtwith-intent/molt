@@ -1032,6 +1032,14 @@
       "text": "hv, 11 Dec 2026, in molt-vc's question dialog, read by molt-vc before its date -u read of 06:16:19Z. The options' wording is vc's. hv chose 'Push now (Recommended)': vc pushes Molt's main, with 063595e8 (decision 108's record), 89cbf755 (intent upgrade to 3.7.1) and 83ac9a5e (intent claude upgrade --apply), to upstream (builtwith-intent/molt) and to local, with no force, after a clean client-name scan. It covers this decision's own record too.",
       "state": "live",
       "recorded_at": "2026-12-11T06:16:20.000Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 110,
+      "text": "hv, 11 Dec 2026, in molt-vc's question dialog, read by molt-vc before its date -u read of 07:27:33Z. The option's wording is vc's. On ST4a973ea, after two findings that the Desk sent at 07:12Z and 07:15Z by its messages (AE's devvm rehearsal, and devbin-vc's trust gap): in Molt 1.5.8's CHANGELOG move steps, a brew update that cannot reach GitHub's API moves no tap, and a trust given before the move blocks the move until it is undone. dc fixes the entry in a branch. hv chose 'Push and update the page (Recommended)': when vc has landed the fix, vc scans and pushes Molt's main to upstream and local, with no force. Then vc sets the notes of the v1.5.8 release page on GitHub to the fixed entry, because they carry the same steps. The tag and the formula do not change.",
+      "state": "live",
+      "recorded_at": "2026-12-11T07:28:38.930Z"
     }
   ],
   "sent": [],
