@@ -1,0 +1,15 @@
+{
+  "id": "01M9HVXMS0PR799K2B145J0VVZ",
+  "ts": "2026-12-11T06:16:20.000Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 11 Dec 2026, in molt-vc's question dialog, read by molt-vc before its date -u read of 06:16:19Z. The options' wording is vc's. hv chose 'Push now (Recommended)': vc pushes Molt's main, with 063595e8 (decision 108's record), 89cbf755 (intent upgrade to 3.7.1) and 83ac9a5e (intent claude upgrade --apply), to upstream (builtwith-intent/molt) and to local, with no force, after a clean client-name scan. It covers this decision's own record too."
+  }
+}
