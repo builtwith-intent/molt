@@ -1,9 +1,9 @@
 ---
 st_id: ST4a973ea
 title: Move Molt's GitHub home to the builtwith-intent org
-status: WIP
+status: Completed
 created: 2026-12-11
-completed:
+completed: 2026-12-11
 ---
 
 # ST4a973ea: Move Molt's GitHub home to the builtwith-intent org

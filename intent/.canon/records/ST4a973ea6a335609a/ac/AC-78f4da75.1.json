@@ -3,6 +3,7 @@
   "text": "The Desk sends one notice that names the four new homes and gives each team its own files that name an old home.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv decision 111: the Desk sent the notice to five teams by 06:07:16Z, and sends it to the other four at their start"
   }
 }

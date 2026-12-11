@@ -2,7 +2,7 @@
 wp_id: WP-78f4
 title: E: Other teams hear of the move
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-78f4: E: Other teams hear of the move
@@ -24,6 +24,12 @@ intent-vc gets the new URLs for the sites and for the projects page that hv aske
 ## When
 
 After package B's transfer and devbin's, so that the new homes exist.
+
+## As built
+
+molt-vc wrote the notice, `~/Devel/scratch/molt-vc/20261211-move-notice.md`, from the morning list of the files that name an old home, which stays outside this repo. The notice has a common part for every team and a section with each team's own files. The Desk sent it to two teams at 05:52:05Z and to three more at its bounce at 06:07:16Z, by its date -u, on 2026-12-11. Four teams have no live seat. hv ruled (hv decision 111) that the notice counts as done for the threads. The Desk keeps those four teams in its owed list and sends each one the notice at its next start.
+
+The Desk then sent two findings, from AE's devvm rehearsal and from devbin-vc. The move steps in Molt 1.5.8's CHANGELOG entry missed two cases: a `brew update` that cannot reach GitHub's API moves no tap, and a trust given before the move blocks the move. dc fixed the entry on branch dc-78f4 (8fea4faa). molt-vc landed it as merge 29c52bb5 on hv decision 110, and hv pushed main. molt-vc set the notes of the v1.5.8 release page to the fixed entry. Step 4 of the notice's common part now gives the same order for both taps.
 
 ## Acceptance
 

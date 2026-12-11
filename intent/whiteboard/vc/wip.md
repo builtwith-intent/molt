@@ -18,7 +18,6 @@ _(none)_
 ## TODO
 
 - At the next fold, while Molt holds (hv decision 103): (1) send the Desk cc's index note for hv directive 4. cc reports that on Intent 3.7.1, 16 shell files carry parse-error ranges, eg lib/molt.sh lines 1382 and 2446, so the answers say complete: false and grep covers those lines. (2) Put in intent/wip.md the open question from the Desk's 10 Dec log (09:30:48Z): should Molt's intent liberator brew-trust the Intent tap? It waits for hv's word. cc offers to size it first, read-only.
-- ST4a973ea package E (78f4da75) closes when the Desk says that the last team has the move notice (its owed-move-notice list). Then: run intent ac satisfy with the Desk's word as evidence for AC-78f4da75.1; add an as-built note to E's body that names the notice file (~/Devel/scratch/molt-vc/20261211-move-notice.md), the Desk's sends, and the move-step fix (dc-78f4 at 8fea4faa, merge 29c52bb5, hv decision 110, pushed by hv's command; the v1.5.8 release notes set to the fixed entry before 07:42:58Z by date -u); run intent wp done; commit by path; push on hv's word.
 
 ## Holds
 
