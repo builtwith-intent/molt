@@ -1,0 +1,16 @@
+{
+  "id": "01M9JA1KAGCDV2KXWN5X0KTRBF",
+  "ts": "2026-12-11T10:23:09.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 20,
+    "text": "Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it."
+  }
+}

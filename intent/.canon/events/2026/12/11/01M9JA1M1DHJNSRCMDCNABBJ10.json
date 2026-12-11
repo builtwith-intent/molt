@@ -1,0 +1,15 @@
+{
+  "id": "01M9JA1M1DHJNSRCMDCNABBJ10",
+  "ts": "2026-12-11T10:23:10.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the bounce: push fold 56's commits to upstream and local on hv's word, after a clean scan (main is ahead of upstream). Then hold until hv gives Molt work."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "483a81f7-923a-498b-8195-cce79cc4313d",
-    "heartbeat_at": "2026-12-11T07:13:30.131Z",
+    "heartbeat_at": "2026-12-11T10:23:08.756Z",
     "status": "active",
-    "focus": "10 Dec 09:29Z by date -u: Molt closed on hv's word, relayed by the Desk (read by 09:27:08Z). Molt 1.5.7 runs on gyges, kovacs and rhadamanth, and every doctor passes. Molt is quiesced (hold 20). Open: issues I0cd7694 and Ib390f16, and Molt-flynn's AGENTS.md line that names Intent's old tap.",
+    "focus": "11 Dec 10:23Z by date -u: fold 56 for hv's move. Molt and devbin moved to builtwith-intent (ST4a973ea closed), and Molt 1.5.8 runs on every sleeve. Molt is quiesced (hold 20).",
     "claims": [],
     "recorded_at": "2026-09-21T15:40:50.518Z",
     "authored_at": "2026-09-15T13:58Z",
@@ -1955,10 +1955,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 20,
-      "text": "Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. The exceptions, Molt 1.5.6 and 1.5.7 (hv decisions 96, 99, 100 and 101), are released.",
+      "text": "Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it.",
       "state": "live",
       "recorded_at": "2026-12-08T04:34:59.809Z",
-      "edited_at": "2026-12-10T07:48:27.419Z"
+      "edited_at": "2026-12-11T10:23:09.648Z"
     },
     {
       "node": "vc",
@@ -1993,7 +1993,8 @@
       "kind": "todo",
       "seq": 79,
       "text": "At the next fold, while Molt holds (hv decision 103): (1) send the Desk cc's index note for hv directive 4. cc reports that on Intent 3.7.1, 16 shell files carry parse-error ranges, eg lib/molt.sh lines 1382 and 2446, so the answers say complete: false and grep covers those lines. (2) Put in intent/wip.md the open question from the Desk's 10 Dec log (09:30:48Z): should Molt's intent liberator brew-trust the Intent tap? It waits for hv's word. cc offers to size it first, read-only.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T10:23:10.240Z",
       "recorded_at": "2026-12-11T04:25:17.426Z"
     },
     {
@@ -2004,6 +2005,14 @@
       "state": "archived",
       "archived_at": "2026-12-11T08:51:28.926Z",
       "recorded_at": "2026-12-11T07:43:36.456Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 81,
+      "text": "At the bounce: push fold 56's commits to upstream and local on hv's word, after a clean scan (main is ahead of upstream). Then hold until hv gives Molt work.",
+      "state": "live",
+      "recorded_at": "2026-12-11T10:23:10.381Z"
     }
   ],
   "sent": [
