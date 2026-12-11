@@ -1,0 +1,10 @@
+{
+  "id": "78f4da75",
+  "origin": "01M9HP3ZAKGRQXMEMMVZ1SNRM9",
+  "title": "E: Other teams hear of the move",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "Each team whose project names Molt's or devbin's old home gets one notice through the Desk, with the files that name it.",
+  "body": "## Who and size\n\nmolt-vc, through the Desk, for both moves. Size XS.\n\n## The notice\n\nIt names the new homes. It says that GitHub's redirect keeps the old links working, so no team must act at once. It lists the files of each team that name an old home. molt-vc sends that list to the Desk, and the list stays outside this repo. It gives intent-vc the new URLs for the projects page that hv asked Intent to add to builtwithintent.dev. Molt's seats change none of these files.\n\n## When\n\nAfter package B's transfer and devbin's, so that the new homes exist.\n",
+  "preamble": ""
+}

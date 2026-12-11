@@ -1,0 +1,10 @@
+{
+  "id": "6963c955",
+  "origin": "01M9HP3Z8105VGQH42WPTKPJ83",
+  "title": "A: Molt's tree names the builtwith-intent home",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "Every live surface in Molt's tree names the builtwith-intent home: the repository URL, the tap, the formula, the CI badge and the bootstrap URL. The release config publishes to the new home, and `molt upgrade` asks brew about `builtwith-intent/molt/molt`.",
+  "body": "## Who and size\n\ndc, as one bank, in a worktree under `~/Devel/scratch/molt-dc/` (hv directive 3). Size S.\n\n## What\n\n`design.md` §4 lists each file and each change, and each file that stays. In short:\n\n- Code and build: `MOLT_BREW_FORMULA` in `lib/install.sh`, the `MOLT_REPO` default in `bin/bootstrap.sh`, `release.repo` in `bin/.devbin/config.yaml`, and the formula template `packaging/homebrew/molt.rb`.\n- Docs: `README.md` (the CI badge and the install command), `docs/guides/getting-started.md` and `intent/llm/ARCHITECTURE.md`.\n- Tests: the expected strings in `test/install.bats` that name the old formula.\n- `CHANGELOG.md`: a 1.5.8 entry, with its heading left unreleased. It says that Molt moved, and gives a user the steps of `design.md` §3.\n\nBefore the bank goes to vc, grep the whole tree again for `matthewsinclair/molt` and `homebrew-molt`, and read every hit. Each hit that stays must be in the list of what stays in `design.md` §4.\n\n## Proof\n\nThe bank's own test file by name, `test/install.bats`, through `bin/devbin`, under bash 5, on a light slot from the Desk. No other run: the gates of the 1.5.8 cut run the whole suite under both bashes (package D).\n\n## Timing\n\ndc banks it now, unlanded, while hv reviews the thread. vc lands it in the cut-over window, after package B's transfer and before package D's cut. It must not land on a pushed main before the transfer, because a build that names the new formula cannot upgrade while the new tap does not exist.\n",
+  "preamble": ""
+}

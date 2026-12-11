@@ -1,0 +1,10 @@
+{
+  "id": "9b461030",
+  "origin": "01M9HP3Z9AEBS6673C5PESM9MH",
+  "title": "C: Each sleeve moves to the new taps and the new remote",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "rhadamanth, gyges and kovacs install Molt and devbin from the builtwith-intent taps and run Molt 1.5.8. Each Molt clone's GitHub remote names the new home, on the Pis too.",
+  "body": "## Who and size\n\nmolt-vc on rhadamanth, in the window. gyges-sysadm on gyges and kovacs-sysadm on kovacs, and rhadamanth-sysadm on farcaster and pihole, each on hv's word through the Desk. Size XS per sleeve. One pass on each sleeve covers both taps (devbin's package dd31c5d4).\n\n## How a sleeve moves\n\n`design.md` §3, in short:\n\n1. Read the fetch URL of each old tap, and set an ssh one to the https URL of the old name.\n2. `brew update`, which moves both taps.\n3. `brew tap` lists both new names and neither old one.\n4. `brew trust builtwith-intent/molt builtwith-intent/devbin`, never before step 2.\n5. `brew upgrade molt`, to 1.5.8.\n6. The checks: `brew info molt` and `brew info devbin` name the new taps, `molt --version` reads 1.5.8 from brew, `devbin --version` runs, and `molt doctor` passes.\n\nBetween steps 2 and 5, nobody on that sleeve runs `molt upgrade` or `molt maintain`.\n\nThe Pis have no brew. Each one pulls Molt from the new remote and runs `molt upgrade --no-pull` (hv decision 50).\n\n## Remotes\n\n`design.md` §5 lists each sleeve's Molt clone. The sysadm reads `git remote -v` first, and changes only a remote that names the old home. Each Molt-matts clone stays as it is.\n\n## Order\n\nrhadamanth first, in the window. Then gyges and kovacs, then the Pis. kovacs work does not run beside a heavy run on rhadamanth, because kovacs runs on rhadamanth.\n\n## Waits for\n\nPackage D's cut: Molt 1.5.8 must be in the new tap before a sleeve moves. Each sysadm sends its output to molt-vc through the Desk.\n",
+  "preamble": ""
+}

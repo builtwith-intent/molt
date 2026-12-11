@@ -1,0 +1,10 @@
+{
+  "id": "5051327f",
+  "origin": "01M9HP3Z8N2R8JFCVKJPF9SX4X",
+  "title": "B: GitHub: Molt's repo and tap transfer to builtwith-intent",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "Molt's repository and its tap repository move to the builtwith-intent org by GitHub's transfer, and the old links reach the new home.",
+  "body": "## Who and size\n\nmolt-vc, with hv's gh login, which is an admin of the builtwith-intent org. Size XS. devbin-vc transfers devbin's two repositories in the same window (devbin's package 2e46a1e9). Each vc transfers its own two.\n\n## Steps\n\n1. Check that nothing runs against Molt's repositories: no cut, no CI run and no push in flight.\n2. Transfer the source repository: `gh api -X POST repos/matthewsinclair/molt/transfer -f new_owner=builtwith-intent`.\n3. Transfer the tap repository: `gh api -X POST repos/matthewsinclair/homebrew-molt/transfer -f new_owner=builtwith-intent`.\n4. In `~/Devel/prj/Molt`, point `upstream` at `git@github.com-matthewsinclair:builtwith-intent/molt.git`, then run `git fetch upstream`. The `local` remote stays as it is.\n5. Check at the old names: the web URL, the git URL (`git ls-remote`) and the raw bootstrap URL each reach the new home. Check that Actions are on for the new repository.\n\nIf a step or a check fails, stop the window and tell hv.\n\n## Before the transfer\n\nRead on 2026-12-11: neither repository has a ruleset, branch protection, secret, variable, webhook, deploy key or environment, so nothing must be saved or made again.\n\n## Waits for\n\nhv's review of this thread, then hv's word for the window (`design.md` §7, step 3).\n",
+  "preamble": ""
+}

@@ -984,6 +984,14 @@
       "text": "hv, 11 Dec 2026, typed in molt-vc's window at boot, read by molt-vc between its date -u reads of 04:22Z and 04:23:34Z. hv's words: 'Please boot and then hold all Claudes here in molt.' The rest is vc's wording. molt-vc, molt-cc and molt-dc booted and hold: they start no work, ask for no slot, and make no commit or board write. vc records rulings only. Hold 20 on vc's board stands (decision 92). vc told the Desk by SendMessage. The hold lifts on hv's next word for Molt, typed in a Molt seat's window or relayed verbatim by the Desk.",
       "state": "live",
       "recorded_at": "2026-12-11T04:25:13.967Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 104,
+      "text": "hv, 11 Dec 2026, typed in molt-vc's window, read by 04:27:29Z by molt-vc's date -u. hv's words: 'I want to move the repos for molt from matthewsinclair/molt etc to builtwith-intent/molt etc. I am going to do the same thing for devbin, too. ... It should not require and much, if any, code changes, merely config changes in the repos. ... Please raise a ST and WP for this now here and then elaboerate the ST and WPs. ... please coordinate with devbin-vc so that we're all in sync and this is done in one block.' Then, typed in molt-vc's window and read before molt-vc's date -u read of 2026-12-11 04:34:49Z: 'molt-matts / This stays in matthewsinclair/ as it's personal/private to me.' and 'But the brew repos move.' gladstone-desk relayed hv's word to the Desk, read by 04:30:05Z by the Desk's date -u: 'You have The Desk. Please coordinate this change first thing, then we can get back to the rest of the plan.' The rest is vc's wording. Molt moves its repo (molt) and its tap (homebrew-molt) to builtwith-intent, and molt-matts stays. molt-vc leads one plan with devbin-vc (the Desk's order). This lifts the hold of decision 103 for this move only. Each GitHub transfer, push, tap change and cut still waits for hv's word at the time, in molt-vc's window or by the Desk's verbatim relay.",
+      "state": "live",
+      "recorded_at": "2026-12-11T04:34:50.016Z"
     }
   ],
   "sent": [],
