@@ -1,0 +1,9 @@
+{
+  "id": "AC-5051327f.1",
+  "text": "Molt's repository and tap are at builtwith-intent/molt and builtwith-intent/homebrew-molt with the same settings, and the old web, git and raw URLs reach them.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "gh transfer of both repositories at 2026-12-11T05:10:24Z; settings read at 05:10:34Z; old URLs: web 301, git same refs, raw 200"
+  }
+}

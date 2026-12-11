@@ -2,7 +2,7 @@
 wp_id: WP-78f4
 title: E: Other teams hear of the move
 scope: XS
-status: Not Started
+status: WIP
 ---
 
 # WP-78f4: E: Other teams hear of the move

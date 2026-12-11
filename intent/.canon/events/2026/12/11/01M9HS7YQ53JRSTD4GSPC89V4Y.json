@@ -1,0 +1,14 @@
+{
+  "id": "01M9HS7YQ53JRSTD4GSPC89V4Y",
+  "ts": "2026-12-11T05:29:32.133Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4a973ea6a335609a/AC-899fe78d.1"
+  },
+  "payload": {
+    "evidence": "tag v1.5.8 at e4998321 on local and upstream; candidate run 48719250660 and tag run 48720122389 green; builtwith-intent/homebrew-molt main c53ab4db"
+  }
+}

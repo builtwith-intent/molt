@@ -1,0 +1,14 @@
+{
+  "id": "01M9HS7YG7SFX7KQ846C2PV85N",
+  "ts": "2026-12-11T05:29:31.911Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4a973ea6a335609a/AC-6963c955.1"
+  },
+  "payload": {
+    "evidence": "merge 50ff66b8 of dc-6963 at f908448c; Desk slot KNC0D1 install suite under bash 5.3.20, 42 ok, 0 failed; release gates green at e4998321"
+  }
+}

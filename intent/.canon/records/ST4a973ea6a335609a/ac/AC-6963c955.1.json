@@ -1,0 +1,9 @@
+{
+  "id": "AC-6963c955.1",
+  "text": "Molt's tree names builtwith-intent as its home: MOLT_BREW_FORMULA, the MOLT_REPO default, release.repo, the formula template, the README and the guides, and the install tests pass.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "merge 50ff66b8 of dc-6963 at f908448c; Desk slot KNC0D1 install suite under bash 5.3.20, 42 ok, 0 failed; release gates green at e4998321"
+  }
+}

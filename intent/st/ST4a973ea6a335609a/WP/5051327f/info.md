@@ -2,7 +2,7 @@
 wp_id: WP-5051
 title: B: GitHub: Molt's repo and tap transfer to builtwith-intent
 scope: XS
-status: Not Started
+status: Done
 ---
 
 # WP-5051: B: GitHub: Molt's repo and tap transfer to builtwith-intent
@@ -37,6 +37,10 @@ Read on 2026-12-11: neither repository has a ruleset, branch protection, secret,
 ## Waits for
 
 hv's review of this thread, then hv's word for the window (`design.md` §7, step 3).
+
+## As built
+
+On hv's word (hv decision 105), molt-vc transferred both repositories at 05:10:24Z on 2026-12-11. At 05:10:34Z each new repository read public, default branch `main`, Actions on and 0 rulesets. `upstream` names `git@github.com-matthewsinclair:builtwith-intent/molt.git`, and `git fetch upstream` passed. The old web URLs answer 301 to the new home. `git ls-remote` at the old git URLs gives the same refs, and the old raw bootstrap URL answers 200.
 
 ## Acceptance
 

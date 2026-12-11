@@ -1,0 +1,9 @@
+{
+  "id": "AC-899fe78d.1",
+  "text": "Molt 1.5.8 is released from builtwith-intent/molt, and its formula is in builtwith-intent/homebrew-molt.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "tag v1.5.8 at e4998321 on local and upstream; candidate run 48719250660 and tag run 48720122389 green; builtwith-intent/homebrew-molt main c53ab4db"
+  }
+}

@@ -2,7 +2,7 @@
 wp_id: WP-6963
 title: A: Molt's tree names the builtwith-intent home
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-6963: A: Molt's tree names the builtwith-intent home
@@ -33,6 +33,10 @@ The bank's own test file by name, `test/install.bats`, through `bin/devbin`, und
 ## Timing
 
 dc banks it now, unlanded, while hv reviews the thread. vc lands it in the cut-over window, after package B's transfer and before package D's cut. It must not land on a pushed main before the transfer, because a build that names the new formula cannot upgrade while the new tap does not exist.
+
+## As built
+
+dc banked f908448c on branch `dc-6963`, based on 1e70d18f. Its test passed in Desk slot KNC0D1 (light) on 2026-12-11, 04:46:04Z to 04:47:50Z: `bin/devbin test suite ../install` under bash 5.3.20, with ShellCheck clean and 42 ok, 0 failed. molt-vc read the diff and landed it after the transfer as merge commit 50ff66b8. Outside `intent/`, its tree equals the tested head. The 1.5.8 cut's gates ran the whole suite on it, green.
 
 ## Acceptance
 

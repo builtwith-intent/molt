@@ -2,7 +2,7 @@
 wp_id: WP-899f
 title: D: Molt 1.5.8 is cut from the new home
 scope: XS
-status: Not Started
+status: Done
 ---
 
 # WP-899f: D: Molt 1.5.8 is cut from the new home
@@ -33,6 +33,10 @@ The cut's gates and its formula publish prove the build path. The first sleeve's
 ## Waits for
 
 Package B's transfer, package A landed, and hv's word to cut.
+
+## As built
+
+molt-vc cut Molt 1.5.8 with `bin/devbin release v1.5.8 --yes` in Desk slot 01M9HR87SNC33JYHAXQCR29G8X (heavy and bats), 05:14:24Z to 05:22:37Z on 2026-12-11. The release commit is e4998321, and the annotated tag v1.5.8 is at it, on `local` and on `upstream` (builtwith-intent/molt). The candidate run 48719250660 and the local gates were green, and the seal is green. The formula is in builtwith-intent/homebrew-molt, whose main is c53ab4db. The tag's run 48720122389 passed: shell analysis and Ubuntu, with macOS only on request. molt-vc told zeop-sc the tag and sha (hv decision 49).
 
 ## Acceptance
 

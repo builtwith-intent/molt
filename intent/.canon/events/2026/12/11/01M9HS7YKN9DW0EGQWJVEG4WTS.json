@@ -1,0 +1,14 @@
+{
+  "id": "01M9HS7YKN9DW0EGQWJVEG4WTS",
+  "ts": "2026-12-11T05:29:32.021Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4a973ea6a335609a/AC-5051327f.1"
+  },
+  "payload": {
+    "evidence": "gh transfer of both repositories at 2026-12-11T05:10:24Z; settings read at 05:10:34Z; old URLs: web 301, git same refs, raw 200"
+  }
+}
