@@ -4,7 +4,7 @@
 # it. `bin/devbin formula render <tag> <out>` writes the formula for a release
 # tag, reading the tag's commit from git, and `bin/devbin formula publish`,
 # every cut's after: line, renders the newest release into the tap,
-# matthewsinclair/homebrew-molt, and pushes it (issue 0087). The rendered
+# builtwith-intent/homebrew-molt, and pushes it (issue 0087). The rendered
 # formula carries devbin's own header in place of this one. The tag and the
 # revision below are placeholders that render fills, exactly one of each.
 #
@@ -14,8 +14,8 @@
 # it would not catch one.
 class Molt < Formula
   desc "My Opinionated Local Terminal: a sleeve's shell, tools and agents from one stack"
-  homepage "https://github.com/matthewsinclair/molt"
-  url "https://github.com/matthewsinclair/molt.git",
+  homepage "https://github.com/builtwith-intent/molt"
+  url "https://github.com/builtwith-intent/molt.git",
       tag:      "@@TAG@@",
       revision: "@@REVISION@@"
   license "MIT"
