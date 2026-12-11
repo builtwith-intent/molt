@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJ10BMQ24XBN201ZWZNB36",
+  "ts": "2026-12-11T12:42:38.836Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 11 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk in its bounce after fold 56 (decision 54). The bounce dates hv's words to the Desk's read of 12:39:21Z by its date -u; molt-vc read the relay by 12:42Z by date -u. hv's words: 'You Are The Desk(TM). And You Have The Pen(TM).' Here (TM) stands for the trade mark sign that hv typed. The rest is vc's wording. gladstone-desk holds the Desk (decision 53) and now the pen too: it may rule where hv has not ruled. The pen never reaches what hv keeps: scope, release policy and ratification. hv has ruled on pushes (decision 98), so each Molt push still needs hv's direct word, typed in a Molt seat's window or relayed verbatim by the Desk. This answers decision 53's 'Who holds the pen was not said.'"
+  }
+}
