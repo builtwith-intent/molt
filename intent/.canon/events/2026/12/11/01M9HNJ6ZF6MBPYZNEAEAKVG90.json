@@ -1,0 +1,15 @@
+{
+  "id": "01M9HNJ6ZF6MBPYZNEAEAKVG90",
+  "ts": "2026-12-11T04:25:13.967Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 11 Dec 2026, typed in molt-vc's window at boot, read by molt-vc between its date -u reads of 04:22Z and 04:23:34Z. hv's words: 'Please boot and then hold all Claudes here in molt.' The rest is vc's wording. molt-vc, molt-cc and molt-dc booted and hold: they start no work, ask for no slot, and make no commit or board write. vc records rulings only. Hold 20 on vc's board stands (decision 92). vc told the Desk by SendMessage. The hold lifts on hv's next word for Molt, typed in a Molt seat's window or relayed verbatim by the Desk."
+  }
+}

@@ -2,9 +2,9 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 95f0b91b-ffef-415c-9adb-7ab92e7fbb03
-heartbeat_at: 2026-12-10 09:29Z
-status: paused
+session_id: 483a81f7-923a-498b-8195-cce79cc4313d
+heartbeat_at: 2026-12-11 04:21Z
+status: active
 focus: "10 Dec 09:29Z by date -u: Molt closed on hv's word, relayed by the Desk (read by 09:27:08Z). Molt 1.5.7 runs on gyges, kovacs and rhadamanth, and every doctor passes. Molt is quiesced (hold 20). Open: issues I0cd7694 and Ib390f16, and Molt-flynn's AGENTS.md line that names Intent's old tap."
 claims: []
 ---
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- At the next fold, while Molt holds (hv decision 103): (1) send the Desk cc's index note for hv directive 4. cc reports that on Intent 3.7.1, 16 shell files carry parse-error ranges, eg lib/molt.sh lines 1382 and 2446, so the answers say complete: false and grep covers those lines. (2) Put in intent/wip.md the open question from the Desk's 10 Dec log (09:30:48Z): should Molt's intent liberator brew-trust the Intent tap? It waits for hv's word. cc offers to size it first, read-only.
 
 ## Holds
 

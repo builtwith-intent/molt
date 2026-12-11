@@ -1,0 +1,15 @@
+{
+  "id": "01M9HNJABJ6W97XM86W6W187G1",
+  "ts": "2026-12-11T04:25:17.426Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the next fold, while Molt holds (hv decision 103): (1) send the Desk cc's index note for hv directive 4. cc reports that on Intent 3.7.1, 16 shell files carry parse-error ranges, eg lib/molt.sh lines 1382 and 2446, so the answers say complete: false and grep covers those lines. (2) Put in intent/wip.md the open question from the Desk's 10 Dec log (09:30:48Z): should Molt's intent liberator brew-trust the Intent tap? It waits for hv's word. cc offers to size it first, read-only."
+  }
+}
