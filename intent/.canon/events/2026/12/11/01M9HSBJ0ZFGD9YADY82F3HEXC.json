@@ -1,0 +1,14 @@
+{
+  "id": "01M9HSBJ0ZFGD9YADY82F3HEXC",
+  "ts": "2026-12-11T05:31:30.208Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4a973ea6a335609a/AC-9b461030.1"
+  },
+  "payload": {
+    "evidence": "rhadamanth 2026-12-11 05:24:42Z to 05:25:46Z by molt-vc; the Desk's report at 05:30Z: gyges doctor 16/16, kovacs 17/17, farcaster and pihole at e4998321 with molt 1.5.8; logs in rhadamanth-sysadm's work dir"
+  }
+}

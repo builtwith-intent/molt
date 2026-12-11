@@ -2,7 +2,7 @@
 wp_id: WP-9b46
 title: C: Each sleeve moves to the new taps and the new remote
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-9b46: C: Each sleeve moves to the new taps and the new remote
@@ -41,6 +41,10 @@ rhadamanth first, in the window. molt-vc tells devbin-vc when rhadamanth is done
 ## Waits for
 
 Package D's cut: Molt 1.5.8 must be in the new tap before a sleeve moves. Each sysadm sends its output to molt-vc through the Desk.
+
+## As built
+
+molt-vc moved rhadamanth on 2026-12-11, 05:24:42Z to 05:25:46Z. The devbin tap's ssh origin was set to https first. `brew update` moved both taps, `brew trust` took both new names, and `brew upgrade molt` installed 1.5.8. `molt doctor` passed all its checks. The Desk routed the other rounds (hv decision 106) and reported them green at 05:30Z. gyges (05:26:56Z to 05:27:39Z) and kovacs (05:28:10Z to 05:28:48Z) list both new taps, and molt reads 1.5.8. Their `molt doctor` passed 16 of 16 and 17 of 17. On farcaster and pihole, rhadamanth-sysadm set `origin` to builtwith-intent/molt and pulled to e4998321, and molt reads 1.5.8. Their `molt doctor` passed 14 of 17, as a Pi must: no bats, no SSH key (hv decision 50) and no declared font.
 
 ## Acceptance
 

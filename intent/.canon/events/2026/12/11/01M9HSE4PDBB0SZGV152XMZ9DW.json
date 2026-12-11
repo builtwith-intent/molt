@@ -1,0 +1,14 @@
+{
+  "id": "01M9HSE4PDBB0SZGV152XMZ9DW",
+  "ts": "2026-12-11T05:32:54.861Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4a973ea6a335609a/AC-3c115645.1"
+  },
+  "payload": {
+    "evidence": "project index run 2026-12-11T05:26:45Z, 0 old-home hits in index.yaml and index.data.js; Molt-flynn 63e70cc and 2aa1ba7 pushed to its origin, AGENTS.md names no old home"
+  }
+}

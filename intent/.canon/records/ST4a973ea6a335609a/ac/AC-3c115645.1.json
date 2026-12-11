@@ -3,6 +3,7 @@
   "text": "The project index names the new homes, and Molt-flynn's contracts name no old home of Intent.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "project index run 2026-12-11T05:26:45Z, 0 old-home hits in index.yaml and index.data.js; Molt-flynn 63e70cc and 2aa1ba7 pushed to its origin, AGENTS.md names no old home"
   }
 }

@@ -3,6 +3,7 @@
   "text": "On rhadamanth, gyges and kovacs, brew names the taps builtwith-intent/molt and builtwith-intent/devbin and runs molt 1.5.8, and the Pis' Molt clones name the new home.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "rhadamanth 2026-12-11 05:24:42Z to 05:25:46Z by molt-vc; the Desk's report at 05:30Z: gyges doctor 16/16, kovacs 17/17, farcaster and pihole at e4998321 with molt 1.5.8; logs in rhadamanth-sysadm's work dir"
   }
 }

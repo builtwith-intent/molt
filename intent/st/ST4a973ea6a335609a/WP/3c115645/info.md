@@ -2,7 +2,7 @@
 wp_id: WP-3c11
 title: F: The project index and Molt-flynn name the new homes
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-3c11: F: The project index and Molt-flynn name the new homes
@@ -28,6 +28,10 @@ Check: `index.yaml` names github.com/builtwith-intent/molt and github.com/builtw
 ## Waits for
 
 Step 3.3 of the window, for the index. hv's word, for Molt-flynn (`design.md` §9, decision 2).
+
+## As built
+
+molt-vc ran `~/Devel/prj/_index/index` at 05:26:45Z on 2026-12-11, after the repoints. `index.yaml` and `index.data.js` now name builtwith-intent for Molt, devbin and Intent, and name no old home. In Molt-flynn, on hv's word (hv decision 106), molt-vc ran `intent upgrade` (63e70cc), then `intent claude upgrade --apply` (2aa1ba7). Its `AGENTS.md` is rendered from Intent 3.7.1's template and no longer names Intent's old home. The client-name scan was clean, and molt-vc pushed main to Molt-flynn's origin with no force.
 
 ## Acceptance
 
