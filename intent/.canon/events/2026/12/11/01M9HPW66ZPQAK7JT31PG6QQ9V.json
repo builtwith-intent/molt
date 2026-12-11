@@ -1,0 +1,15 @@
+{
+  "id": "01M9HPW66ZPQAK7JT31PG6QQ9V",
+  "ts": "2026-12-11T04:48:09.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 11 Dec 2026, in molt-vc's question dialog, read by 04:48:09Z by molt-vc's date -u, on ST4a973ea, the move of Molt and devbin to builtwith-intent. The options' wording is vc's, except the devbin formula options, which are devbin-vc's words. hv's choices: (1) 'Cut 1.5.8 (Recommended)': in the window, after the transfer, vc cuts Molt 1.5.8 with the new formula name, on one heavy slot. (2) 'Fix and push it (Recommended)': in the window, vc changes the line in Molt-flynn's AGENTS.md to github.com/builtwith-intent/intent, scans it, and pushes it to Molt-flynn's repo with no force. (3) '(a) Re-render v0.1.41 (Recommended)': devbin-vc re-renders the tap's v0.1.41 formula with the new URL in the window, with bin/devbin formula publish, and cuts no release. (4) 'Go when banks pass (Recommended)': vc runs the window of the design's section 7, step 3, when both teams' tree changes pass their tests, and stops at the first failure. The Desk relays this word to devbin-vc. gyges, kovacs and the Pis still wait for hv's word. This word covers the pushes in the window, so hv decision 98 is met for them."
+  }
+}
