@@ -1,8 +1,8 @@
 # devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.
 # Every line below is a file devbin owns. An edit to one is DETECTED, not overwritten.
 # Files not listed here -- config.yaml, cmd/, help/, howto/ -- belong to the project.
-# devbin_version: 0.1.41
-# source_commit: 95e7e92e763f2c8978a3391ff2e3b22e8f3dcc3d
+# devbin_version: 0.1.42
+# source_commit: f38290c7e475bd9242ac26c9dffca22b211bbc4f
 # source: install
 4208a2a0c11e1d35b9d400c456af750883aef846db5d9fc04dbc9d299aebfde2  bin/.devbin/lib/LICENSE.md
 7b37cdcef39856abfda26a9b5ac4f51b00b37f7110e02ad5b1a8eebcffce1d89  bin/.devbin/lib/bats-lanes
@@ -32,7 +32,7 @@ a4c7fb7b0aae140344fe620c48e81faccc1885d26d51212517664079abfbb1d0  bin/.devbin/li
 10fc836a6a69d02674e02decbbd3820201f38796228b609d98510367eb95f02a  bin/.devbin/lib/cmd/install
 1008ab98fb936bac4a6a80d32b7285405d2cc80056d2e6cd4b6616eaaf7874d0  bin/.devbin/lib/cmd/macos
 acbe8b123971e8074fb70b84ede8225e02907caa6dfba12c2f198b01c9649b43  bin/.devbin/lib/cmd/new
-3e1d7dd3365f8ffe7e352fac28352f9e484d35a07d6b4dac55d6cb0e4048ce13  bin/.devbin/lib/cmd/release
+6dfbffd8691021633e1391c8810c49b2437a2d9bd1994074babbd7a8d67e96b0  bin/.devbin/lib/cmd/release
 12e950479b7d8f42ef77bc5e0f286941fe077e75dd724ae1db8a16bc4041e5f4  bin/.devbin/lib/cmd/repl
 5e887c5a4b9278cce4215fa676f99690595bceadd84c169a423974a2c18c97d0  bin/.devbin/lib/cmd/server
 f0693dd1dcd49f378247dfa02e3608a3518ee8993d1feb5e3ac517a44e2dc1b5  bin/.devbin/lib/cmd/shell-init
@@ -59,7 +59,7 @@ a02b5711787ac81ff3ca31e941d8c89e79c1ef7d1c5a9c6126452dcbb18e0ddc  bin/.devbin/li
 bb1753b2f8899c358ed898111798b9f6f71719dab8fb39ad16de3cacf609fc5e  bin/.devbin/lib/install
 bd37b747bda91147e837d145aa93f3827cd49c6a2256103dd31f76fcc212d30a  bin/.devbin/lib/pages/build.md
 b31003527474b01285d49eb30f4efee527c2bfea6792c947f41c67d94d0784b2  bin/.devbin/lib/pages/cache.md
-033cac8ab86202cffc10d6beb11466e24cda938092e2a8d6cbcb83f2629cadf7  bin/.devbin/lib/pages/check.md
+3012fbd415380740dfedc435e867184d0809e8b989aa335220e5b7333ecea57b  bin/.devbin/lib/pages/check.md
 adaa2f07f6b39248426d383e1888948b15e576d5083aa78b9e923fc89c55947a  bin/.devbin/lib/pages/ci-state.md
 6ab283f88cd0a96f7e7f836367d8ed1b2787938ab21ed01db4420f03d9d0249c  bin/.devbin/lib/pages/ci.md
 d89a6004e4f0372d7c7418824f1752273acc708c13e05953765890869ffdb43c  bin/.devbin/lib/pages/clean.md
