@@ -17,8 +17,7 @@ claims: []
 
 ## TODO
 
-- At the next boot: main holds unpushed record commits, from 7718f06c (hv decision 114's record) on. Push them to upstream and local with Molt's next push on hv's word, after a clean scan.
-- With Molt's next push: run intent organize --apply on main (doctor advisory, 17 Dec: 8 views of the closed ST4a973ea are still tracked), commit what it prints, and run intent upgrade once, to Intent 3.8.0, before Molt's cut (3.7.2's dry run changes no file).
+_(none)_
 
 ## Holds
 

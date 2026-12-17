@@ -1106,6 +1106,14 @@
       "text": "hv, 17 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54). The Desk first stamped it 18:25Z, then corrected that to its date -u read of 18:20:58Z. molt-vc read both by 18:22:51Z by date -u. hv's words: 'no, i meant uograde devbin for molt. but if youve started it now, then we can ug intent and thats all. no need for a new devbin release tonight'. They correct the 'devbin too' of decision 116. The reading is the Desk's: Molt upgrades its vendored devbin to the current devbin, as well as Intent 3.7.2, and devbin itself upgrades only Intent, with no devbin release tonight. The rest is vc's wording: vc ran bin/devbin upgrade in Molt's checkout, from devbin 0.1.41 to brew's 0.1.42. It changes only bin/.devbin: a cut now stops when a commit lands in the checkout while it runs (devbin issue I19cf57e).",
       "state": "live",
       "recorded_at": "2026-12-17T18:22:52.000Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 118,
+      "text": "hv, 17 Dec 2026, live in molt-vc's question dialog, answered before molt-vc's date -u read of 18:31:52Z. The options' wording is vc's. (1) 'Push both now (Recommended)': the permission check had refused vc's push to local after upstream took 804c242d..3bc65d41. vc pushed main f32bc2bc to local (804c242d..f32bc2bc, 11 commits) and to upstream (3bc65d41..f32bc2bc), with no force and no tags, after a clean scan of all 11 at 18:23:18Z by date -u. (2) 'Trust stays with installer (Recommended)', on the Intent tap trust: Molt trusts only what it installs, as now, and its intent liberator trusts the formula with brew trust --formula. The steps that install the Intent.app cask trust that cask, and vc asks intent-vc whether Intent's steps do. vc closes Molt's item. This record is not in that push.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:32:34.332Z"
     }
   ],
   "sent": [],
