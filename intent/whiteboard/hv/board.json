@@ -1098,6 +1098,14 @@
       "state": "live",
       "recorded_at": "2026-12-17T18:20:02.849Z",
       "edited_at": "2026-12-17T18:20:09.875Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 117,
+      "text": "hv, 17 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54). The Desk first stamped it 18:25Z, then corrected that to its date -u read of 18:20:58Z. molt-vc read both by 18:22:51Z by date -u. hv's words: 'no, i meant uograde devbin for molt. but if youve started it now, then we can ug intent and thats all. no need for a new devbin release tonight'. They correct the 'devbin too' of decision 116. The reading is the Desk's: Molt upgrades its vendored devbin to the current devbin, as well as Intent 3.7.2, and devbin itself upgrades only Intent, with no devbin release tonight. The rest is vc's wording: vc ran bin/devbin upgrade in Molt's checkout, from devbin 0.1.41 to brew's 0.1.42. It changes only bin/.devbin: a cut now stops when a commit lands in the checkout while it runs (devbin issue I19cf57e).",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:22:52.000Z"
     }
   ],
   "sent": [],
