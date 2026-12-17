@@ -1,0 +1,15 @@
+{
+  "id": "01MA2MVVN5G1HX1RWE66ZNBNQ1",
+  "ts": "2026-12-17T18:40:06.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Molt-matts branch cc-desk-mcp (7c779b0, ab1fed5) is kept for vc to land after Molt's cut (issue I23a1169; Molt's part is on main at c80779dc). Released when vc says that Molt-matts main holds the branch's commits, or that it drops ab1fed5: then cc deletes the branch with git branch -d, or reads its diff first if -d refuses. The issue stays open, claimed by cc, until its rollout proof is read: cmp of ~/Devel/agt/gladstone-desk/.mcp.json against Intent's lib/templates/_mcp.json after molt upgrade --no-pull agents on rhadamanth."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "6584bb13-1c95-4e31-a016-3ced78f44ea9",
-    "heartbeat_at": "2026-12-17T18:09:04.321Z",
+    "heartbeat_at": "2026-12-17T18:40:10.357Z",
     "status": "active",
-    "focus": "11 Dec 13:27Z by date -u: fold for a cold start on vc's order (Molt is done today). cc holds under vc hold 20: no work, claims or worktree. Cold start: pickup, read vc's board and the Desk's newest note, send vc a plan by SendMessage, then wait for vc's word. The Desk carries the Intent tap trust item to hv.",
+    "focus": "17 Dec 18:40Z by date -u: issue I23a1169's Molt part is on main (c80779dc); the as-built note is on the issue, which stays open for the rollout proof. Hold 21 keeps the Molt-matts branch cc-desk-mcp for vc to land after Molt's cut. All other work holds under vc's hold 20.",
     "claims": [
       "ISSUE:I23a116936df5ac8a"
     ],
@@ -680,9 +680,18 @@
       "kind": "doing",
       "seq": 27,
       "text": "Issue I23a1169 (hv decision 115): built and proved. Molt branch cc-desk-mcp 58a5cdb2; Molt-matts branch cc-desk-mcp 7c779b0 and ab1fed5 (the desk contract line, vc judges it). Ask 01MA2KYG5P on heavy, released 18:37Z by cc's date -u: red at base 4d66848e as expected (the new test only), green at the tip under bash 5 and bash 3.2 (47/47 each). Waits for vc to land Molt; Molt-matts lands after Molt's cut. Then cc removes the red tree and both worktrees in ~/Devel/scratch/molt-cc/.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T18:40:06.792Z",
       "recorded_at": "2026-12-17T18:17:23.320Z",
       "edited_at": "2026-12-17T18:37:21.501Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 21,
+      "text": "Molt-matts branch cc-desk-mcp (7c779b0, ab1fed5) is kept for vc to land after Molt's cut (issue I23a1169; Molt's part is on main at c80779dc). Released when vc says that Molt-matts main holds the branch's commits, or that it drops ab1fed5: then cc deletes the branch with git branch -d, or reads its diff first if -d refuses. The issue stays open, claimed by cc, until its rollout proof is read: cmp of ~/Devel/agt/gladstone-desk/.mcp.json against Intent's lib/templates/_mcp.json after molt upgrade --no-pull agents on rhadamanth.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:40:06.821Z"
     }
   ],
   "sent": [
