@@ -1081,6 +1081,14 @@
       "text": "hv, 11 Dec 2026, in gladstone-desk's question dialog, read by 13:00:42Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 13:01:46Z by date -u. The question and the option's wording are the Desk's. Question: 'Molt main and devbin main each hold 5 fold and records commits that are not pushed (Molt's scan was clean at 12:59Z; devbin's 5c7e2ca39 touches intent/wip.md, so each project's rule needs your word). Push them?' hv chose 'Push both now (Recommended)': 'molt-vc and devbin-vc each push main to local and upstream after a clean scan, no force. Records only, no release. Size XS each.' vc pushed Molt main 413f3ff4..804c242d to upstream (builtwith-intent/molt) and to local, with no force, after a clean scan of that range at 12:59:15Z by date -u. This record is not in that push.",
       "state": "live",
       "recorded_at": "2026-12-11T13:01:53.845Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 115,
+      "text": "hv, 17 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54); molt-vc read both relays by 18:15:11Z by date -u. (1) Read by 18:06:22Z by the Desk's date -u. hv's words: 'yes', to the Desk's question whether the Desk's folder gets an intent MCP server, so the Desk can send board messages with intent_wb_ask (Intent hv decision 283, Intent issues I4efcef1 and I6aae4d7). (2) Read by 18:09:17Z by the Desk's date -u. hv's words: 'Queue it in.' The rest is vc's wording. Molt renders .mcp.json into the Desk's home, as issue I23a1169 says (size S), and ships it in Molt's next cut, with Intent 3.8.0. molt-cc builds it now in a worktree, and one booked run proves it. This lifts hold 20 for this item only. The cut, each push and the Molt-matts push still need hv's word at the time.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:15:31.611Z"
     }
   ],
   "sent": [],

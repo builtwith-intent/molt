@@ -1,0 +1,15 @@
+{
+  "id": "01MA2KGE21JH68CPF3JQHA4GHP",
+  "ts": "2026-12-17T18:16:23.873Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Issue I23a1169 (hv decision 115): cc builds the Desk's .mcp.json render in worktrees. vc reads cc's proof and lands Molt. Molt-matts lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word."
+  }
+}

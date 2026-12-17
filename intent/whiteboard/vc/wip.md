@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 7a36464e-275b-4e27-b9fc-4eb09232ad8e
-heartbeat_at: 2026-12-11 13:27Z
+session_id: 65defa95-0a77-4fc9-a309-e3ae4ea0e8ef
+heartbeat_at: 2026-12-17 18:16Z
 status: active
-focus: "11 Dec 13:27Z by date -u: Molt is done for the day (hv's word to the Desk, 13:26Z). Molt main is pushed to 804c242d. Molt holds (hold 20). Cold start: pickup, read the Desk's newest note, wait for the Desk's bounce and hv's word."
+focus: "17 Dec 18:16Z by date -u: cc builds issue I23a1169 (the Desk's .mcp.json render, hv decision 115). Hold 20 stands for all other Molt work. dc holds. The cut waits for Intent 3.8.0 and hv's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Issue I23a1169 (hv decision 115): cc builds the Desk's .mcp.json render in worktrees. vc reads cc's proof and lands Molt. Molt-matts lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word.
 
 ## TODO
 

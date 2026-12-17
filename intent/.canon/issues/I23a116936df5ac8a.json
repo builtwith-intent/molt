@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I23a116936df5ac8a",
+  "origin": "01MA2KEHZP8JT02NGQECNXQZ3M",
+  "realised": true,
+  "slug": "agents-the-desk-role-s-home-has-no-mcp-json-so-t",
+  "title": "agents: the desk role's home has no .mcp.json, so the Desk runs no intent MCP server",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-17",
+  "reporter": "Matthew Sinclair",
+  "body": "hv's word, relayed verbatim by gladstone-desk (hv decision 54): \"yes\" (read 2026-12-17 18:06:22Z by the Desk's date -u), to an intent MCP server for the Desk's folder (Intent hv decision 283, Intent issue I4efcef1), and \"Queue it in.\" (read 18:09:17Z). It ships with Intent 3.8.0, which adds the MCP tool intent_wb_ask (Intent issue I6aae4d7).\n\nToday Molt renders three files into an agent's home: AGENTS.md, CLAUDE.md and .claude/settings.json (molt_agent_files in lib/agent.sh). So the Desk's home has no .mcp.json, and the Desk's Claude starts no `intent mcp`.\n\nFix, size S:\n\n1. Molt: molt_agent_files lists .mcp.json, from the role's mcp.json.tmpl, only when the role has that template. A role with no such template renders as today. Bats tests, docs/guides/sleeve-agents.md and the CHANGELOG change with it.\n2. Molt-matts: add config/agents/roles/desk/mcp.json.tmpl, a byte copy of Intent's lib/templates/_mcp.json. Add \"enabledMcpjsonServers\": [\"intent\"] to roles/desk/settings.json.tmpl, so that Claude Code starts the server with no approval dialog.\n\nRules from Intent ic's probe of 3.7.2's `intent mcp` (the Desk's message, 17 Dec, 18:08Z):\n\n- The rendered .mcp.json is byte for byte Intent's template. If it differs, a later `intent estate init` in that folder refuses and writes nothing.\n- The form takes no --project: each board call names its project.\n\nOut of scope: removing a rendered .mcp.json after a role drops its template (hv decision 51).\n\nRollout: Molt's next cut, on hv's word, then the Molt-matts commit, then `molt upgrade --no-pull agents` on rhadamanth. The Desk's next session start reads the new files.\n"
+}
