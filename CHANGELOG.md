@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- The `agents` liberator renders `.mcp.json` into an agent's home from the role's `config/agents/roles/<role>/mcp.json.tmpl`, when the role has one, eg to run Intent's MCP server (`intent mcp`) in the home. A role without that template renders as before, with no `.mcp.json`. A template added to a role makes the homes of its agents stale, and the next `molt upgrade` renders the file. Claude Code asks before it starts a server that `.mcp.json` names, unless the role's `settings.json.tmpl` lists the server in `enabledMcpjsonServers`. When a role no longer has the template, Molt leaves the home's `.mcp.json` in place (issue I23a1169).
+
 ## [1.5.8] - 2026-12-11
 
 ### Changed

@@ -117,6 +117,37 @@ permission_line() {
     assert_success
 }
 
+# The desk's case: its home is rendered, then its role gains an mcp.json.tmpl.
+@test "a role with no mcp.json.tmpl gets no .mcp.json; one added to a rendered home's role makes the home stale, and install renders it byte for byte, which molt agent config lists (issue I23a1169)" {
+    setup_agents
+    agents_install >/dev/null
+    [ ! -e "$AGENT_HOME/.mcp.json" ]
+    # Intent's own lib/templates/_mcp.json: Intent refuses a .mcp.json that
+    # differs from it by a byte.
+    cat > "$ROLE/mcp.json.tmpl" <<'EOF'
+{
+  "mcpServers": {
+    "intent": {
+      "command": "intent",
+      "args": ["mcp"]
+    }
+  }
+}
+EOF
+    run agents_check
+    assert_failure
+    assert_output_contains "agents: $NAME: $AGENT_HOME/.mcp.json is missing"
+    run agents_install
+    assert_success
+    assert_output_contains "Rendered: $ROLE/mcp.json.tmpl -> $AGENT_HOME/.mcp.json"
+    cmp "$ROLE/mcp.json.tmpl" "$AGENT_HOME/.mcp.json"
+    run agents_check
+    assert_success
+    run cmd_agent config "$NAME"
+    assert_success
+    assert_output_contains "$(printf '    %-24s %s' .mcp.json current)"
+}
+
 # kovacs-sysadm: the role's template is one file for every host, so a fact true
 # of one machine needs a place of its own.
 @test "the sleeve's overlay follows the role's contract in AGENTS.md, and adding or changing it makes the home stale" {

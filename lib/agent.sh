@@ -260,9 +260,11 @@ molt_agent_preamble() {
 # changing or removing either makes the file stale. AGENTS.md is the
 # preamble, then the role's contract, then the sleeve's overlay, in that
 # order; CLAUDE.md is Molt's one-line import of it; .claude/settings.json is
-# the role's permission profile. An empty field comes only last: read takes
-# tabs as whitespace and closes up an empty one between two others. Fails when
-# the user repo or this host's name cannot be found.
+# the role's permission profile; .mcp.json is the role's MCP servers, listed
+# only when the role has a mcp.json.tmpl, so a role with none renders as it
+# did (issue I23a1169). An empty field comes only last: read takes tabs as
+# whitespace and closes up an empty one between two others. Fails when the
+# user repo or this host's name cannot be found.
 molt_agent_files() {
   local role_dir preamble overlay
   role_dir="$(molt_agent_role_dir "$1")" || return 1
@@ -271,6 +273,9 @@ molt_agent_files() {
   printf '%s\t%s\t%s\t%s\n' AGENTS.md "$role_dir/AGENTS.md.tmpl" "$preamble" "$overlay"
   printf '%s\t%s\t%s\t%s\n' CLAUDE.md "${MOLT_ROOT}/templates/agents/CLAUDE.md.tmpl" "" ""
   printf '%s\t%s\t%s\t%s\n' .claude/settings.json "$role_dir/settings.json.tmpl" "" ""
+  if [[ -f "$role_dir/mcp.json.tmpl" ]]; then
+    printf '%s\t%s\t%s\t%s\n' .mcp.json "$role_dir/mcp.json.tmpl" "" ""
+  fi
 }
 
 # The home guard's hook entry (molt_claude_hook_entry) when the home's file $1

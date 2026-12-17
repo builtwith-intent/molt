@@ -44,11 +44,11 @@ A role is a directory under your config repo's `config/agents/roles/`, so the se
 
 ## The layers
 
-| Layer         | Where                                             | Owned by       | Holds                                                                                                                                                           |
-| ------------- | ------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Role source   | your config repo's `config/agents/`               | you, in git    | the shared preamble `AGENTS.md.tmpl`, and for each role the contract `roles/<role>/AGENTS.md.tmpl` and the permission profile `roles/<role>/settings.json.tmpl` |
-| Agent home    | `$MOLT_AGT_DIR/<name>/`                           | Molt, rendered | `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `memory/`, `work/`                                                                                           |
-| Harness state | `$XDG_CONFIG_HOME/claude`, as `CLAUDE_CONFIG_DIR` | Claude Code    | credentials, transcripts, plugins and user settings: one per machine, shared by every session                                                                   |
+| Layer         | Where                                             | Owned by       | Holds                                                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Role source   | your config repo's `config/agents/`               | you, in git    | the shared preamble `AGENTS.md.tmpl`, and for each role the contract `roles/<role>/AGENTS.md.tmpl`, the permission profile `roles/<role>/settings.json.tmpl` and, where the role has one, its MCP servers `roles/<role>/mcp.json.tmpl` |
+| Agent home    | `$MOLT_AGT_DIR/<name>/`                           | Molt, rendered | `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.mcp.json` where the role has `mcp.json.tmpl`, `memory/`, `work/`                                                                                                                  |
+| Harness state | `$XDG_CONFIG_HOME/claude`, as `CLAUDE_CONFIG_DIR` | Claude Code    | credentials, transcripts, plugins and user settings: one per machine, shared by every session                                                                                                                                          |
 
 The agent home is both the agent's config and the directory it runs in. A session applies the home's settings only when it starts in the home, as [Starting an agent](#starting-an-agent) explains. The home's settings set `autoMemoryDirectory` to `<home>/memory`, so the agent's memory lives in its home rather than in the harness state, where Claude Code keys auto memory by git repository, or by the project root outside one.
 
@@ -109,7 +109,10 @@ On `molt resleeve` and `molt upgrade`, the `agents` liberator renders each enabl
 | `AGENTS.md`             | `config/agents/AGENTS.md.tmpl` if present, then `config/agents/roles/<role>/AGENTS.md.tmpl`, then `instances/<hostname>/agents/<role>.md` if present, appended as written, with a blank line before each part after the first                               |
 | `CLAUDE.md`             | a one-line `@AGENTS.md` stub                                                                                                                                                                                                                                |
 | `.claude/settings.json` | `config/agents/roles/<role>/settings.json.tmpl`, with `autoMemoryDirectory` set to `<home>/memory` and, on a sleeve that declares its config dir, the [home-launch hook](#a-claude-started-in-home-below-a-home-or-without-the-config-dir-is-refused) added |
+| `.mcp.json`             | `config/agents/roles/<role>/mcp.json.tmpl`, only when the role has one                                                                                                                                                                                      |
 | `memory/`, `work/`      | created empty, and the agent's from then on: Molt never writes to them again                                                                                                                                                                                |
+
+A role's `mcp.json.tmpl` is optional, and a role without one gets no `.mcp.json`. Claude Code asks before it starts a server that the home's `.mcp.json` names, unless the role's `settings.json.tmpl` lists that server in `enabledMcpjsonServers`. When a role no longer has `mcp.json.tmpl`, Molt leaves the home's `.mcp.json` in place: remove it by hand.
 
 Templates go through Molt's usual renderer (see [Template System](templates.md)), so only `MOLT_*` variables are substituted and any other `$VAR` is left as written. Besides the sleeve's own instance variables, an agent's templates can use:
 
