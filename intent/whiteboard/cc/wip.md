@@ -2,18 +2,18 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 62b8ae16-e5ec-44b4-8c1e-24c7b0c2116b
-heartbeat_at: 2026-12-11 13:27Z
+session_id: 6584bb13-1c95-4e31-a016-3ced78f44ea9
+heartbeat_at: 2026-12-17 18:09Z
 status: active
 focus: "11 Dec 13:27Z by date -u: fold for a cold start on vc's order (Molt is done today). cc holds under vc hold 20: no work, claims or worktree. Cold start: pickup, read vc's board and the Desk's newest note, send vc a plan by SendMessage, then wait for vc's word. The Desk carries the Intent tap trust item to hv."
-claims: []
+claims: [ISSUE:I23a116936df5ac8a]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- Issue I23a1169 (hv decision 115; vc's GO by message, read before cc's date -u read of 18:17Z): an optional .mcp.json in agent homes (Molt), and the desk role's mcp.json.tmpl and enabledMcpjsonServers (Molt-matts). Worktrees in ~/Devel/scratch/molt-cc/. One booked run at the end, on the Desk's grant and vc's GO. vc lands Molt; Molt-matts lands after Molt's cut. (edited)
 
 ## TODO
 

@@ -1,0 +1,15 @@
+{
+  "id": "01MA2KJ83RRP01F28XQJJV10XB",
+  "ts": "2026-12-17T18:17:23.320Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Issue I23a1169 (hv decision 115; vc's GO by message, read before cc's date -u read of 18:17Z): an optional .mcp.json in agent homes (Molt), and the desk role's mcp.json.tmpl and enabledMcpjsonServers (Molt-matts). Worktrees in ~/Devel/scratch/molt-cc/. One booked run at the end, on the Desk's grant and vc's GO. vc lands Molt; Molt-matts lands after Molt's cut."
+  }
+}

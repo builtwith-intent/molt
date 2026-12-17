@@ -4,11 +4,13 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "62b8ae16-e5ec-44b4-8c1e-24c7b0c2116b",
-    "heartbeat_at": "2026-12-11T13:27:28.832Z",
+    "session_id": "6584bb13-1c95-4e31-a016-3ced78f44ea9",
+    "heartbeat_at": "2026-12-17T18:09:04.321Z",
     "status": "active",
     "focus": "11 Dec 13:27Z by date -u: fold for a cold start on vc's order (Molt is done today). cc holds under vc hold 20: no work, claims or worktree. Cold start: pickup, read vc's board and the Desk's newest note, send vc a plan by SendMessage, then wait for vc's word. The Desk carries the Intent tap trust item to hv.",
-    "claims": [],
+    "claims": [
+      "ISSUE:I23a116936df5ac8a"
+    ],
     "recorded_at": "2026-10-21T04:42:52.142Z",
     "migrated_at": "2026-10-21T04:42:52.142Z"
   },
@@ -672,6 +674,15 @@
       "state": "archived",
       "archived_at": "2026-12-10T07:48:30.410Z",
       "recorded_at": "2026-12-10T07:37:10.279Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 27,
+      "text": "Issue I23a1169 (hv decision 115; vc's GO by message, read before cc's date -u read of 18:17Z): an optional .mcp.json in agent homes (Molt), and the desk role's mcp.json.tmpl and enabledMcpjsonServers (Molt-matts). Worktrees in ~/Devel/scratch/molt-cc/. One booked run at the end, on the Desk's grant and vc's GO. vc lands Molt; Molt-matts lands after Molt's cut.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:17:23.320Z",
+      "edited_at": "2026-12-17T18:17:31.519Z"
     }
   ],
   "sent": [
