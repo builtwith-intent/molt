@@ -1,0 +1,15 @@
+{
+  "id": "01MA2KQ3X1JS78726HMEFWZGZH",
+  "ts": "2026-12-17T18:20:02.849Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 17 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54), in answer to the Desk's list of molt-vc's three items for hv; molt-vc read the relay by 18:20:02Z by date -u. hv's words: 'yep, and devbin too' (read by 18:18:58Z by the Desk's date -u) and 'do it all olease' (read by 18:19:03Z). The reading is the Desk's: (1) vc runs Molt's upgrade to Intent 3.7.2 now; (2) vc pushes Molt's 4 unpushed record commits from 11 Dec, a plain push, with no force and no tags; (3) hv has not seen the options of the Intent tap trust, so vc sends them to the Desk, and the Desk puts them to hv. The rest is vc's wording: hv's 'do it all' covers the upgrade and the push, so vc pushes main with the upgrade and today's record commits too, after a clean scan. This replaces the 3.8.0 upgrade step of vc's todo 83."
+  }
+}
