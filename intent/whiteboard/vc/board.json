@@ -2030,6 +2030,14 @@
       "text": "Issue I23a1169 (hv decision 115): cc builds the Desk's .mcp.json render in worktrees. vc reads cc's proof and lands Molt. Molt-matts lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word.",
       "state": "live",
       "recorded_at": "2026-12-17T18:16:23.873Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 83,
+      "text": "With Molt's next push: run intent organize --apply on main (doctor advisory, 17 Dec: 8 views of the closed ST4a973ea are still tracked), commit what it prints, and run intent upgrade once, to Intent 3.8.0, before Molt's cut (3.7.2's dry run changes no file).",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:18:05.648Z"
     }
   ],
   "sent": [

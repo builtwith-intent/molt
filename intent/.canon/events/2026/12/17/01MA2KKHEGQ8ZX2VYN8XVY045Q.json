@@ -1,0 +1,15 @@
+{
+  "id": "01MA2KKHEGQ8ZX2VYN8XVY045Q",
+  "ts": "2026-12-17T18:18:05.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "With Molt's next push: run intent organize --apply on main (doctor advisory, 17 Dec: 8 views of the closed ST4a973ea are still tracked), commit what it prints, and run intent upgrade once, to Intent 3.8.0, before Molt's cut (3.7.2's dry run changes no file)."
+  }
+}
