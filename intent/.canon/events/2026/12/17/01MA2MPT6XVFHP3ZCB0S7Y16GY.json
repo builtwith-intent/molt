@@ -1,0 +1,16 @@
+{
+  "id": "01MA2MPT6XVFHP3ZCB0S7Y16GY",
+  "ts": "2026-12-17T18:37:21.501Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 27,
+    "text": "Issue I23a1169 (hv decision 115): built and proved. Molt branch cc-desk-mcp 58a5cdb2; Molt-matts branch cc-desk-mcp 7c779b0 and ab1fed5 (the desk contract line, vc judges it). Ask 01MA2KYG5P on heavy, released 18:37Z by cc's date -u: red at base 4d66848e as expected (the new test only), green at the tip under bash 5 and bash 3.2 (47/47 each). Waits for vc to land Molt; Molt-matts lands after Molt's cut. Then cc removes the red tree and both worktrees in ~/Devel/scratch/molt-cc/."
+  }
+}
