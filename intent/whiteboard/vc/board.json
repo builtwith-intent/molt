@@ -2028,9 +2028,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 30,
-      "text": "Issue I23a1169 (hv decision 115): cc builds the Desk's .mcp.json render in worktrees. vc reads cc's proof and lands Molt. Molt-matts lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word.",
+      "text": "Issue I23a1169 (hv decision 115): the Molt part is on main (c80779dc, cc's 47/47 under bash 5 and bash 3.2). Molt-matts branch cc-desk-mcp (ab1fed5) lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word. Then rhadamanth renders the Desk's home, and cmp proves .mcp.json.",
       "state": "live",
-      "recorded_at": "2026-12-17T18:16:23.873Z"
+      "recorded_at": "2026-12-17T18:16:23.873Z",
+      "edited_at": "2026-12-17T18:38:46.692Z"
     },
     {
       "node": "vc",

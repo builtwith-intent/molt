@@ -1,0 +1,16 @@
+{
+  "id": "01MA2MSDD4WRPPM76VTD0Q6QHX",
+  "ts": "2026-12-17T18:38:46.692Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 30,
+    "text": "Issue I23a1169 (hv decision 115): the Molt part is on main (c80779dc, cc's 47/47 under bash 5 and bash 3.2). Molt-matts branch cc-desk-mcp (ab1fed5) lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word. Then rhadamanth renders the Desk's home, and cmp proves .mcp.json."
+  }
+}
