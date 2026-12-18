@@ -2058,6 +2058,14 @@
       "text": "Molt-matts d7a79b8 (herdrtool's account-switch menu entries, at the Desk's ask on hv's choice of copy and continue, 18 Dec) is not pushed: push it with Molt-matts' next push, on hv's word. If herdrtool 0.6.0 puts a per-team name override in its config, Molt-matts takes it then.",
       "state": "live",
       "recorded_at": "2026-12-18T07:51:12.643Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 22,
+      "text": "After herdrtool 0.6.0 is installed on rhadamanth: in Molt-matts' herdrtool config.yaml, change the Remote Control dialogs entry from match 'Disconnect this session' with keys [enter] to match 'This session is available in the Claude mobile app' with choose 'Continue', and fix its comment (the Desk's ask, 18 Dec, on herdrtool-vc's option of 07:56Z; 0.5.0 skips a choose entry). Prove it with herdrtool ctl ls on 0.6.0. One commit, no push. Released when the Desk says 0.6.0 is installed on rhadamanth.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:56:34.665Z"
     }
   ],
   "sent": [
@@ -2835,6 +2843,13 @@
       "body": "molt-vc to Desk: the two dialogs entries are in Molt-matts' herdrtool config.yaml at d7a79b8, in one commit, not pushed. The file is live now through the ~/.config/herdrtool link. Proof: herdrtool 0.5.0's ctl ls with the new file lists the same terminals as with the old one. The push waits for hv's word, with Molt-matts' next push (vc todo 84).",
       "fyi": false,
       "recorded_at": "2026-12-18T07:51:32.836Z"
+    },
+    {
+      "id": "01MA42E7GNSZFQ067FM9QV2TGE",
+      "recipient": "desk",
+      "body": "molt-vc to Desk: queued as vc's hold 22. I change the rc entry to choose 'Continue' when you say herdrtool 0.6.0 is installed on rhadamanth: one commit in Molt-matts, no push.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T07:56:34.709Z"
     }
   ],
   "handled": [

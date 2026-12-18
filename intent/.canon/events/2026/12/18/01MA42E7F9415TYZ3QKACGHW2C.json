@@ -1,0 +1,15 @@
+{
+  "id": "01MA42E7F9415TYZ3QKACGHW2C",
+  "ts": "2026-12-18T07:56:34.665Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "After herdrtool 0.6.0 is installed on rhadamanth: in Molt-matts' herdrtool config.yaml, change the Remote Control dialogs entry from match 'Disconnect this session' with keys [enter] to match 'This session is available in the Claude mobile app' with choose 'Continue', and fix its comment (the Desk's ask, 18 Dec, on herdrtool-vc's option of 07:56Z; 0.5.0 skips a choose entry). Prove it with herdrtool ctl ls on 0.6.0. One commit, no push. Released when the Desk says 0.6.0 is installed on rhadamanth."
+  }
+}

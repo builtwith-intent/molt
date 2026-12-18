@@ -1,0 +1,17 @@
+{
+  "id": "01MA42E7GNSZFQ067FM9QV2TGD",
+  "ts": "2026-12-18T07:56:34.709Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "molt-vc to Desk: queued as vc's hold 22. I change the rc entry to choose 'Continue' when you say herdrtool 0.6.0 is installed on rhadamanth: one commit in Molt-matts, no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "desk"
+  }
+}
