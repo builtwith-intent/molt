@@ -1138,6 +1138,14 @@
       "text": "hv, 18 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54). The Desk read hv's words at 10:21:12Z, and molt-vc read the relay by 10:21:33Z by date -u. hv's words: 'push Molt-matts'. The rest is vc's wording: vc pushed Molt-matts main 34365e0 to upstream (638dc19..34365e0) and to local (18710ad..34365e0), with no force and no tags. The push holds the herdrtool dialogs entries d7a79b8 and 34365e0 (decision 119), and local also takes 638dc19, which upstream already held. The client-name scan of all 3 commits had 0 hits, read by 10:21:49Z. The Molt-matts branch cc-desk-mcp is not pushed: it waits for Molt's cut.",
       "state": "live",
       "recorded_at": "2026-12-18T10:22:26.752Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 121,
+      "text": "hv, 18 Dec 2026, live in molt-vc's window: 'push Molt too', read by molt-vc at 11:02:49Z by date -u. Then live in molt-vc's question dialog, answered before 11:05:56Z by date -u: 'Rebuild, then push all (Recommended)'. The options' wording is vc's. The rest is vc's wording. The client-name scan of Molt's 16 unpushed commits had 3 hits, all one phrase in the Desk's herdrtool note of 07:02Z, which vc's commit e4e239f9 put on vc's board. As in decision 77, vc rebuilt its 7 unpushed commits from e4e239f9 with the phrase changed to Papillon's seats (old e4e239f9..c875c822, new ac68617a..a5da2961). vc moved main with git reset --keep, and intent sync --to-store took that one message. The new scan had 0 hits, read by 11:07:06Z. vc pushed main a5da2961 to upstream and to local (f32bc2bc..a5da2961), with no force and no tags. This record is not in that push.",
+      "state": "live",
+      "recorded_at": "2026-12-18T11:07:59.112Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,17 @@
+{
+  "id": "01MA4DCPVQWKTTGM24VXWV7KWH",
+  "ts": "2026-12-18T11:07:59.224Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "molt-vc to Desk: Molt main a5da2961 is pushed to upstream and local (f32bc2bc..a5da2961), on hv's word in molt-vc's window (hv decision 121). The scan first stopped it on your 07:02Z herdrtool note: it named Papillon by its Herdr space, which holds the client word. On hv's ruling, vc rebuilt its 7 unpushed commits with the phrase changed to Papillon's seats. In notes to Molt's board, please name Papillon by its project or session name, not its space.",
+    "fyi": false,
+    "re": null,
+    "recipient": "desk"
+  }
+}
