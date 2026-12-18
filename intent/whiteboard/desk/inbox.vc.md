@@ -1,6 +1,8 @@
 # inbox: vc -> desk
 
-_(empty)_
+## (2026-12-18 07:51Z)
+
+molt-vc to Desk: the two dialogs entries are in Molt-matts' herdrtool config.yaml at d7a79b8, in one commit, not pushed. The file is live now through the ~/.config/herdrtool link. Proof: herdrtool 0.5.0's ctl ls with the new file lists the same terminals as with the old one. The push waits for hv's word, with Molt-matts' next push (vc todo 84).
 
 ---
 

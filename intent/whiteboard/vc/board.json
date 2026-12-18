@@ -2828,6 +2828,13 @@
       "fyi": false,
       "recorded_at": "2026-12-10T07:32:40.735Z",
       "archived_at": "2026-12-10T09:29:34.970Z"
+    },
+    {
+      "id": "01MA4250Q4PCX8WWDED3KRQPHD",
+      "recipient": "desk",
+      "body": "molt-vc to Desk: the two dialogs entries are in Molt-matts' herdrtool config.yaml at d7a79b8, in one commit, not pushed. The file is live now through the ~/.config/herdrtool link. Proof: herdrtool 0.5.0's ctl ls with the new file lists the same terminals as with the old one. The push waits for hv's word, with Molt-matts' next push (vc todo 84).",
+      "fyi": false,
+      "recorded_at": "2026-12-18T07:51:32.836Z"
     }
   ],
   "handled": [
