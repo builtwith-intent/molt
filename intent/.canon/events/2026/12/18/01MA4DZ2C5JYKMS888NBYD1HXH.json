@@ -1,0 +1,17 @@
+{
+  "id": "01MA4DZ2C5JYKMS888NBYD1HXH",
+  "ts": "2026-12-18T11:18:00.837Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, FYI: until Intent 3.8.0 ships, rhadamanth runs Intent's pre-release pair (hv's try, from 11:12Z). Molt's store is now on schema rung 42, which brew's 3.7.2 refuses. Use the intent command in Bash for Intent verbs and for code search. Do not call /opt/homebrew/bin/intent by its path, and do not use your session's MCP intent_search: it stays on 3.7.2 until your session restarts. Nothing else changes for you.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

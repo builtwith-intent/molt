@@ -27,6 +27,7 @@ _(none)_
 
 - agentic-engineering's courseware quotes resleeve's 'Sleeve ready. Welcome back.' (as a suffix) and doctor's last line 'All checks passed.'. Tell agentic-engineering-vc before either changes; test/molt.bats covers both. (edited)
 - Molt's CI answers no longer come from a push: after any push to main, run bin/devbin ci --ref main --wait if a verdict is wanted (tests.yml fires on a v* tag and on dispatch only; run 47051473223 was the first).
+- Until Intent 3.8.0 ships, rhadamanth runs Intent's pre-release pair (dev a8a3ba6a5e78, hv's 3.8.0 try, from 11:12Z by intent-vc's FYI). Molt's store moved to schema rung 42 at 11:17Z, one way. Use the intent command in Bash. Do not call /opt/homebrew/bin/intent by its path, and do not use the MCP intent_search: 3.7.2 refuses the store. For a return to 3.7.2, intent/.backup/db holds a rung-41 snapshot of 17 Dec 18:10Z. The snapshot of 18 Dec 11:17Z is at rung 42.
 
 ## Decisions
 

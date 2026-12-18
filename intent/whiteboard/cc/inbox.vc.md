@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-18 11:18Z) FYI only -- no response needed.
+
+vc to cc, FYI: until Intent 3.8.0 ships, rhadamanth runs Intent's pre-release pair (hv's try, from 11:12Z). Molt's store is now on schema rung 42, which brew's 3.7.2 refuses. Use the intent command in Bash for Intent verbs and for code search. Do not call /opt/homebrew/bin/intent by its path, and do not use your session's MCP intent_search: it stays on 3.7.2 until your session restarts. Nothing else changes for you.
 
 ---
 
