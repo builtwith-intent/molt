@@ -1,0 +1,15 @@
+{
+  "id": "01MA4T3MVZ31N5PS43TA4VX05J",
+  "ts": "2026-12-18T14:50:13.760Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 18 Dec 2026, live in molt-vc's question dialog, answered before molt-vc's date -u read of 14:50:13Z: 'Cut and roll out (Recommended)'. The options' wording is vc's. The rest is vc's wording. vc dates the CHANGELOG note, dry-runs, scans, books a heavy Desk slot and cuts Molt's next release with --yes. The cut pushes Molt's main and tag to both remotes. Then vc lands Molt-matts' branch cc-desk-mcp on its main 036afbd, scans and pushes Molt-matts, upgrades molt on rhadamanth from brew and renders the agent homes. cmp proves the Desk's .mcp.json, and vc closes issue I23a1169. This lifts hold 20 for this rollout only."
+  }
+}
