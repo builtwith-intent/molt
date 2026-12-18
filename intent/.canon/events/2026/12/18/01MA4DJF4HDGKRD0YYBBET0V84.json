@@ -1,0 +1,15 @@
+{
+  "id": "01MA4DJF4HDGKRD0YYBBET0V84",
+  "ts": "2026-12-18T11:11:07.922Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 18 Dec 2026, live in molt-vc's question dialog, answered before molt-vc's date -u read of 11:10:36Z: 'Push it now (Recommended)'. The options' wording is vc's. The rest is vc's wording: vc pushed Molt-matts main a4e8335 to upstream and to local (34365e0..a4e8335), with no force and no tags, after a clean client-name scan of its 1 commit, read by 11:10:45Z. intent-vc committed a4e8335 on hv's word through the Desk: it moves Molt-matts from Intent 3.7.0 to 3.7.2. The branch cc-desk-mcp stays unpushed until Molt's cut."
+  }
+}

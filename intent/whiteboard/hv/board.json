@@ -1146,6 +1146,14 @@
       "text": "hv, 18 Dec 2026, live in molt-vc's window: 'push Molt too', read by molt-vc at 11:02:49Z by date -u. Then live in molt-vc's question dialog, answered before 11:05:56Z by date -u: 'Rebuild, then push all (Recommended)'. The options' wording is vc's. The rest is vc's wording. The client-name scan of Molt's 16 unpushed commits had 3 hits, all one phrase in the Desk's herdrtool note of 07:02Z, which vc's commit e4e239f9 put on vc's board. As in decision 77, vc rebuilt its 7 unpushed commits from e4e239f9 with the phrase changed to Papillon's seats (old e4e239f9..c875c822, new ac68617a..a5da2961). vc moved main with git reset --keep, and intent sync --to-store took that one message. The new scan had 0 hits, read by 11:07:06Z. vc pushed main a5da2961 to upstream and to local (f32bc2bc..a5da2961), with no force and no tags. This record is not in that push.",
       "state": "live",
       "recorded_at": "2026-12-18T11:07:59.112Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 122,
+      "text": "hv, 18 Dec 2026, live in molt-vc's question dialog, answered before molt-vc's date -u read of 11:10:36Z: 'Push it now (Recommended)'. The options' wording is vc's. The rest is vc's wording: vc pushed Molt-matts main a4e8335 to upstream and to local (34365e0..a4e8335), with no force and no tags, after a clean client-name scan of its 1 commit, read by 11:10:45Z. intent-vc committed a4e8335 on hv's word through the Desk: it moves Molt-matts from Intent 3.7.0 to 3.7.2. The branch cc-desk-mcp stays unpushed until Molt's cut.",
+      "state": "live",
+      "recorded_at": "2026-12-18T11:11:07.921Z"
     }
   ],
   "sent": [],
