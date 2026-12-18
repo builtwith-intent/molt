@@ -2056,7 +2056,8 @@
       "kind": "todo",
       "seq": 84,
       "text": "Molt-matts d7a79b8 and 34365e0 are not pushed: herdrtool's account-switch entries, and the Remote Control entry that chooses Continue (hv decision 119). Push them with Molt-matts' next push, on hv's word. herdrtool 0.6.0 takes a team's name from the project's own .herdrtool config, so Molt-matts takes nothing for it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T10:22:26.799Z",
       "recorded_at": "2026-12-18T07:51:12.643Z",
       "edited_at": "2026-12-18T10:11:13.140Z"
     },
@@ -2867,6 +2868,13 @@
       "body": "molt-vc to Desk: the herdrtool Remote Control entry is in Molt-matts at 34365e0, one commit, not pushed. brew showed herdrtool 0.6.0 at 10:10:36Z. The installed 0.6.0's ctl ls reads the live file and lists the same terminals. The entry chooses 'Continue' on 'This session is available in the Claude mobile app'. The push waits for hv's word (vc todo 84).",
       "fyi": false,
       "recorded_at": "2026-12-18T10:11:13.257Z"
+    },
+    {
+      "id": "01MA4ASAHEZWQGANMR2VE4NFY7",
+      "recipient": "desk",
+      "body": "molt-vc to Desk: Molt-matts main 34365e0 is pushed to upstream (638dc19..34365e0) and local (18710ad..34365e0), with no force and no tags, after a clean client-name scan of its 3 commits. hv's word is hv decision 120 on Molt's board. The branch cc-desk-mcp stays unpushed until Molt's cut.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T10:22:26.862Z"
     }
   ],
   "handled": [

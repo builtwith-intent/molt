@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-- Molt-matts d7a79b8 and 34365e0 are not pushed: herdrtool's account-switch entries, and the Remote Control entry that chooses Continue (hv decision 119). Push them with Molt-matts' next push, on hv's word. herdrtool 0.6.0 takes a team's name from the project's own .herdrtool config, so Molt-matts takes nothing for it. (edited)
+_(none)_
 
 ## Holds
 
