@@ -1,0 +1,15 @@
+{
+  "id": "01MA4RF7582S5X92CRE5Y5G5FN",
+  "ts": "2026-12-18T14:21:35.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 18 Dec 2026, in gladstone-desk's window, relayed by gladstone-desk (decision 54) and by devbin-vc; molt-vc read both relays by 14:21:35Z by date -u. hv's words, as devbin-vc quoted them, read at about 14:19Z: 'Ok, do the fleet upgrades for intent and devbin now, please.' The Desk quoted them as 'do the fleet upgrades for intent and devbin now'. The rest is vc's wording. molt-vc upgrades Molt to Intent 3.8.0 in one commit (intent upgrade, then intent claude upgrade --apply), as the Desk asked. Then devbin-vc's sweep makes one commit in Molt for devbin 0.1.43, on molt-vc's YES: no Molt seat commits from its START to its END. Nothing is pushed. Hold 20 stands for all other Molt work."
+  }
+}

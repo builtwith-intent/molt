@@ -1170,6 +1170,14 @@
       "text": "hv, 18 Dec 2026, live in molt-vc's window, read before molt-vc's date -u read of 13:49:34Z. hv's words: 'push Molt'. The rest is vc's wording: vc pushed Molt main 66fe5338 to upstream and to local (a5da2961..66fe5338), with no force and no tags, after a clean client-name scan of its 5 commits, read by 13:49:41Z. The 5 commits record hv decisions 121, 122 and 123 and vc's watchout 31.",
       "state": "live",
       "recorded_at": "2026-12-18T13:50:05.910Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 125,
+      "text": "hv, 18 Dec 2026, in gladstone-desk's window, relayed by gladstone-desk (decision 54) and by devbin-vc; molt-vc read both relays by 14:21:35Z by date -u. hv's words, as devbin-vc quoted them, read at about 14:19Z: 'Ok, do the fleet upgrades for intent and devbin now, please.' The Desk quoted them as 'do the fleet upgrades for intent and devbin now'. The rest is vc's wording. molt-vc upgrades Molt to Intent 3.8.0 in one commit (intent upgrade, then intent claude upgrade --apply), as the Desk asked. Then devbin-vc's sweep makes one commit in Molt for devbin 0.1.43, on molt-vc's YES: no Molt seat commits from its START to its END. Nothing is pushed. Hold 20 stands for all other Molt work.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:21:35.784Z"
     }
   ],
   "sent": [],
