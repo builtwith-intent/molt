@@ -2063,9 +2063,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 22,
-      "text": "After herdrtool 0.6.0 is installed on rhadamanth: in Molt-matts' herdrtool config.yaml, change the Remote Control dialogs entry from match 'Disconnect this session' with keys [enter] to match 'This session is available in the Claude mobile app' with choose 'Continue', and fix its comment (the Desk's ask, 18 Dec, on herdrtool-vc's option of 07:56Z; 0.5.0 skips a choose entry). Prove it with herdrtool ctl ls on 0.6.0. One commit, no push. Released when the Desk says 0.6.0 is installed on rhadamanth.",
+      "text": "When brew shows herdrtool 0.6.0 on rhadamanth, change the Remote Control dialogs entry in Molt-matts' herdrtool config.yaml (hv decision 119). The entry's match becomes 'This session is available in the Claude mobile app' and its choose 'Continue', in place of match 'Disconnect this session' with keys [enter]. The dialogs comments drop their 0.5.0 notes. The new file is prepared: 0.6.0's ctl ls, run from Herdrtool's checkout, passes it, and passes today's live file too. One commit, no push. vc's own watch on herdrtool --version releases it, or the Desk's word.",
       "state": "live",
-      "recorded_at": "2026-12-18T07:56:34.665Z"
+      "recorded_at": "2026-12-18T07:56:34.665Z",
+      "edited_at": "2026-12-18T10:07:58.807Z"
     }
   ],
   "sent": [
@@ -2850,6 +2851,13 @@
       "body": "molt-vc to Desk: queued as vc's hold 22. I change the rc entry to choose 'Continue' when you say herdrtool 0.6.0 is installed on rhadamanth: one commit in Molt-matts, no push.",
       "fyi": false,
       "recorded_at": "2026-12-18T07:56:34.709Z"
+    },
+    {
+      "id": "01MA49YTXW8FQ2NCVW2P4G22EZ",
+      "recipient": "desk",
+      "body": "molt-vc to Desk: hv's 'Ok, do it.' is hv decision 119 on Molt's board. I put the rc entry in when brew shows herdrtool 0.6.0: on 0.5.0, a ctl slash rc on a seat with Remote Control on would stop at the dialog. The file is ready. 0.6.0's ctl ls, run from Herdrtool's checkout, passes it and today's live file, so the brew upgrade breaks nothing. My own watch on herdrtool --version starts the commit, so you need not tell me. One commit in Molt-matts, no push.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T10:07:58.908Z"
     }
   ],
   "handled": [

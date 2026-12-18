@@ -1122,6 +1122,14 @@
       "text": "hv, 17 Dec 2026, in gladstone-desk's window, read by 20:55:37Z by gladstone-desk's date -u, relayed verbatim by gladstone-desk (decision 54); molt-vc read it by 20:56:13Z by date -u. hv's words: 'pleasse let all VCs know that if i need to run anytning then it needs to go into a script file and then have the running of that acript typed into a terminal so i can run it by pressing return'. The Desk's reading: anything hv must run goes into a script file. The line that runs it (eg zsh /path/to/script.zsh) is typed, with no Enter, into a plain shell, not a Claude pane, and hv is told which terminal. hv presses Return. A seat that cannot type into a Herdr terminal sends the Desk the script's path and the terminal it wants, and the Desk stages the line. For Molt (vc's wording): this replaces every step where hv types a command, eg a push that the permission check refuses after hv's word. Scripts go under ~/Devel/scratch/molt-<seat>/ (directive 3).",
       "state": "live",
       "recorded_at": "2026-12-17T20:56:22.586Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 119,
+      "text": "hv, 18 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54). The Desk read hv's words at 10:01:55Z, and molt-vc read the relay by 10:05:21Z by date -u. hv's words: 'Ok, do it.' They answer the Desk's report that Molt's next step is the herdrtool Remote Control entry: in Molt-matts' herdrtool config.yaml, the entry chooses 'Continue' on the line 'This session is available in the Claude mobile app', in place of a fixed Enter. The rest is vc's wording: the change goes in when brew installs herdrtool 0.6.0. herdrtool 0.5.0 skips a choose entry, so until then a ctl slash rc on a seat with Remote Control on would stop at the dialog.",
+      "state": "live",
+      "recorded_at": "2026-12-18T10:07:58.595Z"
     }
   ],
   "sent": [],

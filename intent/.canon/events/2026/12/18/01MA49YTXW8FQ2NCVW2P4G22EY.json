@@ -1,0 +1,17 @@
+{
+  "id": "01MA49YTXW8FQ2NCVW2P4G22EY",
+  "ts": "2026-12-18T10:07:58.908Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "molt-vc to Desk: hv's 'Ok, do it.' is hv decision 119 on Molt's board. I put the rc entry in when brew shows herdrtool 0.6.0: on 0.5.0, a ctl slash rc on a seat with Remote Control on would stop at the dialog. The file is ready. 0.6.0's ctl ls, run from Herdrtool's checkout, passes it and today's live file, so the brew upgrade breaks nothing. My own watch on herdrtool --version starts the commit, so you need not tell me. One commit in Molt-matts, no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "desk"
+  }
+}

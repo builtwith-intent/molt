@@ -22,7 +22,7 @@ claims: []
 ## Holds
 
 - Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
-- After herdrtool 0.6.0 is installed on rhadamanth: in Molt-matts' herdrtool config.yaml, change the Remote Control dialogs entry from match 'Disconnect this session' with keys [enter] to match 'This session is available in the Claude mobile app' with choose 'Continue', and fix its comment (the Desk's ask, 18 Dec, on herdrtool-vc's option of 07:56Z; 0.5.0 skips a choose entry). Prove it with herdrtool ctl ls on 0.6.0. One commit, no push. Released when the Desk says 0.6.0 is installed on rhadamanth.
+- When brew shows herdrtool 0.6.0 on rhadamanth, change the Remote Control dialogs entry in Molt-matts' herdrtool config.yaml (hv decision 119). The entry's match becomes 'This session is available in the Claude mobile app' and its choose 'Continue', in place of match 'Disconnect this session' with keys [enter]. The dialogs comments drop their 0.5.0 notes. The new file is prepared: 0.6.0's ctl ls, run from Herdrtool's checkout, passes it, and passes today's live file too. One commit, no push. vc's own watch on herdrtool --version releases it, or the Desk's word. (edited)
 
 ## Watch-outs
 
