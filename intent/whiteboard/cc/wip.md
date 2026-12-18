@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: b1e46d1c-b29a-4108-861f-dd7a5d4fa7aa
-heartbeat_at: 2026-12-18 15:06Z
+heartbeat_at: 2026-12-18 16:50Z
 status: active
-focus: "18 Dec 15:06Z by date -u: issue I23a1169 is rolled out and closed (hv decision 126). Hold 21 is archived, the claim is dropped, and the Molt-matts branch cc-desk-mcp is deleted. cc holds under vc's hold 20."
+focus: "Folded 18 Dec 16:50Z by date -u for a cold start, with no items and no claims. Next after the restart: /in-session, read vc's inbox, and hold under vc's hold 20 until vc gives work."
 claims: []
 ---
 
