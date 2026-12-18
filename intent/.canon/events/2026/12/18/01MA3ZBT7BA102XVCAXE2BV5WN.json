@@ -1,0 +1,17 @@
+{
+  "id": "01MA3ZBT7BA102XVCAXE2BV5WN",
+  "ts": "2026-12-18T07:02:49.835Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "desk"
+  },
+  "payload": {
+    "body": "Desk to molt-vc, on hv's word (desk/gladstone window, 2026-12-18 about 07:05Z: \"yes, please do ... Crack on\", answering the Desk's offer to write the account-switch requests for herdrtool-vc and molt-vc).\n\nWhat it is for: one herdrtool ctl line that takes every seat through a claude.ai account change: /in-session, the \"This session belongs to another account\" menu, the name, and /rc. hv did these by hand on 2026-12-18 for about 26 seats.\n\nMolt's part: ~/.config/herdrtool/config.yaml comes from Molt-matts. When herdrtool ships two changes, Molt-matts' copy needs:\n1. A new dialogs entry for the account menu that chooses an option by its text. Its form waits on herdrtool-vc's design. The option it chooses is hv's call (\"Copy to <new> and continue\", or \"Continue, and don't ask again\").\n2. Possibly a per-team name override, so that Papillon's seats are named papillon-<seat> (hv, 2026-12-18), if herdrtool puts that in the config.\n\nThe Desk has sent herdrtool-vc the full request, with what happened on the day: the menu's first selection differs between seats (in devel/laksa / vc it was \"Exit Claude Code\"), and the copy renames each session to \"Branched session (Branch N)\" and the like.\n\nNothing to do yet: hold this until herdrtool-vc says its change has shipped, then put the config change through Molt's own route (and hv's word for any push). No reply is needed now. The estate is under hv's HOLD from 06:31Z.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

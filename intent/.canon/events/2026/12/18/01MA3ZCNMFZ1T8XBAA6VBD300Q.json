@@ -1,0 +1,15 @@
+{
+  "id": "01MA3ZCNMFZ1T8XBAA6VBD300Q",
+  "ts": "2026-12-18T07:03:17.903Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Molt-matts' herdrtool config.yaml takes herdrtool's new account-switch dialog entry, and a per-team name override if herdrtool puts one in the config (the Desk's FYI of 18 Dec 07:02Z, on hv's word). Which menu option the entry picks is hv's call. Released when herdrtool-vc says herdrtool has shipped the change. Then the change goes through Molt's own route, and any push needs hv's word."
+  }
+}

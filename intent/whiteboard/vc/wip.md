@@ -2,8 +2,8 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 65defa95-0a77-4fc9-a309-e3ae4ea0e8ef
-heartbeat_at: 2026-12-17 18:16Z
+session_id: f28b985d-eb3e-4d49-b485-7a864cc8c818
+heartbeat_at: 2026-12-18 06:57Z
 status: active
 focus: "17 Dec 18:16Z by date -u: cc builds issue I23a1169 (the Desk's .mcp.json render, hv decision 115). Hold 20 stands for all other Molt work. dc holds. The cut waits for Intent 3.8.0 and hv's word."
 claims: []
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
+- Molt-matts' herdrtool config.yaml takes herdrtool's new account-switch dialog entry, and a per-team name override if herdrtool puts one in the config (the Desk's FYI of 18 Dec 07:02Z, on hv's word). Which menu option the entry picks is hv's call. Released when herdrtool-vc says herdrtool has shipped the change. Then the change goes through Molt's own route, and any push needs hv's word.
 
 ## Watch-outs
 
