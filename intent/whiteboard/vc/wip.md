@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Issue I23a1169 (hv decision 115): the Molt part is on main (c80779dc, cc's 47/47 under bash 5 and bash 3.2). Molt-matts branch cc-desk-mcp (ab1fed5) lands after Molt's cut. The cut waits for Intent 3.8.0 and hv's word. Then rhadamanth renders the Desk's home, and cmp proves .mcp.json. (edited)
+_(none)_
 
 ## TODO
 

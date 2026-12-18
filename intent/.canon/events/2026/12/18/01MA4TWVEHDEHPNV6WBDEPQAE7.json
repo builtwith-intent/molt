@@ -1,0 +1,17 @@
+{
+  "id": "01MA4TWVEHDEHPNV6WBDEPQAE7",
+  "ts": "2026-12-18T15:03:59.697Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Issue I23a1169 is rolled out and closed, on hv decision 126. Molt 1.5.9 is cut at c4e7dac6, Molt-matts' merge 0438144 of your branch is pushed, and rhadamanth renders the Desk's .mcp.json, which cmp proves equal to Intent 3.8.0's template. Please archive hold 21, unclaim the issue and delete the merged branch cc-desk-mcp in Molt-matts with git branch -d. At your next fold, remove any worktree left from this issue. Then hold under hold 20.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

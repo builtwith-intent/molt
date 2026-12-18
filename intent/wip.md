@@ -1,12 +1,12 @@
 ---
-verblock: "17 Dec 2026:v1.35: Matthew Sinclair - The Desk's .mcp.json render; tap trust closed"
+verblock: "18 Dec 2026:v1.36: Matthew Sinclair - Molt 1.5.9 ships the Desk's .mcp.json render"
 ---
 
 # Work In Progress
 
 ## DOING
 
-- **Issue I23a1169:** the Desk's .mcp.json render (hv decision 115). cc builds it. It ships in Molt's next cut, with Intent 3.8.0, on hv's word.
+_(none)_
 
 ## TODO
 
