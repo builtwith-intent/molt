@@ -1162,6 +1162,14 @@
       "text": "hv, 18 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54) at about 11:50Z by the Desk's word. molt-vc read the relay by 11:51:52Z by date -u. hv's words: '2: Yes'. The reading is the Desk's: rhadamanth runs Intent's 3.8.0 pre-release pair, and each project's store moves to rung 42 at its first write, which is allowed. Until 3.8.0 is on every machine, no seat uses intent wb with --relay, because a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. A session's 3.7.2 MCP intent tools refuse a moved store, so a seat uses the intent CLI in Bash, or restarts its session for the new server. The rest is vc's wording: Molt's store moved at 11:17Z (watchout 31), and vc told cc, dc and ac.",
       "state": "live",
       "recorded_at": "2026-12-18T11:52:15.040Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 124,
+      "text": "hv, 18 Dec 2026, live in molt-vc's window, read before molt-vc's date -u read of 13:49:34Z. hv's words: 'push Molt'. The rest is vc's wording: vc pushed Molt main 66fe5338 to upstream and to local (a5da2961..66fe5338), with no force and no tags, after a clean client-name scan of its 5 commits, read by 13:49:41Z. The 5 commits record hv decisions 121, 122 and 123 and vc's watchout 31.",
+      "state": "live",
+      "recorded_at": "2026-12-18T13:50:05.910Z"
     }
   ],
   "sent": [],
