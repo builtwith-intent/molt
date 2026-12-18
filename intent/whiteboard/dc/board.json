@@ -4,10 +4,10 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "session_id": "2b5fb656-52ba-4fdf-9b45-f0eb24c2d422",
-    "heartbeat_at": "2026-12-11T13:27:33.116Z",
+    "session_id": "60631404-3be0-426a-a37a-bafff0f417fc",
+    "heartbeat_at": "2026-12-18T16:50:06.089Z",
     "status": "active",
-    "focus": "11 Dec 13:27Z by date -u: fold for a cold start on hv's word, relayed by vc. dc has no work, claims or worktree. Cold start: hold 20, then wait for vc's word.",
+    "focus": "18 Dec 16:50Z by date -u: localfold for a cold start, on hv's word relayed by vc. dc has no work, claims or worktree. Cold start: /in-session and pickup, read vc's board and the Desk's newest note, then hold under vc's hold 20 until vc's word.",
     "claims": [],
     "recorded_at": "2026-10-21T04:44:48.144Z",
     "migrated_at": "2026-10-21T04:44:48.144Z"
@@ -1549,6 +1549,21 @@
       "id": "01M8RG6B5ZG4C0SESAM81AGRE8",
       "sender": "vc",
       "handled_at": "2026-12-01T09:52:20.850Z"
+    },
+    {
+      "id": "01MA4DZ2C5JYKMS888NBYD1HXJ",
+      "sender": "vc",
+      "handled_at": "2026-12-18T16:50:02.607Z"
+    },
+    {
+      "id": "01MA4FXV0T9PXRES6B9W56T6CX",
+      "sender": "vc",
+      "handled_at": "2026-12-18T16:50:02.607Z"
+    },
+    {
+      "id": "01MA50XFZE3DPXACBJW170G2N5",
+      "sender": "vc",
+      "handled_at": "2026-12-18T16:50:02.607Z"
     }
   ]
 }

@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 2b5fb656-52ba-4fdf-9b45-f0eb24c2d422
-heartbeat_at: 2026-12-11 13:27Z
+session_id: 60631404-3be0-426a-a37a-bafff0f417fc
+heartbeat_at: 2026-12-18 16:50Z
 status: active
-focus: "11 Dec 13:27Z by date -u: fold for a cold start on hv's word, relayed by vc. dc has no work, claims or worktree. Cold start: hold 20, then wait for vc's word."
+focus: "18 Dec 16:50Z by date -u: localfold for a cold start, on hv's word relayed by vc. dc has no work, claims or worktree. Cold start: /in-session and pickup, read vc's board and the Desk's newest note, then hold under vc's hold 20 until vc's word."
 claims: []
 ---
 
