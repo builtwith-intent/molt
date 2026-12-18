@@ -17,12 +17,11 @@ claims: []
 
 ## TODO
 
-_(none)_
+- Molt-matts d7a79b8 (herdrtool's account-switch menu entries, at the Desk's ask on hv's choice of copy and continue, 18 Dec) is not pushed: push it with Molt-matts' next push, on hv's word. If herdrtool 0.6.0 puts a per-team name override in its config, Molt-matts takes it then.
 
 ## Holds
 
 - Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
-- Molt-matts' herdrtool config.yaml takes herdrtool's new account-switch dialog entry, and a per-team name override if herdrtool puts one in the config (the Desk's FYI of 18 Dec 07:02Z, on hv's word). Which menu option the entry picks is hv's call. Released when herdrtool-vc says herdrtool has shipped the change. Then the change goes through Molt's own route, and any push needs hv's word.
 
 ## Watch-outs
 

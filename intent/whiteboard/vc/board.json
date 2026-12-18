@@ -2047,8 +2047,17 @@
       "kind": "hold",
       "seq": 21,
       "text": "Molt-matts' herdrtool config.yaml takes herdrtool's new account-switch dialog entry, and a per-team name override if herdrtool puts one in the config (the Desk's FYI of 18 Dec 07:02Z, on hv's word). Which menu option the entry picks is hv's call. Released when herdrtool-vc says herdrtool has shipped the change. Then the change goes through Molt's own route, and any push needs hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T07:51:12.611Z",
       "recorded_at": "2026-12-18T07:03:17.903Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 84,
+      "text": "Molt-matts d7a79b8 (herdrtool's account-switch menu entries, at the Desk's ask on hv's choice of copy and continue, 18 Dec) is not pushed: push it with Molt-matts' next push, on hv's word. If herdrtool 0.6.0 puts a per-team name override in its config, Molt-matts takes it then.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:51:12.643Z"
     }
   ],
   "sent": [
@@ -3221,6 +3230,11 @@
       "id": "01MA3ZBT7BA102XVCAXE2BV5WP",
       "sender": "desk",
       "handled_at": "2026-12-18T07:03:17.947Z"
+    },
+    {
+      "id": "01MA420649R3K5ENH7714BCZY6",
+      "sender": "desk",
+      "handled_at": "2026-12-18T07:51:12.682Z"
     }
   ]
 }

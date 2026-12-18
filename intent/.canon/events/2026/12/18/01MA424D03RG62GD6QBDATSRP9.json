@@ -1,0 +1,15 @@
+{
+  "id": "01MA424D03RG62GD6QBDATSRP9",
+  "ts": "2026-12-18T07:51:12.643Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Molt-matts d7a79b8 (herdrtool's account-switch menu entries, at the Desk's ask on hv's choice of copy and continue, 18 Dec) is not pushed: push it with Molt-matts' next push, on hv's word. If herdrtool 0.6.0 puts a per-team name override in its config, Molt-matts takes it then."
+  }
+}

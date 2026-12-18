@@ -1,0 +1,17 @@
+{
+  "id": "01MA420649R3K5ENH7714BCZY5",
+  "ts": "2026-12-18T07:48:54.537Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "desk"
+  },
+  "payload": {
+    "body": "Desk, for herdrtool-vc's account-switch script (hv's ask of 18 Dec). Please add these two entries to the dialogs list in Molt-matts' herdrtool config.yaml. herdrtool 0.5.0 skips an entry with no keys, so they can land now; 0.6.0 uses them.\n  - name: another account\n    match: This session belongs to another account\n    choose: Copy to * and continue\n  - name: copy this session\n    match: Copy this session to\n    choose: Continue\nOne commit, no push. Tell the Desk when it is in.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
