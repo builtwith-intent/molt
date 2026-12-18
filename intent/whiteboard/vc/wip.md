@@ -17,12 +17,11 @@ claims: []
 
 ## TODO
 
-- Molt-matts d7a79b8 (herdrtool's account-switch menu entries, at the Desk's ask on hv's choice of copy and continue, 18 Dec) is not pushed: push it with Molt-matts' next push, on hv's word. If herdrtool 0.6.0 puts a per-team name override in its config, Molt-matts takes it then.
+- Molt-matts d7a79b8 and 34365e0 are not pushed: herdrtool's account-switch entries, and the Remote Control entry that chooses Continue (hv decision 119). Push them with Molt-matts' next push, on hv's word. herdrtool 0.6.0 takes a team's name from the project's own .herdrtool config, so Molt-matts takes nothing for it. (edited)
 
 ## Holds
 
 - Molt is quiesced on hv's word (hv decision 92). Released when hv gives Molt more work, live in vc's window or by the Desk's verbatim relay. Until then no seat starts other work or asks for a slot for it. (edited)
-- When brew shows herdrtool 0.6.0 on rhadamanth, change the Remote Control dialogs entry in Molt-matts' herdrtool config.yaml (hv decision 119). The entry's match becomes 'This session is available in the Claude mobile app' and its choose 'Continue', in place of match 'Disconnect this session' with keys [enter]. The dialogs comments drop their 0.5.0 notes. The new file is prepared: 0.6.0's ctl ls, run from Herdrtool's checkout, passes it, and passes today's live file too. One commit, no push. vc's own watch on herdrtool --version releases it, or the Desk's word. (edited)
 
 ## Watch-outs
 

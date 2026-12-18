@@ -1,0 +1,16 @@
+{
+  "id": "01MA4A4RKME9WSKWB142BCEPTX",
+  "ts": "2026-12-18T10:11:13.140Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 84,
+    "text": "Molt-matts d7a79b8 and 34365e0 are not pushed: herdrtool's account-switch entries, and the Remote Control entry that chooses Continue (hv decision 119). Push them with Molt-matts' next push, on hv's word. herdrtool 0.6.0 takes a team's name from the project's own .herdrtool config, so Molt-matts takes nothing for it."
+  }
+}
