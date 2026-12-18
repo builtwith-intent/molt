@@ -2,11 +2,11 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 6584bb13-1c95-4e31-a016-3ced78f44ea9
-heartbeat_at: 2026-12-17 18:40Z
+session_id: b1e46d1c-b29a-4108-861f-dd7a5d4fa7aa
+heartbeat_at: 2026-12-18 15:06Z
 status: active
-focus: "17 Dec 18:40Z by date -u: issue I23a1169's Molt part is on main (c80779dc); the as-built note is on the issue, which stays open for the rollout proof. Hold 21 keeps the Molt-matts branch cc-desk-mcp for vc to land after Molt's cut. All other work holds under vc's hold 20."
-claims: [ISSUE:I23a116936df5ac8a]
+focus: "18 Dec 15:06Z by date -u: issue I23a1169 is rolled out and closed (hv decision 126). Hold 21 is archived, the claim is dropped, and the Molt-matts branch cc-desk-mcp is deleted. cc holds under vc's hold 20."
+claims: []
 ---
 
 # Control Claude (cc)
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Molt-matts branch cc-desk-mcp (7c779b0, ab1fed5) is kept for vc to land after Molt's cut (issue I23a1169; Molt's part is on main at c80779dc). Released when vc says that Molt-matts main holds the branch's commits, or that it drops ab1fed5: then cc deletes the branch with git branch -d, or reads its diff first if -d refuses. The issue stays open, claimed by cc, until its rollout proof is read: cmp of ~/Devel/agt/gladstone-desk/.mcp.json against Intent's lib/templates/_mcp.json after molt upgrade --no-pull agents on rhadamanth.
+_(none)_
 
 ## Watch-outs
 
