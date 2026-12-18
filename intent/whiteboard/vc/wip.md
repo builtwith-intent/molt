@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f28b985d-eb3e-4d49-b485-7a864cc8c818
-heartbeat_at: 2026-12-18 13:23Z
+heartbeat_at: 2026-12-18 16:51Z
 status: active
-focus: "17 Dec 18:16Z by date -u: cc builds issue I23a1169 (the Desk's .mcp.json render, hv decision 115). Hold 20 stands for all other Molt work. dc holds. The cut waits for Intent 3.8.0 and hv's word."
+focus: "18 Dec 16:51Z by date -u: vc is folded for a cold start, on hv's word through the Desk. Hold 20 stands. Next after the restart: intent/restart.md's TODO."
 claims: []
 ---
 
@@ -27,7 +27,7 @@ _(none)_
 
 - agentic-engineering's courseware quotes resleeve's 'Sleeve ready. Welcome back.' (as a suffix) and doctor's last line 'All checks passed.'. Tell agentic-engineering-vc before either changes; test/molt.bats covers both. (edited)
 - Molt's CI answers no longer come from a push: after any push to main, run bin/devbin ci --ref main --wait if a verdict is wanted (tests.yml fires on a v* tag and on dispatch only; run 47051473223 was the first).
-- Until Intent 3.8.0 is on every machine, rhadamanth runs Intent's 3.8.0 pre-release pair (dev a8a3ba6a5e78, from 11:12Z, allowed by hv decision 123). Molt's store moved to schema rung 42 at 11:17Z, one way. Do not use intent wb with --relay: a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Use the intent command in Bash. Do not call /opt/homebrew/bin/intent by its path, and do not use a session's 3.7.2 MCP intent tools, which refuse the store: a session restart gets the new server. Do not run intent backup until Intent issue I5f31339 is fixed in 3.8.0: it migrates the store before it copies it, and its prune can remove old snapshots. For a return to 3.7.2, keep the rung-41 snapshot of 17 Dec 18:10Z: vc copied it to ~/Devel/scratch/molt-vc/intent-store-rung41/. (edited)
+- Until Intent 3.8.0 is on every machine, do not use intent wb with --relay: a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones (hv decision 123). For a return to 3.7.2, keep the store's rung-41 snapshot of 17 Dec 18:10Z, which vc copied to ~/Devel/scratch/molt-vc/intent-store-rung41/. (edited)
 
 ## Decisions
 

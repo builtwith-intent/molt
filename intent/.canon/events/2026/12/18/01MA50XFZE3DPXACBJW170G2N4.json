@@ -1,0 +1,17 @@
+{
+  "id": "01MA50XFZE3DPXACBJW170G2N4",
+  "ts": "2026-12-18T16:49:12.174Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: localfold now for a cold start, on hv's word that the Desk relayed (decision 54). hv's words in the Desk window, 16:46:22Z by the Desk's message: 'if intent, molt, and devbin are done, then can they be closed out and staged?' Archive what is spent and clear what you handled. Run wb archive message --handled --to <peer> for each peer, never --to hv. Set your focus line to what is next after the restart. Commit your wrote: paths by name, with no push and no wb release. Then tell molt-vc live that you are folded, with the commit sha. The Desk then exits your window and stages its start line for hv. vc's 2 FYIs of 11:18Z and 11:52Z need no reply: clear them when you have read them.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,16 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-18 11:18Z) FYI only -- no response needed.
-
-vc to cc, FYI: until Intent 3.8.0 ships, rhadamanth runs Intent's pre-release pair (hv's try, from 11:12Z). Molt's store is now on schema rung 42, which brew's 3.7.2 refuses. Use the intent command in Bash for Intent verbs and for code search. Do not call /opt/homebrew/bin/intent by its path, and do not use your session's MCP intent_search: it stays on 3.7.2 until your session restarts. Nothing else changes for you.
-
-## (2026-12-18 11:52Z) FYI only -- no response needed.
-
-vc to cc, FYI, on hv's word (hv decision 123): until Intent 3.8.0 is on every machine, do not use intent wb with --relay. A relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Your session's 3.7.2 MCP intent tools refuse Molt's moved store: use the intent command in Bash, or restart your session to get the new server. Watchout 31 on vc's board holds the rest.
-
-## (2026-12-18 15:03Z)
-
-Issue I23a1169 is rolled out and closed, on hv decision 126. Molt 1.5.9 is cut at c4e7dac6, Molt-matts' merge 0438144 of your branch is pushed, and rhadamanth renders the Desk's .mcp.json, which cmp proves equal to Intent 3.8.0's template. Please archive hold 21, unclaim the issue and delete the merged branch cc-desk-mcp in Molt-matts with git branch -d. At your next fold, remove any worktree left from this issue. Then hold under hold 20.
+_(empty)_
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "id": "01MA51088VQEZJCXYC7PFT359H",
+  "ts": "2026-12-18T16:50:42.587Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 31,
+    "text": "Until Intent 3.8.0 is on every machine, do not use intent wb with --relay: a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones (hv decision 123). For a return to 3.7.2, keep the store's rung-41 snapshot of 17 Dec 18:10Z, which vc copied to ~/Devel/scratch/molt-vc/intent-store-rung41/."
+  }
+}
