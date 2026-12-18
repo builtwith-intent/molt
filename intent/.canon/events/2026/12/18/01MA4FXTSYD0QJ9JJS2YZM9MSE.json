@@ -1,0 +1,17 @@
+{
+  "id": "01MA4FXTSYD0QJ9JJS2YZM9MSE",
+  "ts": "2026-12-18T11:52:17.470Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, FYI, on hv's word (hv decision 123): until Intent 3.8.0 is on every machine, do not use intent wb with --relay. A relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Your session's 3.7.2 MCP intent tools refuse Molt's moved store: use the intent command in Bash, or restart your session to get the new server. Watchout 31 on vc's board holds the rest.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01MA4FXSK93Q9DSQFYJHH6XT5R",
+  "ts": "2026-12-18T11:52:16.234Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 31,
+    "text": "Until Intent 3.8.0 is on every machine, rhadamanth runs Intent's 3.8.0 pre-release pair (dev a8a3ba6a5e78, from 11:12Z, allowed by hv decision 123). Molt's store moved to schema rung 42 at 11:17Z, one way. Do not use intent wb with --relay: a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Use the intent command in Bash. Do not call /opt/homebrew/bin/intent by its path, and do not use a session's 3.7.2 MCP intent tools, which refuse the store: a session restart gets the new server. Do not run intent backup until Intent issue I5f31339 is fixed in 3.8.0: it migrates the store before it copies it, and its prune can remove old snapshots. For a return to 3.7.2, keep the rung-41 snapshot of 17 Dec 18:10Z: vc copied it to ~/Devel/scratch/molt-vc/intent-store-rung41/."
+  }
+}

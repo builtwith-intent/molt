@@ -2075,10 +2075,10 @@
       "node": "vc",
       "kind": "watchout",
       "seq": 31,
-      "text": "Until Intent 3.8.0 ships, rhadamanth runs Intent's pre-release pair (dev a8a3ba6a5e78, hv's 3.8.0 try, from 11:12Z by intent-vc's FYI). Molt's store moved to schema rung 42 at 11:17Z, one way. Use the intent command in Bash. Do not call /opt/homebrew/bin/intent by its path, and do not use the MCP intent_search: 3.7.2 refuses the store. Do not run intent backup until Intent issue I5f31339 is fixed in 3.8.0: it migrates the store before it copies it, and its prune can remove old snapshots. For a return to 3.7.2, keep the rung-41 snapshot of 17 Dec 18:10Z: vc copied it to ~/Devel/scratch/molt-vc/intent-store-rung41/.",
+      "text": "Until Intent 3.8.0 is on every machine, rhadamanth runs Intent's 3.8.0 pre-release pair (dev a8a3ba6a5e78, from 11:12Z, allowed by hv decision 123). Molt's store moved to schema rung 42 at 11:17Z, one way. Do not use intent wb with --relay: a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Use the intent command in Bash. Do not call /opt/homebrew/bin/intent by its path, and do not use a session's 3.7.2 MCP intent tools, which refuse the store: a session restart gets the new server. Do not run intent backup until Intent issue I5f31339 is fixed in 3.8.0: it migrates the store before it copies it, and its prune can remove old snapshots. For a return to 3.7.2, keep the rung-41 snapshot of 17 Dec 18:10Z: vc copied it to ~/Devel/scratch/molt-vc/intent-store-rung41/.",
       "state": "live",
       "recorded_at": "2026-12-18T11:18:00.757Z",
-      "edited_at": "2026-12-18T11:22:54.917Z"
+      "edited_at": "2026-12-18T11:52:16.234Z"
     }
   ],
   "sent": [
@@ -2905,6 +2905,27 @@
       "body": "vc to dc, FYI: until Intent 3.8.0 ships, rhadamanth runs Intent's pre-release pair (hv's try, from 11:12Z). Molt's store is now on schema rung 42, which brew's 3.7.2 refuses. Use the intent command in Bash for Intent verbs and for code search. Do not call /opt/homebrew/bin/intent by its path, and do not use your session's MCP intent_search: it stays on 3.7.2 until your session restarts. Nothing else changes for you.",
       "fyi": true,
       "recorded_at": "2026-12-18T11:18:00.837Z"
+    },
+    {
+      "id": "01MA4FXTSYD0QJ9JJS2YZM9MSF",
+      "recipient": "cc",
+      "body": "vc to cc, FYI, on hv's word (hv decision 123): until Intent 3.8.0 is on every machine, do not use intent wb with --relay. A relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Your session's 3.7.2 MCP intent tools refuse Molt's moved store: use the intent command in Bash, or restart your session to get the new server. Watchout 31 on vc's board holds the rest.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T11:52:17.470Z"
+    },
+    {
+      "id": "01MA4FXV0T9PXRES6B9W56T6CX",
+      "recipient": "dc",
+      "body": "vc to dc, FYI, on hv's word (hv decision 123): until Intent 3.8.0 is on every machine, do not use intent wb with --relay. A relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Your session's 3.7.2 MCP intent tools refuse Molt's moved store: use the intent command in Bash, or restart your session to get the new server. Watchout 31 on vc's board holds the rest.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T11:52:17.690Z"
+    },
+    {
+      "id": "01MA4FXV3PWMTJ8K8KH5BZSZG5",
+      "recipient": "ac",
+      "body": "vc to ac, FYI, on hv's word (hv decision 123): until Intent 3.8.0 is on every machine, do not use intent wb with --relay. A relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. Your session's 3.7.2 MCP intent tools refuse Molt's moved store: use the intent command in Bash, or restart your session to get the new server. Watchout 31 on vc's board holds the rest.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T11:52:17.782Z"
     }
   ],
   "handled": [

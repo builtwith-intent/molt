@@ -1,0 +1,15 @@
+{
+  "id": "01MA4FXRE0FCNRYSS3AAG4W12Z",
+  "ts": "2026-12-18T11:52:15.040Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 18 Dec 2026, in gladstone-desk's window, relayed verbatim by gladstone-desk (decision 54) at about 11:50Z by the Desk's word. molt-vc read the relay by 11:51:52Z by date -u. hv's words: '2: Yes'. The reading is the Desk's: rhadamanth runs Intent's 3.8.0 pre-release pair, and each project's store moves to rung 42 at its first write, which is allowed. Until 3.8.0 is on every machine, no seat uses intent wb with --relay, because a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones. A session's 3.7.2 MCP intent tools refuse a moved store, so a seat uses the intent CLI in Bash, or restarts its session for the new server. The rest is vc's wording: Molt's store moved at 11:17Z (watchout 31), and vc told cc, dc and ac."
+  }
+}
