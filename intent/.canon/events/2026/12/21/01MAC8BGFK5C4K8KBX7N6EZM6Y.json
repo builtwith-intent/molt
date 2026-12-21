@@ -1,0 +1,16 @@
+{
+  "id": "01MAC8BGFK5C4K8KBX7N6EZM6Y",
+  "ts": "2026-12-21T12:13:52.499Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 31,
+    "text": "The store's rung-41 snapshot of 17 Dec 18:10Z is in ~/Devel/scratch/molt-vc/intent-store-rung41/. Keep it for a return to Intent 3.7.2."
+  }
+}

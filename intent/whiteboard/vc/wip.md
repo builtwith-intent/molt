@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: f28b985d-eb3e-4d49-b485-7a864cc8c818
-heartbeat_at: 2026-12-18 16:51Z
+session_id: 022611a0-c499-4e80-a96d-cdd703196e47
+heartbeat_at: 2026-12-21 12:13Z
 status: active
-focus: "18 Dec 16:51Z by date -u: vc is folded for a cold start, on hv's word through the Desk. Hold 20 stands. Next after the restart: intent/restart.md's TODO."
+focus: "21 Dec 12:13Z by date -u: vc is folded for a cold start, on hv's word through the Desk. Hold 20 stands. Next after the restart: intent/restart.md's TODO."
 claims: []
 ---
 
@@ -27,7 +27,7 @@ _(none)_
 
 - agentic-engineering's courseware quotes resleeve's 'Sleeve ready. Welcome back.' (as a suffix) and doctor's last line 'All checks passed.'. Tell agentic-engineering-vc before either changes; test/molt.bats covers both. (edited)
 - Molt's CI answers no longer come from a push: after any push to main, run bin/devbin ci --ref main --wait if a verdict is wanted (tests.yml fires on a v* tag and on dispatch only; run 47051473223 was the first).
-- Until Intent 3.8.0 is on every machine, do not use intent wb with --relay: a relay key in a committed board file breaks 3.7.2 readers on kovacs, gyges and other clones (hv decision 123). For a return to 3.7.2, keep the store's rung-41 snapshot of 17 Dec 18:10Z, which vc copied to ~/Devel/scratch/molt-vc/intent-store-rung41/. (edited)
+- The store's rung-41 snapshot of 17 Dec 18:10Z is in ~/Devel/scratch/molt-vc/intent-store-rung41/. Keep it for a return to Intent 3.7.2. (edited)
 
 ## Decisions
 
