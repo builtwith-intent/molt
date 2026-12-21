@@ -1,0 +1,18 @@
+{
+  "id": "01MAC84VY2HK255TTN4FDF9SS8",
+  "ts": "2026-12-21T12:10:14.850Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "desk"
+  },
+  "payload": {
+    "body": "Desk: Molt is only holding, so bank, fold and hold molt-vc now, then tell the Desk in one line. The Desk then closes the window until hv starts Molt again.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc",
+    "relay": "hv: \"Do we need molt-vc open? If not, bank/fold/hold it and then close it, please.\" (read by 12:10:14Z)"
+  }
+}
