@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 022611a0-c499-4e80-a96d-cdd703196e47
-heartbeat_at: 2026-12-21 12:13Z
+session_id: 7cbbe785-dbdf-489e-8dcc-11306c559a38
+heartbeat_at: 2026-12-24 15:22Z
 status: active
-focus: "21 Dec 12:13Z by date -u: vc is folded for a cold start, on hv's word through the Desk. Hold 20 stands. Next after the restart: intent/restart.md's TODO."
+focus: "24 Dec 2026 by date -u: hv's UI text rule is in the global house rules (hv decision 127). vc holds on hv's word: hold 20 stands. Next after a restart: intent/restart.md's TODO."
 claims: []
 ---
 

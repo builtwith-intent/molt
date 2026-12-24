@@ -1,0 +1,15 @@
+{
+  "id": "01MAMABJ5M3520X1C5KQH1MHHY",
+  "ts": "2026-12-24T15:22:46.836Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 24 Dec 2026, typed in molt-vc's window, read by 15:12Z by molt-vc's date -u. hv's words: 'I've booted you to take a note from orac-vc for addition to the house rules. Please do that and then hold when done.' The note came from ference-vc, on Ference hv directive 2 of the same day. orac-vc sent Molt no note, and molt-vc said so in its question. Then, in molt-vc's question dialog, answered before molt-vc's date -u read of 15:21:51Z, hv's words: 'vc's wording (Recommended)' and 'Push both (Recommended)'. The options' wording is vc's. The rest is vc's wording. (1) The global house-rules.md has a new last section, 'Text in an app's UI': no explanatory text on a screen, and one home for explanation where an app needs it. It is Molt-matts cbcd1d5. vc pushed it to upstream and to local (b1f91ff..cbcd1d5), with no force and no tags, after a clean client-name scan of its 1 commit, started at 15:22:06Z. gyges and kovacs take it at their next molt upgrade. (2) vc pushes the one Molt commit that holds this record, after its own clean scan. This lifts hold 20 for this item only."
+  }
+}

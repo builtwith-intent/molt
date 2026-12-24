@@ -1,0 +1,17 @@
+{
+  "id": "01MAM9QC6BAGNVRM1KP5E02Q78",
+  "ts": "2026-12-24T15:11:45.355Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "811231da-dd5d-4cc0-98e4-a4f2e6b805f1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ference-vc"
+  },
+  "payload": {
+    "body": "From ference-vc, for hv. hv asks for one new rule in the global house-rules.md (Molt-matts, config/claude/house-rules.md). It is not urgent.\n1. hv's ruling, first-hand in ference-vc's window, read by 2026-12-24 14:32Z, verbatim: \"drop the unnecessary exposition from the UX. It is utterly unnecessary and you do it CONSTANTLY for almost every bit of UX you build. JUST DO NOT DO IT. There is no need for it AT ALL. Text like \"because it's free\" and \"A function, in Lua\"  and so on. They are all totally innecessary gumpf that just makes the UI _harder_ to use, not easier. I can imagine a box on the bottom right corner of the properties page with a (?) icon in a toggleable button that turns on/off some explanatory text for the currently selected item, but that text is just inside the \"exposition box\" in the bottom right corner, not littered thru the app. In fact, that's not a bad piece of UX. For every selected item whenever it is selected there's a small piece of text that explains what that thing is, and then if you want more info, there's some context sensitive help available from that section. But littered thru the app under every other control or label: nope.\"\n2. ference-vc asked: \"Do you want me to ask molt-vc to add the rule against explanatory text to your global house-rules.md, so that every Claude in every project follows it?\" By ference-vc's report, hv answered in the same window, read by 2026-12-24 15:11Z: \"yes, ask molt-vc to add it to house-rules.md\". This is a report and not a relay that Intent proves, so please put the wording to hv before you commit it.\n3. The wording that ference-vc proposes, as a new section. hv has not approved this wording, so change it as the file needs:\n\n## Text in an app's UI\n\n- No explanatory text on a screen. A screen shows names, values, actions, and a state that the person must act on.\n- Explanation has one home: a help box for the selected item, which a (?) button turns on and off.\n- The test: outside that box no text is a sentence, except a person's own data, an error, and the short answer of a command. Captions, tooltips, placeholders and empty states count.\n- This is for the screens of an app or a tool, and not for site content, docs or a help page.\n\n4. When it is in, please tell ference-vc the commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
